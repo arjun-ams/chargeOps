@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChargeOps: Home</title><link rel="stylesheet" href="theme.css"></head>
+<body data-page="Home">
+<div class="shell">
+  <nav class="nav"></nav>
+  <main>
+    <a class="ask" href="ask.html" data-icon="chat">Ask about your network <kbd>Ctrl K</kbd></a>
+
+    <section class="card">
+      <h2>Needs you</h2>
+      <div class="row between">
+        <div>
+          <span data-status="Faulted"></span>
+          <p><b>KR-12, Koramangala.</b> Ground fault, 3 times since last night.</p>
+        </div>
+        <a class="btn primary" href="charger.html">Open KR-12</a>
+      </div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:var(--s4) 0">
+      <div class="row between">
+        <div>
+          <span data-status="Offline"></span>
+          <p><b>2 chargers offline.</b> IN-04 and WF-02, for 8 minutes.</p>
+        </div>
+        <a class="btn" href="alerts.html">See alerts</a>
+      </div>
+    </section>
+
+    <section class="grid cols-3">
+      <div class="card stat"><span class="muted">Charging now</span><b class="num" style="color:var(--accent)">312 kW</b><span class="muted">7 cars</span></div>
+      <div class="card stat"><span class="muted">Energy today</span><b class="num">1,284 kWh</b><span class="muted">96 sessions</span></div>
+      <div class="card stat"><span class="muted">Revenue today</span><b class="num">₹25,032</b><span class="muted">No GST</span></div>
+    </section>
+
+    <div id="sites" class="grid"></div>
+  </main>
+</div>
+<script src="app.js"></script>
+<script>
+  // Sample network: 7 charging, 9 ready, 1 plugged in, 1 fault, 2 offline.
+  const sites = {
+    Koramangala: ["KR-08:Charging:54", "KR-09:Available", "KR-10:Charging:48", "KR-11:Preparing", "KR-12:Faulted", "KR-13:Charging:58", "KR-14:Available", "KR-15:Available"],
+    Indiranagar: ["IN-01:Charging:41", "IN-02:Available", "IN-03:Charging:37", "IN-04:Offline", "IN-05:Available", "IN-06:Available"],
+    Whitefield: ["WF-01:Charging:52", "WF-02:Offline", "WF-03:Available", "WF-04:Charging:22", "WF-05:Available", "WF-06:Available"],
+  };
+  document.getElementById("sites").innerHTML = Object.entries(sites).map(([site, list]) =>
+    `<section><h2>${site}</h2><div class="tiles">` + list.map((row) => {
+      const [id, key, kw] = row.split(":");
+      return `<a class="tile ${key === "Faulted" ? "attention" : ""}" href="${key === "Charging" ? "session.html" : "charger.html"}">
+        <div class="row between"><b>${id}</b>${kw ? `<span class="num">${kw} kW</span>` : ""}</div>
+        ${badge(key)}${kw ? '<div class="flow"></div>' : ""}</a>`;
+    }).join("") + "</div></section>").join("");
+</script>
+</body>
+</html>

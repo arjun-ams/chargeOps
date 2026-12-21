@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChargeOps: Charger KR-12</title><link rel="stylesheet" href="theme.css"></head>
+<body data-page="Chargers">
+<div class="shell">
+  <nav class="nav"></nav>
+  <main>
+    <div class="head">
+      <div><p class="muted">Koramangala · 60 kW</p><h1>KR-12</h1><span data-status="Faulted"></span></div>
+      <div class="row">
+        <button class="btn primary" id="reset">Restart charger</button>
+        <button class="btn">Unlock plug</button>
+        <button class="btn" disabled title="Not possible while the charger has a fault">Start charging</button>
+      </div>
+    </div>
+    <p class="card" id="command" role="status" hidden></p>
+
+    <div class="grid split">
+      <div class="grid">
+        <section class="card">
+          <h2>What happened</h2>
+          <table>
+            <tr><th>Time</th><th>Event</th><th>Code</th></tr>
+            <tr><td class="num">06:42</td><td><span data-status="Faulted"></span></td><td>GroundFailure</td></tr>
+            <tr><td class="num">06:10</td><td><span data-status="Available"></span></td><td>NoError</td></tr>
+            <tr><td class="num">03:18</td><td><span data-status="Faulted"></span></td><td>GroundFailure</td></tr>
+            <tr><td class="num">23:55</td><td><span data-status="Faulted"></span></td><td>GroundFailure</td></tr>
+          </table>
+        </section>
+        <section class="card">
+          <h2>Recent sessions</h2>
+          <div class="scroll"><table>
+            <tr><th>Started</th><th>Customer</th><th class="r">Energy</th><th class="r">Bill</th></tr>
+            <tr><td class="num">Yesterday 21:04</td><td>Asha</td><td class="r num">12.5 kWh</td><td class="r num">₹245.00</td></tr>
+            <tr><td class="num">Yesterday 18:31</td><td>Ravi</td><td class="r num">8.2 kWh</td><td class="r num">₹167.60</td></tr>
+            <tr><td class="num">Yesterday 15:47</td><td>Meera</td><td class="r num">21.0 kWh</td><td class="r num">₹398.00</td></tr>
+          </table></div>
+        </section>
+      </div>
+      <div class="grid">
+        <section class="card">
+          <h2>Plugs</h2>
+          <div class="row between"><b>Plug 1</b><span data-status="Faulted"></span></div>
+          <div class="row between" style="margin-top:var(--s3)"><b>Plug 2</b><span data-status="Available"></span></div>
+        </section>
+        <section class="card">
+          <h2>Machine</h2>
+          <p class="muted">Last message 6 seconds ago<br>Model DC-60, firmware 1.0.0<br>Serial KR12-0042</p>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="app.js"></script>
+<script>
+  // Shows that a click answers at once, then the charger's answer arrives.
+  const button = document.getElementById("reset");
+  const box = document.getElementById("command");
+  button.onclick = () => {
+    button.disabled = true;
+    box.hidden = false;
+    box.textContent = "Sending restart to KR-12…";
+    setTimeout(() => (box.textContent = "Accepted. KR-12 is restarting."), 1800);
+  };
+</script>
+</body>
+</html>

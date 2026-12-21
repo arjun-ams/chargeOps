@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChargeOps: Ask</title><link rel="stylesheet" href="theme.css">
+<style>
+  .chat { max-width: 720px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: var(--s4); }
+  .you { align-self: flex-end; background: var(--raised); border-radius: var(--radius); padding: var(--s3) var(--s4); }
+  input.ask { width: 100%; color: var(--text); font: var(--t-md) var(--font); }
+  .source { text-decoration: underline; }
+</style></head>
+<body data-page="Ask">
+<div class="shell">
+  <nav class="nav"></nav>
+  <main>
+    <div class="chat">
+      <h1>Ask</h1>
+      <p class="you">Why did KR-12 keep failing last night?</p>
+
+      <div>
+        <p>KR-12 reported a <b>ground fault</b> 3 times between 23:55 and 06:42. Each time it stopped itself. A wet or damaged cable is a common cause, but the data can't confirm it.</p>
+        <p class="muted">Sources: <a class="source" href="charger.html">KR-12 fault history</a> · <a class="source" href="alerts.html">Fault alert, 06:42</a></p>
+      </div>
+
+      <section class="card">
+        <h2>Ground faults on KR-12</h2>
+        <table class="num">
+          <tr><th>Time</th><th>Status</th></tr>
+          <tr><td>23:55</td><td><span data-status="Faulted"></span></td></tr>
+          <tr><td>03:18</td><td><span data-status="Faulted"></span></td></tr>
+          <tr><td>06:42</td><td><span data-status="Faulted"></span></td></tr>
+        </table>
+      </section>
+
+      <p class="you">Restart it.</p>
+
+      <section class="card" id="approval">
+        <span class="status warn" data-icon="clock">Waiting for your approval</span>
+        <h2 style="margin:var(--s3) 0 var(--s1)">Soft restart of KR-12</h2>
+        <p class="muted">Reason: stuck in fault after 3 ground faults. Nothing is sent until a person approves.</p>
+        <div class="row between" style="margin-top:var(--s4)">
+          <div class="row"><button class="btn primary" id="approve">Approve restart</button><button class="btn" id="decline">Decline</button></div>
+          <span class="muted num">Expires in <b id="left">5:00</b></span>
+        </div>
+      </section>
+
+      <input class="ask" aria-label="Ask a question" placeholder="Ask a follow-up…">
+    </div>
+  </main>
+</div>
+<script src="app.js"></script>
+<script>
+  const card = document.getElementById("approval");
+  const end = (text) => { clearInterval(timer); card.innerHTML = `<p role="status">${text}</p>`; };
+  let seconds = 300;
+  const timer = setInterval(() => {
+    seconds -= 1;
+    document.getElementById("left").textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+    if (seconds === 0) end("Expired. Nothing was sent to KR-12.");
+  }, 1000);
+  document.getElementById("approve").onclick = () => end("Approved. Sending restart to KR-12…");
+  document.getElementById("decline").onclick = () => end("Declined. Nothing was sent to KR-12.");
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChargeOps: Alerts</title><link rel="stylesheet" href="theme.css"></head>
+<body data-page="Alerts">
+<div class="shell">
+  <nav class="nav"></nav>
+  <main>
+    <div class="head"><div><h1>Alerts</h1><p class="muted">4 open, most urgent first</p></div></div>
+
+    <article class="card">
+      <div class="row between"><span data-status="Faulted"></span><span class="muted">Opened 06:42</span></div>
+      <h2 style="margin:var(--s2) 0 0">KR-12 has a ground fault</h2>
+      <p class="muted">The charger stopped itself for safety. This is the third time since last night.</p>
+      <div class="row" style="margin-top:var(--s4)">
+        <button class="btn primary">Acknowledge</button>
+        <a class="btn" href="ask.html" data-icon="chat">Explain this</a>
+        <a class="btn" href="charger.html">Open KR-12</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="row between"><span data-status="Offline"></span><span class="muted">Opened 17:04</span></div>
+      <h2 style="margin:var(--s2) 0 0">IN-04 is offline</h2>
+      <p class="muted">No connection for 8 minutes.</p>
+      <div class="row" style="margin-top:var(--s4)"><button class="btn">Acknowledge</button><a class="btn" href="ask.html" data-icon="chat">Explain this</a></div>
+    </article>
+
+    <article class="card">
+      <div class="row between"><span data-status="Offline"></span><span class="muted">Opened 17:04</span></div>
+      <h2 style="margin:var(--s2) 0 0">WF-02 is offline</h2>
+      <p class="muted">No connection for 8 minutes. Acknowledged by Priya at 17:06, still offline.</p>
+      <div class="row" style="margin-top:var(--s4)"><a class="btn" href="ask.html" data-icon="chat">Explain this</a></div>
+    </article>
+
+    <article class="card">
+      <div class="row between"><span class="status warn" data-icon="clock">Stuck session</span><span class="muted">Opened 16:50</span></div>
+      <h2 style="margin:var(--s2) 0 0">Session 51 on WF-04 is not moving</h2>
+      <p class="muted">The plug says Charging, but no energy has been added for 10 minutes.</p>
+      <div class="row" style="margin-top:var(--s4)"><button class="btn">Acknowledge</button><a class="btn" href="ask.html" data-icon="chat">Explain this</a></div>
+    </article>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

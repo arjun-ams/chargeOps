@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChargeOps: Screen designs</title><link rel="stylesheet" href="theme.css"></head>
+<body>
+<main>
+  <div><h1>Screen designs</h1><p class="muted">Mockups with sample numbers. Add <code>?theme=light</code> or <code>?theme=dark</code> to any page.</p></div>
+  <section class="card">
+    <table>
+      <tr><th>Screen</th><th>Main button</th></tr>
+      <tr><td><a href="home.html"><u>Home</u></a></td><td>Open the charger that needs you</td></tr>
+      <tr><td><a href="charger.html"><u>Charger</u></a></td><td>Restart charger</td></tr>
+      <tr><td><a href="session.html"><u>Live session</u></a></td><td>Stop charging</td></tr>
+      <tr><td><a href="alerts.html"><u>Alerts</u></a></td><td>Acknowledge the most urgent</td></tr>
+      <tr><td><a href="ask.html"><u>Ask bar</u></a></td><td>Approve restart</td></tr>
+      <tr><td><a href="phone.html"><u>Home on a phone</u></a></td><td>Same as Home</td></tr>
+    </table>
+  </section>
+  <section class="card">
+    <h2>Every status, in plain words</h2>
+    <div class="tiles">
+      <span data-status="Available"></span><span data-status="Preparing"></span><span data-status="Charging"></span>
+      <span data-status="SuspendedEV"></span><span data-status="SuspendedEVSE"></span><span data-status="Finishing"></span>
+      <span data-status="Reserved"></span><span data-status="Unavailable"></span><span data-status="Faulted"></span>
+      <span data-status="Offline"></span>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChargeOps: Home on a phone</title><link rel="stylesheet" href="theme.css">
+<style>
+  body { display: grid; place-items: center; min-height: 100vh; gap: var(--s5); padding: var(--s5); grid-auto-flow: column; }
+  iframe { width: 390px; height: 780px; border: 8px solid var(--line); border-radius: 40px; }
+  @media (max-width: 880px) { body { grid-auto-flow: row; } }
+</style></head>
+<body>
+  <iframe src="home.html?theme=dark" title="Home on a phone, dark theme"></iframe>
+  <iframe src="home.html?theme=light" title="Home on a phone, light theme"></iframe>
+  <script src="app.js"></script>
+</body>
+</html>
