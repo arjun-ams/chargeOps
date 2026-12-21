@@ -4,6 +4,9 @@
 # and recreated between test runs. Don't rely on the data there!
 
 Rails.application.configure do
+  # A page that loads records one by one fails here instead of being slow later.
+  config.active_record.strict_loading_by_default = true
+
   config.active_job.queue_adapter = :test
 
   # Settings specified here will take precedence over those in config/application.rb.

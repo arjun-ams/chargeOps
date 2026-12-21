@@ -10,9 +10,98 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_21_000000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_21_160600) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "audit_logs", force: :cascade do |t|
+    t.bigint "user_id"
+    t.string "source", null: false
+    t.string "action", null: false
+    t.string "subject_type"
+    t.bigint "subject_id"
+    t.jsonb "details", default: {}, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["created_at"], name: "index_audit_logs_on_created_at"
+    t.index ["subject_type", "subject_id"], name: "index_audit_logs_on_subject_type_and_subject_id"
+    t.index ["user_id"], name: "index_audit_logs_on_user_id"
+    t.check_constraint "source::text = ANY (ARRAY['console'::character varying, 'ai'::character varying, 'system'::character varying]::text[])", name: "audit_logs_source_check"
+  end
+
+  create_table "chargers", force: :cascade do |t|
+    t.bigint "site_id", null: false
+    t.string "identity", null: false
+    t.string "password_digest", null: false
+    t.integer "max_power_w", null: false
+    t.string "vendor"
+    t.string "model"
+    t.string "serial_number"
+    t.string "firmware_version"
+    t.boolean "online", default: false, null: false
+    t.uuid "connection_id"
+    t.datetime "last_seen_at"
+    t.string "status", default: "Unavailable", null: false
+    t.string "error_code"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["identity"], name: "index_chargers_on_identity", unique: true
+    t.index ["site_id"], name: "index_chargers_on_site_id"
+    t.check_constraint "max_power_w > 0", name: "chargers_max_power_check"
+    t.check_constraint "status::text = ANY (ARRAY['Available'::character varying, 'Preparing'::character varying, 'Charging'::character varying, 'SuspendedEVSE'::character varying, 'SuspendedEV'::character varying, 'Finishing'::character varying, 'Reserved'::character varying, 'Unavailable'::character varying, 'Faulted'::character varying]::text[])", name: "chargers_status_check"
+  end
+
+  create_table "connectors", force: :cascade do |t|
+    t.bigint "charger_id", null: false
+    t.integer "number", null: false
+    t.string "status", default: "Unavailable", null: false
+    t.string "error_code"
+    t.datetime "status_changed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["charger_id", "number"], name: "index_connectors_on_charger_id_and_number", unique: true
+    t.check_constraint "number > 0", name: "connectors_number_check"
+    t.check_constraint "status::text = ANY (ARRAY['Available'::character varying, 'Preparing'::character varying, 'Charging'::character varying, 'SuspendedEVSE'::character varying, 'SuspendedEV'::character varying, 'Finishing'::character varying, 'Reserved'::character varying, 'Unavailable'::character varying, 'Faulted'::character varying]::text[])", name: "connectors_status_check"
+  end
+
+  create_table "customers", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "email"
+    t.string "phone"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "id_tags", force: :cascade do |t|
+    t.bigint "customer_id", null: false
+    t.string "code", limit: 20, null: false
+    t.string "status", default: "active", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["code"], name: "index_id_tags_on_code", unique: true
+    t.index ["customer_id"], name: "index_id_tags_on_customer_id"
+    t.check_constraint "code::text = upper(code::text)", name: "id_tags_code_capitals_check"
+    t.check_constraint "status::text = ANY (ARRAY['active'::character varying, 'blocked'::character varying]::text[])", name: "id_tags_status_check"
+  end
+
+  create_table "sessions", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "ip_address"
+    t.string "user_agent"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_sessions_on_user_id"
+  end
+
+  create_table "sites", force: :cascade do |t|
+    t.string "name", null: false
+    t.text "address", null: false
+    t.integer "power_limit_w"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "lower((name)::text)", name: "index_sites_on_lower_name", unique: true
+    t.check_constraint "power_limit_w > 0", name: "sites_power_limit_check"
+  end
 
   create_table "solid_queue_batch_executions", force: :cascade do |t|
     t.bigint "job_id", null: false
@@ -164,6 +253,33 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_000000) do
     t.index ["key"], name: "index_solid_queue_semaphores_on_key", unique: true
   end
 
+  create_table "tariffs", force: :cascade do |t|
+    t.bigint "site_id", null: false
+    t.integer "rate_paise_per_kwh", null: false
+    t.integer "session_fee_paise", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["site_id"], name: "index_tariffs_on_site_id", unique: true
+    t.check_constraint "rate_paise_per_kwh > 0", name: "tariffs_rate_check"
+    t.check_constraint "session_fee_paise >= 0", name: "tariffs_fee_check"
+  end
+
+  create_table "users", force: :cascade do |t|
+    t.string "email_address", null: false
+    t.string "password_digest", null: false
+    t.string "name", null: false
+    t.string "role", default: "viewer", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email_address"], name: "index_users_on_email_address", unique: true
+    t.check_constraint "role::text = ANY (ARRAY['admin'::character varying, 'operator'::character varying, 'viewer'::character varying]::text[])", name: "users_role_check"
+  end
+
+  add_foreign_key "audit_logs", "users"
+  add_foreign_key "chargers", "sites"
+  add_foreign_key "connectors", "chargers"
+  add_foreign_key "id_tags", "customers"
+  add_foreign_key "sessions", "users"
   add_foreign_key "solid_queue_batch_executions", "solid_queue_batches", column: "batch_id", on_delete: :cascade
   add_foreign_key "solid_queue_batch_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_blocked_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
@@ -172,4 +288,5 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_000000) do
   add_foreign_key "solid_queue_ready_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_recurring_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_scheduled_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
+  add_foreign_key "tariffs", "sites"
 end
