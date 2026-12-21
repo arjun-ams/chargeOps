@@ -83,9 +83,9 @@ green and it is live on the server.
 
 ## 7. UI rules
 
-- Calm, fast, alive. Clean dark and light themes.
-- One electric accent colour, only for energy and main actions.
-- Large quiet numbers, plenty of space, soft quick motion. No neon glow or gradients everywhere.
+- Futuristic, fast, alive. Burgundy and white (default), plus a burgundy-tinted dark theme.
+- Burgundy for main actions, energy, menu and headings. Faults are orange-red.
+- Glass panels, soft glow, grid and motion, with text kept readable. The assistant is "Morbis".
 - Energy flows on screen only when power is really flowing.
 - One main button per screen; any charger is at most two clicks from home.
 - Plain words ("Plugged in, not charging yet", not "Preparing").

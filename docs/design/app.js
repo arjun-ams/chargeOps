@@ -35,7 +35,7 @@ const badge = (key) => {
 
 const root = document.documentElement;
 const wanted = new URLSearchParams(location.search).get("theme");
-root.dataset.theme = wanted || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+root.dataset.theme = wanted || "light";
 
 const page = document.body.dataset.page;
 const nav = document.querySelector(".nav");
@@ -56,6 +56,39 @@ document.querySelectorAll("[data-status]").forEach((el) => (el.innerHTML = badge
 document.addEventListener("keydown", (event) => {
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
     event.preventDefault();
-    location.href = "ask.html";
+    const box = document.getElementById("q");
+    if (box) box.focus();
+    else location.href = "ask.html";
   }
+});
+
+// ----- Futuristic layer: live strip, pointer light, count-up, staggered panels -----
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const main = document.querySelector(".shell main");
+if (main && page !== "Ask") {
+  main.insertAdjacentHTML("afterbegin", `<div class="live"><i></i>Live · sample network<time></time></div>`);
+  const clock = main.querySelector(".live time");
+  const tick = () => (clock.textContent = new Date().toLocaleTimeString("en-GB"));
+  tick();
+  setInterval(tick, 1000);
+}
+document.querySelectorAll("main > *").forEach((el, i) => el.style.setProperty("--n", i));
+document.addEventListener("pointermove", (event) => {
+  const panel = event.target.closest?.(".card, .tile");
+  if (!panel) return;
+  const box = panel.getBoundingClientRect();
+  panel.style.setProperty("--mx", `${event.clientX - box.left}px`);
+  panel.style.setProperty("--my", `${event.clientY - box.top}px`);
+});
+document.querySelectorAll("[data-count]").forEach((el) => {
+  const target = Number(el.dataset.count);
+  const show = (v) => (el.textContent = `${el.dataset.pre || ""}${Math.round(v).toLocaleString("en-IN")}${el.dataset.post || ""}`);
+  if (calm) return show(target);
+  const start = performance.now();
+  const step = (now) => {
+    const done = Math.min(1, (now - start) / 1200);
+    show(target * (1 - (1 - done) ** 3));
+    if (done < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 });

@@ -6,7 +6,16 @@
 <div class="shell">
   <nav class="nav"></nav>
   <main>
-    <a class="ask" href="ask.html" data-icon="chat">Ask about your network <kbd>Ctrl K</kbd></a>
+    <form class="askbox" id="askbox" role="search">
+      <input id="q" type="text" autocomplete="off" aria-label="Ask Morbis about your network" placeholder="Ask Morbis about your network…">
+      <kbd>Ctrl K</kbd>
+      <button type="submit" aria-label="Ask">↑</button>
+    </form>
+
+    <section class="card map">
+      <h2>Energy network</h2>
+      <svg id="map" viewBox="0 0 1000 530" role="group" aria-label="Live map of 20 chargers at three sites. The same chargers are listed below."></svg>
+    </section>
 
     <section class="card">
       <h2>Needs you</h2>
@@ -28,9 +37,9 @@
     </section>
 
     <section class="grid cols-3">
-      <div class="card stat"><span class="muted">Charging now</span><b class="num" style="color:var(--accent)">312 kW</b><span class="muted">7 cars</span></div>
-      <div class="card stat"><span class="muted">Energy today</span><b class="num">1,284 kWh</b><span class="muted">96 sessions</span></div>
-      <div class="card stat"><span class="muted">Revenue today</span><b class="num">₹25,032</b><span class="muted">No GST</span></div>
+      <div class="card stat"><span class="muted">Charging now</span><b class="num" style="color:var(--accent)" data-count="312" data-post=" kW">312 kW</b><span class="muted">7 cars</span></div>
+      <div class="card stat"><span class="muted">Energy today</span><b class="num" data-count="1284" data-post=" kWh">1,284 kWh</b><span class="muted">96 sessions</span></div>
+      <div class="card stat"><span class="muted">Revenue today</span><b class="num" data-count="25032" data-pre="₹">₹25,032</b><span class="muted">No GST</span></div>
     </section>
 
     <div id="sites" class="grid"></div>
@@ -47,10 +56,70 @@
   document.getElementById("sites").innerHTML = Object.entries(sites).map(([site, list]) =>
     `<section><h2>${site}</h2><div class="tiles">` + list.map((row) => {
       const [id, key, kw] = row.split(":");
-      return `<a class="tile ${key === "Faulted" ? "attention" : ""}" href="${key === "Charging" ? "session.html" : "charger.html"}">
+      return `<a class="tile ${key === "Faulted" ? "attention" : kw ? "charging" : ""}" href="${key === "Charging" ? "session.html" : "charger.html"}">
         <div class="row between"><b>${id}</b>${kw ? `<span class="num">${kw} kW</span>` : ""}</div>
         ${badge(key)}${kw ? '<div class="flow"></div>' : ""}</a>`;
     }).join("") + "</div></section>").join("");
+
+  // The map: energy moves only along links that are really charging.
+  const symbols = { Available: "✓", Preparing: "…", Charging: "⚡", Faulted: "!", Offline: "×" };
+  const hubs = { Koramangala: [190, 200, 112], Indiranagar: [810, 200, 100], Whitefield: [500, 425, 78] };
+  const core = [500, 190];
+  const link = (from, to, on) => {
+    const path = `M${to[0]},${to[1]}L${from[0]},${from[1]}`;
+    const spark = on && !calm ? `<circle r="3.5" fill="var(--accent)"><animateMotion dur="1.6s" repeatCount="indefinite" path="M${from[0]},${from[1]}L${to[0]},${to[1]}"/></circle>` : "";
+    return `<path class="link ${on ? "on" : ""}" d="${path}"/>${spark}`;
+  };
+  let links = "", nodes = "";
+  for (const [site, list] of Object.entries(sites)) {
+    const [x, y, r] = hubs[site];
+    links += link(core, [x, y], list.some((row) => row.includes(":Charging")));
+    list.forEach((row, i) => {
+      const [id, key, kw] = row.split(":");
+      const angle = (i / list.length) * Math.PI * 2 - Math.PI / 2 + 0.35;
+      const at = [x + r * Math.cos(angle), y + r * Math.sin(angle)];
+      links += link([x, y], at, Boolean(kw));
+      nodes += `<a href="${kw ? "session.html" : "charger.html"}" class="${STATUS[key][1]}" aria-label="${id}, ${STATUS[key][0]}">
+        <title>${id}: ${STATUS[key][0]}</title>
+        ${key === "Faulted" ? `<circle class="pulse" cx="${at[0]}" cy="${at[1]}" r="17"/>` : ""}
+        <circle class="node" cx="${at[0]}" cy="${at[1]}" r="17"/>
+        <text class="sym" x="${at[0]}" y="${at[1] + 5}" text-anchor="middle">${symbols[key]}</text>
+        <text x="${at[0]}" y="${at[1] + 31}" text-anchor="middle">${id}</text></a>`;
+    });
+    nodes += `<circle cx="${x}" cy="${y}" r="9" fill="var(--accent-fill)"/><text class="site" x="${x}" y="${y - 18}" text-anchor="middle">${site === "Whitefield" ? "" : site.toUpperCase()}</text>`;
+  }
+  nodes += `<text class="site" x="640" y="430">WHITEFIELD</text>`;
+  document.getElementById("map").innerHTML = links + nodes +
+    `<circle cx="500" cy="190" r="72" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+     <circle class="spin" style="transform-origin:500px 190px" cx="500" cy="190" r="84" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="90 42"/>
+     <circle class="spin back" style="transform-origin:500px 190px" cx="500" cy="190" r="96" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-dasharray="4 10"/>
+     <text class="big" x="500" y="196" text-anchor="middle">312</text><text x="500" y="220" text-anchor="middle">kW FLOWING</text>`;
+
+  // Mockup only: any question opens the sample answer.
+  const input = document.getElementById("q");
+  document.getElementById("askbox").onsubmit = (event) => {
+    event.preventDefault();
+    if (input.value.trim()) location.href = "ask.html";
+  };
+
+  // Example questions type themselves in the empty box, then erase.
+  const examples = [
+    "Why did KR-12 keep failing last night?",
+    "Which chargers are offline right now?",
+    "How much did Koramangala earn yesterday?",
+    "How much energy did we deliver today?",
+    "Restart KR-12 because it is stuck in fault",
+  ];
+  let question = 0, length = 0, step = 1;
+  const type = () => {
+    length += step;
+    input.placeholder = examples[question].slice(0, length) + "|";
+    let wait = step > 0 ? 60 : 25;
+    if (length === examples[question].length) { step = -1; wait = 1800; }
+    if (length === 0) { step = 1; question = (question + 1) % examples.length; wait = 400; }
+    setTimeout(type, wait);
+  };
+  if (!calm) type();
 </script>
 </body>
 </html>

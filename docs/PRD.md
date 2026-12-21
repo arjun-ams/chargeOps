@@ -118,7 +118,7 @@ All items below are MVP unless marked (Adv).
 
 ## MCP and AI assistant
 
-All MCP and AI features are MVP. The Rails app runs an MCP server (Ruby `mcp` gem, Streamable HTTP transport) so Claude Desktop or any MCP client can query and act on the network with the operator’s own permissions. It has seven tools: six read, one acts. The console also has an Ask bar that uses the same tool classes as the MCP server.
+All MCP and AI features are MVP. The Rails app runs an MCP server (Ruby `mcp` gem, Streamable HTTP transport) so Claude Desktop or any MCP client can query and act on the network with the operator’s own permissions. It has seven tools: six read, one acts. The console also has an Ask bar, where the assistant is called Morbis. It uses the same tool classes as the MCP server.
 
 | Tool | Type | Inputs | Returns | Allowed roles |
 | --- | --- | --- | --- | --- |

@@ -19,9 +19,18 @@
     </div>
 
     <section class="card">
-      <div class="grid cols-3">
-        <div><span class="muted">Energy</span><div class="hero num" id="energy">9.8</div><span class="muted">kWh</span></div>
-        <div><span class="muted">Cost so far</span><div class="hero num" id="cost">₹196</div><span class="muted">₹18/kWh + ₹20 fee</span></div>
+      <div class="reactor">
+        <svg viewBox="0 0 340 340" role="img" aria-label="Charging now">
+          <circle cx="170" cy="170" r="118" fill="var(--accent-soft)"/>
+          <circle class="spin" cx="170" cy="170" r="134" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="150 60"/>
+          <circle class="spin back" cx="170" cy="170" r="154" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="3 12"/>
+          <circle cx="170" cy="170" r="118" fill="none" stroke="var(--edge)"/>
+          <text x="170" y="178" font-size="66" font-weight="700" id="energy">9.80</text>
+          <text x="170" y="214" font-size="14" letter-spacing="3">kWh DELIVERED</text>
+        </svg>
+      </div>
+      <div class="grid cols-3" style="grid-template-columns:repeat(2,minmax(0,1fr));text-align:center">
+        <div><span class="muted">Cost so far</span><div class="hero num" id="cost">₹196.40</div><span class="muted">₹18/kWh + ₹20 fee</span></div>
         <div><span class="muted">Power</span><div class="hero num" style="color:var(--accent)">58</div><span class="muted">kW now</span></div>
       </div>
       <div class="flow" style="margin-top:var(--s4)"></div>
@@ -69,6 +78,14 @@
     points.map((v, i) => `<tr><td class="num">${i}</td><td class="r num">${v}</td></tr>`).join(""));
   addEventListener("resize", draw);
   draw();
+
+  // Mockup only: the meter counts up at 58 kW. Whole Wh and paise, as the app will.
+  let wh = 9800;
+  setInterval(() => {
+    wh += 16;
+    document.getElementById("energy").textContent = (wh / 1000).toFixed(2);
+    document.getElementById("cost").textContent = "₹" + ((Math.round((wh * 1800) / 1000) + 2000) / 100).toFixed(2);
+  }, 1000);
 </script>
 </body>
 </html>

@@ -17,7 +17,11 @@ Source: BUILD_PLAN "Phase 0" and "Look and feel".
 
 ## 4. Decisions
 - Plain HTML and CSS, no build step: opens by double-click and lives with the code.
-- Accent is electric blue-violet (#6c7bff dark, #3b48e0 light), distinct from all status colours.
+- Final look: burgundy and white, asked for by Arjun (replaces the blue accent above); white is the default. Dark theme kept (BUILD_PLAN), tinted
+  burgundy. Fault is orange-red so it is not mistaken for the burgundy accent.
+- Arjun then asked for more burgundy: blush wash over white, burgundy side menu, headings and card
+  edges. This goes beyond BUILD_PLAN "accent only for energy and main actions"; update that rule
+  once the look is approved.
 - System font. No web fonts or libraries.
 - "Restart charger" is used for Reset (plain words).
 
@@ -25,7 +29,7 @@ Source: BUILD_PLAN "Phase 0" and "Look and feel".
 - Browser at 1280 px and 375 px, dark and light: no console errors after fixes.
 - 375 px: no sideways scroll; one main button on each of the five app screens.
 - Restart, Decline and Theme buttons behave as drawn; home shows 20 chargers.
-- Computed contrast, status and text colours: lowest 4.67 to 1; button text 5.47 or more.
+- Computed contrast, light theme text on surfaces and wash: lowest 4.92 to 1; menu 8.24.
 - Not checked: a real phone, keyboard-only use, screen reader.
 
 ## 6. Problems
@@ -33,5 +37,20 @@ Source: BUILD_PLAN "Phase 0" and "Look and feel".
 - The app's file preview does not load local scripts; serve the folder to check it there.
 
 ## 7. Left to do
-Arjun's review. Then tick the task in BUILD_PLAN.
+Nothing. Arjun approved the designs.
 Not designed yet: loading, empty and error screens (phases 1 and 5), Viewer role, AI unavailable.
+
+## Redesign: futuristic look (Arjun was not satisfied with the flatter burgundy version)
+- Added: live network map on home, glass panels, aurora and grid background, pointer light,
+  command bar with orb, charging ring with a counting meter, streaming Ask answer.
+- Map links move only where a charger is charging. Reduced motion turns movement off.
+- Approved by Arjun. BUILD_PLAN and AGENTS.md UI rules updated to match.
+- Checked at 1280 and 375 px, light and dark: no script errors, no sideways scroll, 20 map nodes.
+- Not checked: speed on a weak device, contrast over the moving background, keyboard on the map.
+- Home Ask bar, after two rejected versions: a plain text field with a send button. Ctrl K focuses
+  it, Enter opens the sample answer on the Ask screen.
+- The empty Ask box types example questions and erases them, as in the earlier design. A dropdown
+  of suggestions was tried and rejected.
+- Ask screen rebuilt as a chat: conversation scrolls, input pinned at the bottom, Enter sends,
+  Shift+Enter adds a line. Typed questions get a fixed "mockup" reply.
+- The assistant is named "Morbis" (chosen by Arjun). The name replaces the orb on replies.

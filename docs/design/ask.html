@@ -3,62 +3,136 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ChargeOps: Ask</title><link rel="stylesheet" href="theme.css">
 <style>
-  .chat { max-width: 720px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: var(--s4); }
-  .you { align-self: flex-end; background: var(--raised); border-radius: var(--radius); padding: var(--s3) var(--s4); }
-  input.ask { width: 100%; color: var(--text); font: var(--t-md) var(--font); }
+  /* A chat screen: only the conversation scrolls, the box stays at the bottom. */
+  .shell { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
+  .shell main { height: 100%; min-height: 0; max-width: none; padding: 0; gap: 0; }
+  .thread { flex: 1; min-height: 0; overflow-y: auto; padding: var(--s6) var(--s4) var(--s4); }
+  .column { width: 100%; max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--s5); font-size: var(--t-md); }
+  .you { align-self: flex-end; max-width: 80%; background: var(--raised); border-radius: 20px 20px 6px 20px; padding: var(--s3) var(--s4); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .bot { display: flex; flex-direction: column; gap: var(--s2); }
+  .who { align-self: flex-start; padding: 0 var(--s3); border-radius: 999px; background: var(--accent-fill); color: var(--accent-text); font-size: var(--t-xs); letter-spacing: .08em; }
+  .bot > div { min-width: 0; display: flex; flex-direction: column; gap: var(--s3); }
+  .bot .card { font-size: var(--t-sm); }
   .source { text-decoration: underline; }
+  .composer { padding: var(--s2) var(--s4) var(--s3); }
+  .box { max-width: 760px; margin: 0 auto; display: flex; align-items: flex-end; gap: var(--s2); padding: var(--s2) var(--s2) var(--s2) var(--s4); background: var(--surface); border: 1.5px solid var(--line); border-radius: 26px; box-shadow: 0 10px 34px var(--glow); }
+  .box:focus-within { border-color: var(--accent); }
+  .box textarea { flex: 1; min-width: 0; max-height: 160px; resize: none; border: 0; outline: 0; background: none; color: var(--text); font: var(--t-md)/24px var(--font); padding: 8px 0; }
+  .box button { width: 40px; height: 40px; flex: none; border: 0; border-radius: 50%; background: var(--accent-fill); color: var(--accent-text); font-size: 20px; cursor: pointer; }
+  .box button:disabled { opacity: .4; cursor: default; }
+  .note { text-align: center; font-size: var(--t-xs); margin-top: var(--s2); }
+  @media (max-width: 800px) {
+    .shell main { padding-bottom: 80px; }
+    .thread { padding-top: var(--s4); }
+    .note { display: none; }
+  }
 </style></head>
 <body data-page="Ask">
 <div class="shell">
   <nav class="nav"></nav>
   <main>
-    <div class="chat">
-      <h1>Ask</h1>
-      <p class="you">Why did KR-12 keep failing last night?</p>
+    <div class="thread" id="thread">
+      <div class="column" id="messages" aria-live="polite">
+        <p class="you">Why did KR-12 keep failing last night?</p>
 
-      <div>
-        <p>KR-12 reported a <b>ground fault</b> 3 times between 23:55 and 06:42. Each time it stopped itself. A wet or damaged cable is a common cause, but the data can't confirm it.</p>
-        <p class="muted">Sources: <a class="source" href="charger.html">KR-12 fault history</a> · <a class="source" href="alerts.html">Fault alert, 06:42</a></p>
+        <div class="bot"><b class="who">Morbis</b><div>
+          <p id="answer">KR-12 reported a ground fault 3 times between 23:55 and 06:42. Each time it stopped itself. A wet or damaged cable is a common cause, but the data can't confirm it.</p>
+          <section class="card">
+            <h2>Ground faults on KR-12</h2>
+            <table class="num">
+              <tr><th>Time</th><th>Status</th></tr>
+              <tr><td>23:55</td><td><span data-status="Faulted"></span></td></tr>
+              <tr><td>03:18</td><td><span data-status="Faulted"></span></td></tr>
+              <tr><td>06:42</td><td><span data-status="Faulted"></span></td></tr>
+            </table>
+          </section>
+          <p class="muted">Sources: <a class="source" href="charger.html">KR-12 fault history</a> · <a class="source" href="alerts.html">Fault alert, 06:42</a></p>
+        </div></div>
+
+        <p class="you">Restart it.</p>
+
+        <div class="bot"><b class="who">Morbis</b><div>
+          <p>I can ask for a soft restart. A person has to approve it first.</p>
+          <section class="card" id="approval">
+            <span class="status warn" data-icon="clock">Waiting for your approval</span>
+            <h2 style="margin:var(--s3) 0 var(--s1)">Soft restart of KR-12</h2>
+            <p class="muted">Reason: stuck in fault after 3 ground faults. Nothing is sent until a person approves.</p>
+            <div class="row between" style="margin-top:var(--s4)">
+              <div class="row"><button class="btn primary" id="approve">Approve restart</button><button class="btn" id="decline">Decline</button></div>
+              <span class="muted num">Expires in <b id="left">5:00</b></span>
+            </div>
+          </section>
+        </div></div>
       </div>
-
-      <section class="card">
-        <h2>Ground faults on KR-12</h2>
-        <table class="num">
-          <tr><th>Time</th><th>Status</th></tr>
-          <tr><td>23:55</td><td><span data-status="Faulted"></span></td></tr>
-          <tr><td>03:18</td><td><span data-status="Faulted"></span></td></tr>
-          <tr><td>06:42</td><td><span data-status="Faulted"></span></td></tr>
-        </table>
-      </section>
-
-      <p class="you">Restart it.</p>
-
-      <section class="card" id="approval">
-        <span class="status warn" data-icon="clock">Waiting for your approval</span>
-        <h2 style="margin:var(--s3) 0 var(--s1)">Soft restart of KR-12</h2>
-        <p class="muted">Reason: stuck in fault after 3 ground faults. Nothing is sent until a person approves.</p>
-        <div class="row between" style="margin-top:var(--s4)">
-          <div class="row"><button class="btn primary" id="approve">Approve restart</button><button class="btn" id="decline">Decline</button></div>
-          <span class="muted num">Expires in <b id="left">5:00</b></span>
-        </div>
-      </section>
-
-      <input class="ask" aria-label="Ask a question" placeholder="Ask a follow-up…">
     </div>
+
+    <form class="composer" id="composer">
+      <div class="box">
+        <textarea id="q" rows="1" aria-label="Ask Morbis a question" placeholder="Ask Morbis about your network…"></textarea>
+        <button type="submit" id="send" aria-label="Send" disabled>↑</button>
+      </div>
+      <p class="note muted">Answers link to their source. A restart always waits for your approval.</p>
+    </form>
   </main>
 </div>
 <script src="app.js"></script>
 <script>
+  const thread = document.getElementById("thread");
+  const messages = document.getElementById("messages");
+  const input = document.getElementById("q");
+  const send = document.getElementById("send");
+  const toBottom = () => (thread.scrollTop = thread.scrollHeight);
+
   const card = document.getElementById("approval");
   const end = (text) => { clearInterval(timer); card.innerHTML = `<p role="status">${text}</p>`; };
   let seconds = 300;
   const timer = setInterval(() => {
     seconds -= 1;
-    document.getElementById("left").textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+    const left = document.getElementById("left");
+    if (left) left.textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
     if (seconds === 0) end("Expired. Nothing was sent to KR-12.");
   }, 1000);
   document.getElementById("approve").onclick = () => end("Approved. Sending restart to KR-12…");
   document.getElementById("decline").onclick = () => end("Declined. Nothing was sent to KR-12.");
+
+  // Text arrives word by word, as the real answer will.
+  const stream = (el, text) => {
+    if (calm) { el.textContent = text; return toBottom(); }
+    const words = text.split(" ");
+    let shown = 0;
+    el.classList.add("caret");
+    const timer = setInterval(() => {
+      el.textContent = words.slice(0, ++shown).join(" ");
+      toBottom();
+      if (shown === words.length) { clearInterval(timer); el.classList.remove("caret"); }
+    }, 60);
+  };
+
+  const resize = () => {
+    input.style.height = "auto";
+    input.style.height = `${input.scrollHeight}px`;
+    send.disabled = !input.value.trim();
+  };
+  input.oninput = resize;
+  input.onkeydown = (event) => {
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      document.getElementById("composer").requestSubmit();
+    }
+  };
+  document.getElementById("composer").onsubmit = (event) => {
+    event.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+    messages.insertAdjacentHTML("beforeend", '<p class="you"></p><div class="bot"><b class="who">Morbis</b><div><p></p></div></div>');
+    const [mine, reply] = [...messages.children].slice(-2);
+    mine.textContent = text;
+    input.value = "";
+    resize();
+    toBottom();
+    stream(reply.querySelector("p"), "This is a design mockup, so I can't answer that yet. In the app I will reply from live data and link to the source.");
+  };
+  toBottom();
 </script>
 </body>
 </html>

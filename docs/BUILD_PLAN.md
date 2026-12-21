@@ -15,7 +15,7 @@ ChargeOps is built in 11 phases. The first six end with a live, polished product
 
 ## Look and feel
 
-The app should feel calm, fast and alive. The feeling of the future comes from three things: it already knows what matters, you can talk to it, and everything moves in real time.
+The app should feel futuristic, fast and alive. The feeling of the future comes from three things: it already knows what matters, you can talk to it, and everything moves in real time.
 
 *Diagram: Home: ask anything, see what needs you, watch the network live (Home screen sketch · sample numbers, layout only)*
 
@@ -23,10 +23,12 @@ This sketch shows the layout only. Phase 0 turns it into finished designs.
 
 ### Style
 
-- Clean dark and light themes, with **one electric accent colour** used only for energy and main actions.
+- **Burgundy and white.** White is the default theme, with a burgundy-tinted dark theme. Burgundy also colours the side menu, headings and card edges. Faults are orange-red, so they stand out from it.
 - Large, quiet numbers and plenty of space.
 - Soft, quick motion. Energy visibly flows on a charger only when power is really flowing.
-- No neon glow or gradients everywhere. They look dated fast and make a busy screen harder to read.
+- Futuristic touches: a soft burgundy wash and grid, glass panels, glow and a live network map. Text must stay easy to read, and reduced motion turns movement off.
+- The assistant is called **Morbis**.
+- The approved screens are in [design mockups](design/index.html).
 
 ### Rules for being easy to use
 
@@ -67,7 +69,7 @@ The assistant works through MCP and through the Ask bar inside the app, so nobod
 **Goal:** you know exactly what you are building, and an empty app is already online.
 
 - [x] Run an OCPP simulator and read the raw messages
-- [ ] Design six screens: home, charger, live session, alerts, Ask bar, and home on a phone
+- [x] Design six screens: home, charger, live session, alerts, Ask bar, and home on a phone
 - [ ] Save the colours, text sizes and spacing as a Tailwind theme
 - [ ] Create the repository with `web/`, `gateway/` and `simulator/`, started by one `docker compose up`
 - [ ] Set up GitHub Actions: RuboCop, RSpec, Brakeman and bundler-audit
