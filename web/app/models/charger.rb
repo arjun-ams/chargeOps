@@ -1,4 +1,6 @@
 class Charger < ApplicationRecord
+  MAX_CONNECTORS = 4
+
   belongs_to :site
   has_many :connectors, -> { order(:number) }, dependent: :destroy, inverse_of: :charger
 
@@ -29,4 +31,6 @@ class Charger < ApplicationRecord
   def display_status
     online? ? status : "Offline"
   end
+
+  def audit_label = identity
 end

@@ -11,7 +11,7 @@ class AuditLog < ApplicationRecord
   def self.changes_in(record) = record.saved_changes.except(*HIDDEN)
 
   def self.record!(action:, subject:, actor: Current.user, source: "console", details: {})
-    create!(user: actor, source:, action:, subject_type: subject.class.name, subject_id: subject.id, details:)
+    create!(user: actor, source:, action:, subject_type: subject.class.name, subject_id: subject.id, details: details.merge(name: subject.audit_label))
   end
 
   def readonly?

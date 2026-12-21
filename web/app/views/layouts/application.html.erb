@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
+    <%# Turbo must not keep copies of pages either. %>
+    <meta name="turbo-cache-control" content="no-cache">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";</script>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>

@@ -9,7 +9,7 @@ RSpec.describe "Setting up the network", type: :request do
     expect([ site.tariff.rate_paise_per_kwh, site.tariff.session_fee_paise ]).to eq([ 1850, 0 ])
 
     post site_chargers_path(site), params: { charger: { identity: "hs-01", max_power_kw: "60" }, connector_count: 2 }
-    password = response.body[/id="charger-password">([0-9a-f]{40})</, 1]
+    password = response.body[/id="charger-password"[^>]*>([0-9a-f]{40})</, 1]
     charger = Charger.includes(:connectors).find_by!(identity: "HS-01")
 
     expect(charger.authenticate(password)).to be_truthy
@@ -51,7 +51,7 @@ RSpec.describe "Setting up the network", type: :request do
     expect(AuditLog.pluck(:action)).to include("id_tag.created", "id_tag.blocked")
 
     get audit_logs_path
-    expect(response.body).to include("id_tag.blocked")
+    expect(response.body).to include("Blocked card RFID-9")
   end
 
   it "lists every page without loading records one by one" do

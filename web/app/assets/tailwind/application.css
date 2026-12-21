@@ -121,6 +121,10 @@
   dialog::backdrop { background: rgb(20 4 9 / .55); }
 }
 @media (max-width: 800px) {
-  .nav-link { flex-direction: column; gap: 2px; padding: .35rem .5rem; font-size: 11px; }
+  .nav-link { flex: 1 1 0; min-width: 0; flex-direction: column; gap: 2px; padding: .35rem 0; font-size: 10px; }
+  .nav-link span { white-space: nowrap; }
+}
+@media (max-width: 360px) {
+  .nav-link { font-size: 9px; }
 }
 .turbo-progress-bar { background: var(--co-accent); }

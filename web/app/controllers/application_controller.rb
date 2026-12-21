@@ -11,6 +11,9 @@ class ApplicationController < ActionController::Base
   # Every action must ask a policy. Forgetting to raises an error, so tests fail.
   after_action :verify_authorized
 
+  # The browser keeps no copy, so Back or signing out cannot bring a page back.
+  before_action :no_store
+
   rescue_from Pundit::NotAuthorizedError, with: :deny
 
   private

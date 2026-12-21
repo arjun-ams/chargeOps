@@ -3,4 +3,7 @@ class Customer < ApplicationRecord
 
   validates :name, presence: true
   validates :email, format: { with: URI::MailTo::EMAIL_REGEXP }, allow_blank: true
+  validates :phone, format: { with: /\A\+?[0-9 ()-]{7,20}\z/, message: "must be a phone number, such as +91 98450 12345" }, allow_blank: true
+
+  def audit_label = name
 end

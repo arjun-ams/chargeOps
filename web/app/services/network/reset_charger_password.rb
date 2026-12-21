@@ -4,7 +4,7 @@ module Network
       password = SecureRandom.hex(20)
       ActiveRecord::Base.transaction do
         charger.update!(password:)
-        AuditLog.record!(action: "charger.password_reset", subject: charger, details: { identity: charger.identity })
+        AuditLog.record!(action: "charger.password_reset", subject: charger)
       end
       password
     end

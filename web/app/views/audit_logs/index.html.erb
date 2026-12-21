@@ -3,16 +3,16 @@
 <% if @logs.empty? %>
   <%= render EmptyStateComponent.new(title: "Nothing recorded yet", message: "Changes appear here as people make them.") %>
 <% else %>
-  <%= render TableComponent.new(headers: [ "When", "Who", "From", "What", "Details" ]) do %>
+  <ul class="flex flex-col gap-2">
     <% @logs.each do |log| %>
-      <tr>
-        <td class="whitespace-nowrap"><%= l log.created_at, format: :short %></td>
-        <td><%= log.user&.name || "System" %></td>
-        <td><%= log.source %></td>
-        <td><%= log.action %> #<%= log.subject_id %></td>
-        <td><details><summary class="link cursor-pointer">Show</summary><pre class="max-w-xs overflow-x-auto text-xs"><%= JSON.pretty_generate(log.details) %></pre></details></td>
-      </tr>
+      <li class="card break-words">
+        <p class="font-semibold"><%= audit_title(log) %></p>
+        <p class="text-xs text-muted"><%= l log.created_at, format: :short %> · <%= log.user&.name || "System" %> · from <%= log.source == "ai" ? "Morbis" : log.source %></p>
+        <% audit_changes(log).each do |line| %>
+          <p><%= line %></p>
+        <% end %>
+      </li>
     <% end %>
-  <% end %>
+  </ul>
   <% if @older %><div><%= render ButtonComponent.new("Older entries", href: audit_logs_path(before: @older)) %></div><% end %>
 <% end %>

@@ -10,4 +10,6 @@ class Site < ApplicationRecord
   validates :address, presence: true
   validates :tariff, presence: true
   validates :power_limit_w, numericality: { only_integer: true, greater_than: 0 }, allow_nil: true
+
+  def audit_label = name
 end

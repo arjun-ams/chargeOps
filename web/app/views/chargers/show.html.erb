@@ -26,6 +26,6 @@
     </tr>
   <% end %>
 <% end %>
-<% if policy(Connector).create? %>
+<% if policy(Connector).create? && @charger.connectors.size < Charger::MAX_CONNECTORS %>
   <%= button_to "Add a connector", charger_connectors_path(@charger), class: "btn" %>
 <% end %>

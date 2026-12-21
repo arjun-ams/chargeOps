@@ -1,6 +1,10 @@
 Rails.application.routes.draw do
   resource :session, only: %i[ new create destroy ]
 
+  # A form that shows errors leaves these addresses in the bar; opening them again must work.
+  get "sites/:site_id/chargers", to: redirect("/sites/%{site_id}/chargers/new")
+  get "chargers/:charger_id/password", to: redirect("/chargers/%{charger_id}")
+
   resources :sites, except: :destroy do
     resources :chargers, only: %i[ new create ]
   end

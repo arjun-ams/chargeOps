@@ -36,3 +36,13 @@ All eight Phase 1 tasks. Login and tables are one commit, everything else a seco
 
 ## 7. Left to do
 Arjun's OK on Phase 1.
+
+## 8. QA fixes (report on commit 0c31e4f)
+- Password came back with Back: pages are sent `no-store`, Turbo keeps no copies, and the password
+  is wiped on leaving. Checked in the built-in browser, including after sign-out. Not in Chrome.
+- Connectors stop at 4 (Rails rule only, no database change). Phone numbers are checked.
+- Block dialog text is left-aligned; the bottom menu fits 320 px.
+- Form-error addresses redirect instead of failing. The audit log reads as sentences.
+- The style watcher now polls: file changes on Windows never reached it, so new styles were missing.
+- RSpec 90 examples, 0 failures; RuboCop, Brakeman, bundler-audit clean.
+- Old audit rows have no stored name, so they show a number. QA-2303 keeps its 5 connectors.

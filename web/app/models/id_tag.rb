@@ -8,4 +8,6 @@ class IdTag < ApplicationRecord
 
   validates :code, presence: true, length: { maximum: 20 }, uniqueness: true
   validates :status, inclusion: { in: STATUSES }
+
+  def audit_label = code
 end
