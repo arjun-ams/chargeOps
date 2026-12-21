@@ -43,7 +43,7 @@ services:
     build:
       context: ./web
       dockerfile: Dockerfile.dev
-    command: bash -c "bundle install && bin/rails db:prepare && bin/rails tailwindcss:build && rm -f tmp/pids/server.pid && bin/rails server -b 0.0.0.0"
+    command: bash -c "bundle install && bin/rails db:prepare && (bin/rails gateway:sync || true) && bin/rails tailwindcss:build && rm -f tmp/pids/server.pid && bin/rails server -b 0.0.0.0"
     ports:
       # 3100 on this computer, because other projects often use 3000.
       - "127.0.0.1:3100:3000"
@@ -76,6 +76,13 @@ services:
 
   gateway:
     build: ./gateway
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      REDIS_TEST_URL: redis://redis:6379/14
+    volumes:
+      - ./gateway:/app
+    depends_on:
+      redis: { condition: service_healthy }
     ports:
       - "127.0.0.1:9000:9000"
 

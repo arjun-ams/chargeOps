@@ -23,6 +23,7 @@ module Web
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 8.1
     config.active_job.queue_adapter = :solid_queue
+    config.x.redis_url = ENV.fetch("REDIS_URL", "redis://localhost:6379/0")
 
     # Stored in UTC, shown in India time.
     config.time_zone = "Asia/Kolkata"

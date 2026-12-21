@@ -2,3 +2,7 @@ source "https://rubygems.org"
 
 gem "async-websocket"
 gem "falcon"
+gem "redis"
+gem "bcrypt"
+
+gem "rspec", group: :test

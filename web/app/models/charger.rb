@@ -14,6 +14,9 @@ class Charger < ApplicationRecord
   validates :max_power_w, numericality: { only_integer: true, greater_than: 0 }
   validates :status, inclusion: { in: Ocpp::STATUSES }
 
+  # The gateway checks logins against a copy in Redis.
+  after_commit :copy_logins, if: -> { destroyed? || saved_change_to_identity? || saved_change_to_password_digest? }
+
   def max_power_kw
     return unless max_power_w
 
@@ -33,4 +36,8 @@ class Charger < ApplicationRecord
   end
 
   def audit_label = identity
+
+  private
+
+  def copy_logins = Gateway::SyncChargers.call
 end

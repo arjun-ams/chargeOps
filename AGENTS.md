@@ -39,7 +39,7 @@ Ruby is not on the Windows host; commands run in Docker. App: http://localhost:3
 | Simulated charger (Git Bash) | `bash simulator/run.sh`; samples: `bash simulator/capture.sh` | works |
 | Setup and run | `docker compose up` | works |
 | Prepare database | `docker compose run --rm web bin/rails db:prepare` | works |
-| Test | `docker compose run --rm web bundle exec rspec` | works |
+| Test | `docker compose run --rm web bundle exec rspec` (also `gateway` for `web`) | works |
 | Lint | `docker compose run --rm web bin/rubocop` | works |
 | Security | `docker compose run --rm web bin/brakeman` | works |
 | Dependency audit | `docker compose run --rm web bundle exec bundler-audit check --update` | works |

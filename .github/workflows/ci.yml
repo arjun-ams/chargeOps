@@ -28,11 +28,20 @@ jobs:
           --health-cmd "pg_isready -U postgres"
           --health-interval 3s
           --health-retries 20
+      redis:
+        image: redis:8
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 3s
+          --health-retries 20
 
     env:
       RAILS_ENV: test
       PGHOST: localhost
       PGUSER: postgres
+      REDIS_TEST_URL: redis://localhost:6379/15
 
     steps:
       - uses: actions/checkout@v7
@@ -54,6 +63,38 @@ jobs:
 
       - name: Prepare database and styles
         run: bin/rails db:prepare tailwindcss:build
+
+      - name: Tests (RSpec)
+        run: bundle exec rspec
+
+  gateway:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: gateway
+
+    services:
+      redis:
+        image: redis:8
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 3s
+          --health-retries 20
+
+    env:
+      REDIS_TEST_URL: redis://localhost:6379/14
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "4.0"
+          working-directory: gateway
+          bundler-cache: true
 
       - name: Tests (RSpec)
         run: bundle exec rspec

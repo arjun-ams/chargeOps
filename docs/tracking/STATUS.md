@@ -5,13 +5,13 @@ Updated: 2026-12-21
 | | |
 | --- | --- |
 | Current phase | Phase 2 (Chargers come alive) |
-| Last finished task | P2-01, simulator for one charger |
+| Last finished task | P2-02, the gateway |
 | Task in progress | None |
-| Task file | `tasks/P2-01-simulator.md` |
+| Task file | `tasks/P2-02-gateway.md` |
 
 ## Next step
 
-Task 2 of `docs/plans/phase-2.md`: the gateway (login, connection ID, passing messages).
+Task 3 of `docs/plans/phase-2.md`: Redis stream reader (consumer) and reply keys.
 Explain it to Arjun and wait for the OK before coding.
 
 ## Blockers

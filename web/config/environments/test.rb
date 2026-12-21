@@ -4,6 +4,9 @@
 # and recreated between test runs. Don't rely on the data there!
 
 Rails.application.configure do
+  # A separate Redis database, so tests never touch the development one.
+  config.x.redis_url = ENV.fetch("REDIS_TEST_URL", "redis://redis:6379/15")
+
   # A page that loads records one by one fails here instead of being slow later.
   config.active_record.strict_loading_by_default = true
 

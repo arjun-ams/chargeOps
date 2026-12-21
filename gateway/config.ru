@@ -1,3 +1,5 @@
-require_relative "lib/test_gateway"
+require_relative "lib/gateway"
 
-run TestGateway.new
+$stdout.sync = true
+
+run Gateway::App.new(bus: Gateway::Bus.new(ENV.fetch("REDIS_URL", "redis://localhost:6379/0")))

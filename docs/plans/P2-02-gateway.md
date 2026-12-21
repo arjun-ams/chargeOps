@@ -1,6 +1,6 @@
 # P2-02 plan: the gateway
 
-Status: **waiting for Arjun's OK. No code yet.**
+Status: **confirmed by Arjun and built.** See the task file.
 
 ## Goal
 Chargers log in with their own password, and every message they send lands in Redis. The gateway
