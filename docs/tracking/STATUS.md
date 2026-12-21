@@ -6,18 +6,19 @@ Updated: 2026-12-21
 | --- | --- |
 | Current phase | Phase 0 (Design and setup): in progress |
 | Last finished task | P0-04, web, gateway and simulator run with `docker compose up` |
-| Task in progress | None |
-| Task file | `tasks/P0-04-repo-and-compose.md` |
+| Task in progress | P0-05, GitHub Actions: written, not yet run on GitHub |
+| Task file | `tasks/P0-05-github-actions.md` |
 
 ## Next step
 
-The next unticked task in BUILD_PLAN phase 0 (CI). Write its task file first.
+With Arjun's OK: set the commit email, add the GitHub remote, push, and watch the first CI run.
 
 ## Blockers
 
-- CI needs a GitHub repository; there is no remote yet.
+- No GitHub repository or remote yet.
+- Commits use a work-looking email address; decide before the first push.
 - Domain name and VPS provider (needed for the deploy tasks in phase 0).
-- Branch `p0-04-repo-and-compose` is not merged into `master`.
+- Branch `p0-05-ci` is not merged into `master`.
 
 ## How to run the app and tests today
 

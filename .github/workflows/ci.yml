@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master, main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          # No password: this database exists only for the length of the run.
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 3s
+          --health-retries 20
+
+    env:
+      RAILS_ENV: test
+      PGHOST: localhost
+      PGUSER: postgres
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # The Ruby version comes from web/.ruby-version; installed gems are cached.
+      - uses: ruby/setup-ruby@v1
+        with:
+          working-directory: web
+          bundler-cache: true
+
+      - name: Lint (RuboCop)
+        run: bin/rubocop -f github
+
+      - name: Security scan (Brakeman)
+        run: bin/brakeman --no-pager
+
+      - name: Dependency audit (bundler-audit)
+        run: bin/bundler-audit check --update
+
+      - name: Prepare database and styles
+        run: bin/rails db:prepare tailwindcss:build
+
+      - name: Tests (RSpec)
+        run: bundle exec rspec
