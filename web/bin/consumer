@@ -1,6 +1,11 @@
 #!/usr/bin/env ruby
-# Placeholder until Phase 2: the real consumer will read ocpp:inbound from Redis.
+# The one process that reads charger messages. Restart it after changing code.
 $stdout.sync = true
-puts "consumer: placeholder, not reading anything yet"
-trap("TERM") { exit }
-sleep
+require_relative "../config/environment"
+
+Rails.logger.broadcast_to(ActiveSupport::Logger.new($stdout)) if Rails.env.development?
+ActiveRecord::Base.logger = nil
+
+consumer = Ocpp::Consumer.new
+%w[ TERM INT ].each { |signal| trap(signal) { consumer.stop } }
+consumer.run

@@ -5,13 +5,13 @@ Updated: 2026-12-21
 | | |
 | --- | --- |
 | Current phase | Phase 2 (Chargers come alive) |
-| Last finished task | P2-02, the gateway |
+| Last finished task | P2-03, the consumer |
 | Task in progress | None |
-| Task file | `tasks/P2-02-gateway.md` |
+| Task file | `tasks/P2-03-consumer.md` |
 
 ## Next step
 
-Task 3 of `docs/plans/phase-2.md`: Redis stream reader (consumer) and reply keys.
+Task 4 of `docs/plans/phase-2.md`: tables charger_events, charging_sessions, meter_values.
 Explain it to Arjun and wait for the OK before coding.
 
 ## Blockers

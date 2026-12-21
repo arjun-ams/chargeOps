@@ -65,6 +65,7 @@ services:
   consumer:
     <<: *rails
     command: bin/consumer
+    restart: unless-stopped
     depends_on:
       web: { condition: service_healthy }
 

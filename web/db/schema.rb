@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_21_160600) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_22_090000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -70,6 +70,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_160600) do
     t.string "phone"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "failed_messages", force: :cascade do |t|
+    t.string "stream_entry_id", null: false
+    t.string "charger_identity", null: false
+    t.string "action", null: false
+    t.jsonb "payload", default: {}, null: false
+    t.text "error", null: false
+    t.datetime "resolved_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["stream_entry_id"], name: "index_failed_messages_on_stream_entry_id", unique: true
   end
 
   create_table "id_tags", force: :cascade do |t|

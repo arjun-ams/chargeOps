@@ -1,6 +1,6 @@
 # P2-03 plan: the consumer
 
-Status: **waiting for Arjun's OK. No code yet.**
+Status: **confirmed by Arjun and built.** See the task file.
 
 ## Goal
 Rails reads each charger message from Redis, saves what it means and leaves a reply. After this
