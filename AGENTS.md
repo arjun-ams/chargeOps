@@ -107,7 +107,8 @@ green and it is live on the server.
 ## 9. How to work
 
 - One phase at a time, in BUILD_PLAN order.
-- Make a short plan before each task, then use a small branch.
+- Before each task, explain it in full (what, how, where stored, logic, tools) in `docs/plans/`
+  and in chat. **Write no code until I confirm.** Then use a small branch.
 - At the end of a phase, run its "Done when" test, show me the result, and wait for my OK.
 - Never say tests pass unless you ran them. Show the output.
 - Tick off finished tasks in BUILD_PLAN.md.

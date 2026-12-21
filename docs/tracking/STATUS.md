@@ -11,7 +11,8 @@ Updated: 2026-12-21
 
 ## Next step
 
-After Arjun's OK: Phase 2 (chargers come alive). Phase 0 deploy tasks wait for a server.
+Phase 2. Plan is in `docs/plans/phase-2.md`, waiting for Arjun's OK. Discuss each task before
+coding it.
 
 ## Blockers
 
