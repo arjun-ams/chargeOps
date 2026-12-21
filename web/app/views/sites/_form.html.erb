@@ -1,0 +1,9 @@
+<%= form_with model: site, class: "card flex max-w-lg flex-col gap-3" do |form| %>
+  <%= render FieldComponent.new(form:, attribute: :name, label: "Name", autofocus: true, required: true) %>
+  <%= render FieldComponent.new(form:, attribute: :address, label: "Address", required: true) %>
+  <%= form.fields_for :tariff do |tariff| %>
+    <%= render FieldComponent.new(form: tariff, attribute: :rate_rupees, label: "Price per kWh (₹)", as: :number_field, step: "0.01", min: "0.01", required: true) %>
+    <%= render FieldComponent.new(form: tariff, attribute: :session_fee_rupees, label: "Session fee (₹)", as: :number_field, step: "0.01", min: "0", hint: "Leave empty for no fee.") %>
+  <% end %>
+  <%= form.submit (site.new_record? ? "Save site" : "Save changes"), class: "btn btn-primary", data: { turbo_submits_with: "Saving…" } %>
+<% end %>

@@ -1,0 +1,2 @@
+class IdTagPolicy < CustomerPolicy
+end

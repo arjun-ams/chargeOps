@@ -1,0 +1,14 @@
+<nav class="bg-nav fixed inset-x-0 bottom-0 z-10 flex justify-around gap-1 p-2 md:sticky md:top-3 md:m-3 md:h-[calc(100vh-1.5rem)] md:flex-col md:justify-start md:rounded-panel" aria-label="Main">
+  <p class="mb-3 hidden px-3 text-base font-bold text-white md:block">ChargeOps</p>
+  <%= nav_link "Home", root_path, :home %>
+  <%= nav_link "Sites", sites_path, :site %>
+  <%= nav_link "Chargers", chargers_path, :charger %>
+  <%= nav_link "Customers", customers_path, :customer %>
+  <% if policy(AuditLog).index? %>
+    <%= nav_link "Audit log", audit_logs_path, :log %>
+  <% end %>
+  <div class="flex md:mt-auto md:flex-col">
+    <button type="button" class="nav-link cursor-pointer" data-controller="theme" data-action="theme#toggle"><%= icon :theme %><span>Theme</span></button>
+    <%= button_to session_path, method: :delete, class: "nav-link w-full cursor-pointer" do %><%= icon :logout %><span>Sign out</span><% end %>
+  </div>
+</nav>

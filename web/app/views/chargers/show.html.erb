@@ -1,0 +1,31 @@
+<% content_for :title, @charger.identity %>
+<%= render PageHeaderComponent.new(title: @charger.identity, subtitle: "#{@charger.site.name} · #{@charger.max_power_kw} kW") do |header| %>
+  <% header.with_action do %>
+    <% if policy(@charger).update? %>
+      <div class="flex flex-wrap gap-2">
+        <%= render DialogComponent.new(button: "New password", title: "Make a new password?") do %>
+          <p class="mb-3">The charger cannot log in until you enter the new password on it.</p>
+          <%= button_to "Make new password", charger_password_path(@charger), class: "btn btn-primary", form: { data: { turbo: false } } %>
+        <% end %>
+        <%= render ButtonComponent.new("Edit", href: edit_charger_path(@charger), primary: true) %>
+      </div>
+    <% end %>
+  <% end %>
+<% end %>
+<%= render CardComponent.new(title: "Now") do %>
+  <%= render StatusBadgeComponent.new(@charger.display_status) %>
+  <p class="mt-1 text-muted">
+    <%= @charger.last_seen_at ? "Last seen #{l @charger.last_seen_at, format: :short}" : "Has never connected." %>
+  </p>
+<% end %>
+<%= render TableComponent.new(headers: [ "Connector", "Status" ]) do %>
+  <% @charger.connectors.each do |connector| %>
+    <tr>
+      <td><%= connector.number %></td>
+      <td><%= render StatusBadgeComponent.new(@charger.online? ? connector.status : "Offline") %></td>
+    </tr>
+  <% end %>
+<% end %>
+<% if policy(Connector).create? %>
+  <%= button_to "Add a connector", charger_connectors_path(@charger), class: "btn" %>
+<% end %>

@@ -1,0 +1,7 @@
+<% content_for :title, "Edit charger" %>
+<%= render PageHeaderComponent.new(title: "Edit charger", subtitle: @charger.site.name) %>
+<%= form_with model: @charger, class: "card flex max-w-lg flex-col gap-3" do |form| %>
+  <%= render FieldComponent.new(form:, attribute: :identity, label: "Charger ID", required: true) %>
+  <%= render FieldComponent.new(form:, attribute: :max_power_kw, label: "Maximum power (kW)", as: :number_field, step: "0.1", min: "0.1", required: true) %>
+  <%= form.submit "Save changes", class: "btn btn-primary", data: { turbo_submits_with: "Saving…" } %>
+<% end %>

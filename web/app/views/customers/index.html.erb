@@ -1,0 +1,23 @@
+<% content_for :title, "Customers" %>
+<%= render PageHeaderComponent.new(title: "Customers") do |header| %>
+  <% header.with_action do %>
+    <% if @customers.any? && policy(Customer).create? %><%= render ButtonComponent.new("Add a customer", href: new_customer_path, primary: true) %><% end %>
+  <% end %>
+<% end %>
+<% if @customers.empty? %>
+  <%= render EmptyStateComponent.new(title: "No customers yet", message: "A customer pays for charging and holds one or more cards.") do |empty| %>
+    <% empty.with_action do %>
+      <% if policy(Customer).create? %><%= render ButtonComponent.new("Add a customer", href: new_customer_path, primary: true) %><% end %>
+    <% end %>
+  <% end %>
+<% else %>
+  <%= render TableComponent.new(headers: [ "Customer", "Email", "Cards" ]) do %>
+    <% @customers.each do |customer| %>
+      <tr>
+        <td><%= link_to customer.name, customer, class: "link" %></td>
+        <td><%= customer.email %></td>
+        <td><%= customer.id_tags.map(&:code).join(", ").presence || "None" %></td>
+      </tr>
+    <% end %>
+  <% end %>
+<% end %>

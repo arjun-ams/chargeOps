@@ -1,0 +1,9 @@
+<% content_for :title, "Chargers" %>
+<%= render PageHeaderComponent.new(title: "Chargers") %>
+<% if @chargers.empty? %>
+  <%= render EmptyStateComponent.new(title: "No chargers yet", message: "Chargers belong to a site. Pick a site to add one.") do |empty| %>
+    <% empty.with_action do %><%= render ButtonComponent.new("Go to sites", href: sites_path, primary: true) %><% end %>
+  <% end %>
+<% else %>
+  <%= render "table", chargers: @chargers, site_column: true %>
+<% end %>

@@ -24,6 +24,9 @@ module Web
     config.load_defaults 8.1
     config.active_job.queue_adapter = :solid_queue
 
+    # Stored in UTC, shown in India time.
+    config.time_zone = "Asia/Kolkata"
+
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
     # Common ones are `templates`, `generators`, or `middleware`, for example.

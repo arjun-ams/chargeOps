@@ -1,0 +1,24 @@
+<% content_for :title, "Sites" %>
+<%= render PageHeaderComponent.new(title: "Sites") do |header| %>
+  <% header.with_action do %>
+    <% if @sites.any? && policy(Site).create? %><%= render ButtonComponent.new("Add a site", href: new_site_path, primary: true) %><% end %>
+  <% end %>
+<% end %>
+<% if @sites.empty? %>
+  <%= render EmptyStateComponent.new(title: "No sites yet", message: "A site is a place with one or more chargers.") do |empty| %>
+    <% empty.with_action do %>
+      <% if policy(Site).create? %><%= render ButtonComponent.new("Add a site", href: new_site_path, primary: true) %><% end %>
+    <% end %>
+  <% end %>
+<% else %>
+  <%= render TableComponent.new(headers: [ "Site", "Chargers", "Price per kWh", "Session fee" ]) do %>
+    <% @sites.each do |site| %>
+      <tr>
+        <td><%= link_to site.name, site, class: "link" %></td>
+        <td><%= site.chargers.size %></td>
+        <td><%= rupees(site.tariff.rate_paise_per_kwh) %></td>
+        <td><%= rupees(site.tariff.session_fee_paise) %></td>
+      </tr>
+    <% end %>
+  <% end %>
+<% end %>

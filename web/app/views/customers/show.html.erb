@@ -1,0 +1,36 @@
+<% content_for :title, @customer.name %>
+<%= render PageHeaderComponent.new(title: @customer.name, subtitle: [ @customer.email, @customer.phone ].compact_blank.join(" · ")) do |header| %>
+  <% header.with_action do %>
+    <% if policy(@customer).update? %><%= render ButtonComponent.new("Edit", href: edit_customer_path(@customer)) %><% end %>
+  <% end %>
+<% end %>
+<% if @customer.id_tags.empty? %>
+  <%= render EmptyStateComponent.new(title: "No cards yet", message: "A card lets this customer start a charge.") %>
+<% else %>
+  <%= render TableComponent.new(headers: [ "Card", "Status", "" ]) do %>
+    <% @customer.id_tags.each do |tag| %>
+      <tr>
+        <td class="font-mono"><%= tag.code %></td>
+        <td><%= render StatusBadgeComponent.new(tag.status) %></td>
+        <td class="text-right">
+          <% if policy(tag).update? %>
+            <% if tag.status == "active" %>
+              <%= render DialogComponent.new(button: "Block", title: "Block card #{tag.code}?") do %>
+                <p class="mb-3">It will not be able to start a charge.</p>
+                <%= button_to "Block card", id_tag_path(tag), method: :patch, params: { id_tag: { status: "blocked" } }, class: "btn btn-primary" %>
+              <% end %>
+            <% else %>
+              <%= button_to "Unblock", id_tag_path(tag), method: :patch, params: { id_tag: { status: "active" } }, class: "btn" %>
+            <% end %>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  <% end %>
+<% end %>
+<% if policy(IdTag).create? %>
+  <%= form_with url: customer_id_tags_path(@customer), scope: :id_tag, class: "card flex max-w-lg flex-col gap-3" do |form| %>
+    <%= render FieldComponent.new(form:, attribute: :code, label: "New card code", maxlength: 20, required: true) %>
+    <%= form.submit "Add card", class: "btn btn-primary", data: { turbo_submits_with: "Adding…" } %>
+  <% end %>
+<% end %>

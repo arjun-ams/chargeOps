@@ -1,0 +1,11 @@
+<%= render TableComponent.new(headers: [ "Charger", ("Site" if site_column), "Status", "Power", "Connectors" ].compact) do %>
+  <% chargers.each do |charger| %>
+    <tr>
+      <td><%= link_to charger.identity, charger, class: "link" %></td>
+      <% if site_column %><td><%= charger.site.name %></td><% end %>
+      <td><%= render StatusBadgeComponent.new(charger.display_status) %></td>
+      <td><%= charger.max_power_kw %> kW</td>
+      <td><%= charger.connectors.size %></td>
+    </tr>
+  <% end %>
+<% end %>

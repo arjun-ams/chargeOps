@@ -1,0 +1,11 @@
+<% content_for :title, "Add a charger" %>
+<%= render PageHeaderComponent.new(title: "Add a charger", subtitle: @site.name) %>
+<%= form_with model: @charger, url: site_chargers_path(@site), class: "card flex max-w-lg flex-col gap-3", data: { turbo: false } do |form| %>
+  <%= render FieldComponent.new(form:, attribute: :identity, label: "Charger ID", autofocus: true, required: true, hint: "Used in its connection address, such as KR-12.") %>
+  <%= render FieldComponent.new(form:, attribute: :max_power_kw, label: "Maximum power (kW)", as: :number_field, step: "0.1", min: "0.1", required: true) %>
+  <div>
+    <label for="connector_count" class="mb-1 block font-semibold">Connectors (plugs)</label>
+    <%= number_field_tag :connector_count, params[:connector_count] || 1, min: 1, max: 4, class: "input" %>
+  </div>
+  <%= form.submit "Save charger", class: "btn btn-primary" %>
+<% end %>

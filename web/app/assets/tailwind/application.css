@@ -101,3 +101,26 @@
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 }
+
+/* Shared pieces used by the ViewComponents. */
+@layer components {
+  .card { @apply rounded-card border border-line bg-glass p-4 shadow-card backdrop-blur-md; }
+  .btn { @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-control border border-line bg-surface px-4 py-2 font-semibold text-text; }
+  .btn:hover { border-color: var(--co-accent); }
+  .btn:disabled { opacity: .6; cursor: progress; }
+  .btn-primary { @apply border-accent-fill bg-accent-fill text-accent-text shadow-glow; }
+  .input { @apply w-full rounded-control border border-line bg-surface px-3 py-2 text-base text-text; }
+  .input:focus { outline: 2px solid var(--co-accent); }
+  .table { @apply w-full border-collapse text-left; }
+  .table th { @apply border-b border-line px-3 py-2 text-xs font-semibold uppercase tracking-wider text-muted; }
+  .table td { @apply border-b border-line px-3 py-3; }
+  .link { @apply font-semibold text-accent underline-offset-2 hover:underline; }
+  .nav-link { @apply flex items-center gap-3 rounded-control px-3 py-2 text-nav-text; }
+  .nav-link[aria-current="page"] { @apply bg-nav-active font-semibold text-nav-active-text; }
+  .nav-link svg { width: 18px; height: 18px; flex: none; }
+  dialog::backdrop { background: rgb(20 4 9 / .55); }
+}
+@media (max-width: 800px) {
+  .nav-link { flex-direction: column; gap: 2px; padding: .35rem .5rem; font-size: 11px; }
+}
+.turbo-progress-bar { background: var(--co-accent); }

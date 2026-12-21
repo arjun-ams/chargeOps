@@ -4,25 +4,26 @@ Updated: 2026-12-21
 
 | | |
 | --- | --- |
-| Current phase | Phase 0 (Design and setup): in progress |
-| Last finished task | P0-05, GitHub Actions, first run passed |
+| Current phase | Phase 1 (Foundation): built, waiting for Arjun's OK |
+| Last finished task | P1-01, Phase 1 |
 | Task in progress | None |
-| Task file | `tasks/P0-05-github-actions.md` |
+| Task file | `tasks/P1-01-foundation.md` |
 
 ## Next step
 
-"Deploy the empty Rails app and a tiny test gateway with Kamal" (BUILD_PLAN phase 0). Needs the
-server and domain first. Write its task file before code.
+After Arjun's OK: Phase 2 (chargers come alive). Phase 0 deploy tasks wait for a server.
 
 ## Blockers
 
-- Domain name and VPS provider, needed for the deploy tasks.
+- Domain name and VPS provider, for the deploy tasks only.
+- Ask about the `capybara` gem (browser tests).
 
-Remote: `origin` on GitHub (`arjun-ams/chargeOps`, public). `master` is the main branch.
+Phase 1 commits are local; `origin` (public GitHub) has not been updated.
 
 ## How to run the app and tests today
 
-`docker compose up`, then http://localhost:3100. Tests: see AGENTS.md section 4.
+`docker compose up`, then http://localhost:3100. Sample data: `docker compose run --rm web
+bin/rails db:seed` (prints the sign-in password once). Tests: see AGENTS.md section 4.
 Designs: open `docs/design/index.html`.
 With Docker Desktop running, `bash simulator/capture.sh` (Git Bash) replays one charger visit.
 Ruby and Rails are not installed on the host.

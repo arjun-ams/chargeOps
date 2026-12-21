@@ -1,0 +1,23 @@
+<% content_for :title, @site.name %>
+<%= render PageHeaderComponent.new(title: @site.name, subtitle: @site.address) do |header| %>
+  <% header.with_action do %>
+    <% if policy(Charger).create? %>
+      <div class="flex gap-2">
+        <%= render ButtonComponent.new("Edit site and price", href: edit_site_path(@site)) %>
+        <% if @site.chargers.any? %><%= render ButtonComponent.new("Add a charger", href: new_site_charger_path(@site), primary: true) %><% end %>
+      </div>
+    <% end %>
+  <% end %>
+<% end %>
+<%= render CardComponent.new(title: "Price") do %>
+  <p><span class="text-lg font-bold"><%= rupees(@site.tariff.rate_paise_per_kwh) %></span> per kWh, plus <%= rupees(@site.tariff.session_fee_paise) %> per session</p>
+<% end %>
+<% if @site.chargers.empty? %>
+  <%= render EmptyStateComponent.new(title: "No chargers yet", message: "Add your first one.") do |empty| %>
+    <% empty.with_action do %>
+      <% if policy(Charger).create? %><%= render ButtonComponent.new("Add a charger", href: new_site_charger_path(@site), primary: true) %><% end %>
+    <% end %>
+  <% end %>
+<% else %>
+  <%= render "chargers/table", chargers: @site.chargers.sort_by(&:identity), site_column: false %>
+<% end %>

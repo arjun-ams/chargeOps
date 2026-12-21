@@ -1,6 +1,19 @@
 Rails.application.routes.draw do
   resource :session, only: %i[ new create destroy ]
 
+  resources :sites, except: :destroy do
+    resources :chargers, only: %i[ new create ]
+  end
+  resources :chargers, only: %i[ index show edit update ] do
+    resources :connectors, only: :create
+    resource :password, only: :create, controller: "charger_passwords"
+  end
+  resources :customers, except: :destroy do
+    resources :id_tags, only: :create
+  end
+  resources :id_tags, only: :update
+  resources :audit_logs, only: :index
+
   get "up" => "rails/health#show", as: :rails_health_check
 
   root "pages#home"

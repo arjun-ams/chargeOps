@@ -1,0 +1,6 @@
+<%= form_with model: customer, class: "card flex max-w-lg flex-col gap-3" do |form| %>
+  <%= render FieldComponent.new(form:, attribute: :name, label: "Name", autofocus: true, required: true) %>
+  <%= render FieldComponent.new(form:, attribute: :email, label: "Email (optional)", as: :email_field) %>
+  <%= render FieldComponent.new(form:, attribute: :phone, label: "Phone (optional)", as: :telephone_field) %>
+  <%= form.submit (customer.new_record? ? "Save customer" : "Save changes"), class: "btn btn-primary", data: { turbo_submits_with: "Saving…" } %>
+<% end %>

@@ -1,4 +1,17 @@
-<section class="rounded-card border border-line bg-surface p-8 shadow-card">
-  <h1 class="text-heading font-bold">ChargeOps</h1>
-  <p class="text-muted">The application is running. Screens arrive from Phase 1.</p>
-</section>
+<%= render PageHeaderComponent.new(title: "Home", subtitle: "Signed in as #{Current.user.name}, #{Current.user.role}") %>
+<% if @counts["Sites"].zero? %>
+  <%= render EmptyStateComponent.new(title: "No sites yet", message: "Add your first site, then put chargers on it.") do |empty| %>
+    <% empty.with_action do %>
+      <% if policy(Site).create? %><%= render ButtonComponent.new("Add a site", href: new_site_path, primary: true) %><% end %>
+    <% end %>
+  <% end %>
+<% else %>
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+    <% @counts.each do |label, count| %>
+      <%= render CardComponent.new do %>
+        <p class="text-muted"><%= label %></p>
+        <p class="text-hero font-bold tabular-nums"><%= count %></p>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>

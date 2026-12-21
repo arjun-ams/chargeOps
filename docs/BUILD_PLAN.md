@@ -66,6 +66,8 @@ The assistant works through MCP and through the Ask bar inside the app, so nobod
 
 ## Phase 0: Design and setup
 
+The deploy tasks wait until there is a server and domain (decided by Arjun, Dec 2026). Work goes on locally.
+
 **Goal:** you know exactly what you are building, and an empty app is already online.
 
 - [x] Run an OCPP simulator and read the raw messages
@@ -86,14 +88,14 @@ Going online before building anything feels early, but it finds server problems 
 
 **Goal:** staff can log in and set up the whole network by hand.
 
-- [ ] Login with the Rails 8 generator, and three roles with Pundit
-- [ ] App frame: side menu, dark and light themes, pop-up messages, loading and empty screens
-- [ ] Shared building blocks with ViewComponent: button, card, table, status badge, form field, dialog
-- [ ] Tables for users, sites, tariffs, chargers, connectors, customers, id\_tags and audit\_logs
-- [ ] Pages for sites, chargers, connectors and prices; adding a charger shows its password once
-- [ ] Pages for customers and their cards
-- [ ] Audit log: every change is recorded and can be viewed
-- [ ] Sample data: 3 sites, 20 chargers, 10 customers
+- [x] Login with the Rails 8 generator, and three roles with Pundit
+- [x] App frame: side menu, dark and light themes, pop-up messages, loading and empty screens
+- [x] Shared building blocks with ViewComponent: button, card, table, status badge, form field, dialog
+- [x] Tables for users, sites, tariffs, chargers, connectors, customers, id\_tags and audit\_logs
+- [x] Pages for sites, chargers, connectors and prices; adding a charger shows its password once
+- [x] Pages for customers and their cards
+- [x] Audit log: every change is recorded and can be viewed
+- [x] Sample data: 3 sites, 20 chargers, 10 customers
 
 **Done when:** an admin can add a site with a charger in under a minute, and a Viewer can’t change anything.
 
