@@ -1,0 +1,89 @@
+# Local development only. Nothing is reachable from outside this computer.
+name: chargeops
+
+x-rails: &rails
+  image: chargeops-web-dev
+  # Built here by the web service; never downloaded.
+  pull_policy: never
+  volumes:
+    - ./web:/app
+    - bundle:/usr/local/bundle
+  environment:
+    PGHOST: postgres
+    PGUSER: postgres
+    REDIS_URL: redis://redis:6379/0
+
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      # No password: the database has no published port.
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 3s
+      retries: 20
+
+  redis:
+    image: redis:8
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 20
+
+  web:
+    <<: *rails
+    build:
+      context: ./web
+      dockerfile: Dockerfile.dev
+    command: bash -c "bundle install && bin/rails db:prepare && bin/rails tailwindcss:build && rm -f tmp/pids/server.pid && bin/rails server -b 0.0.0.0"
+    ports:
+      # 3100 on this computer, because other projects often use 3000.
+      - "127.0.0.1:3100:3000"
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "ruby", "-rnet/http", "-e", "exit Net::HTTP.get_response(URI('http://localhost:3000/up')).code == '200'"]
+      interval: 5s
+      retries: 60
+
+  css:
+    <<: *rails
+    command: bin/rails "tailwindcss:watch[always]"
+    depends_on:
+      web: { condition: service_healthy }
+
+  consumer:
+    <<: *rails
+    command: bin/consumer
+    depends_on:
+      web: { condition: service_healthy }
+
+  worker:
+    <<: *rails
+    command: bin/jobs
+    depends_on:
+      web: { condition: service_healthy }
+
+  gateway:
+    build: ./gateway
+    ports:
+      - "127.0.0.1:9000:9000"
+
+  simulator:
+    image: ghcr.io/shiv3/ocpp-cp-simulator@sha256:c389cb56a4ab570fd90c6f2ce8921f0023cace0484d514c089e977ad23e0b290
+    environment:
+      STATE_DB: ":memory:"
+    command: ["--cp-id", "KR-12", "--ws-url", "ws://gateway:9000/ocpp/"]
+    depends_on: [gateway]
+
+volumes:
+  bundle:
+  pgdata:
+  redisdata:

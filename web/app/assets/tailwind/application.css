@@ -1,6 +1,8 @@
-/* ChargeOps Tailwind 4 theme. P0-04 moves this into web/ (app/assets/tailwind/).
+/* ChargeOps Tailwind 4 theme.
+   The approved look; the mockups are in docs/design/.
    Values come from theme.css, the approved mockups. */
-@import "tailwindcss";
+/* Scan app/ only: watching log/ would rebuild the CSS on every request. */
+@import "tailwindcss" source("../../");
 
 /* White is the default; <html data-theme="dark"> switches. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));

@@ -30,20 +30,19 @@ Hotwire, Tailwind, Solid Queue, Pundit, RSpec, Docker Compose, Kamal.
 - `simulator/`: fake chargers
 - `docs/`: design, decisions, tracking
 
-`web/` and `gateway/` do not exist yet.
 ## 4. Commands
 
-Ruby is not installed on the Windows host, so commands run in Docker. Remove "planned" only after running the command.
+Ruby is not on the Windows host; commands run in Docker. App: http://localhost:3100, gateway: port 9000.
 
 | Purpose | Command | State |
 | --- | --- | --- |
 | Capture OCPP samples (Git Bash) | `bash simulator/capture.sh` | works |
-| Setup | `docker compose run --rm web bin/rails db:prepare` | planned |
-| Run | `docker compose up` | planned |
-| Test | `docker compose run --rm web bundle exec rspec` | planned |
-| Lint | `docker compose run --rm web bin/rubocop` | planned |
-| Security | `docker compose run --rm web bin/brakeman` | planned |
-| Dependency audit | `docker compose run --rm web bundle exec bundler-audit check --update` | planned |
+| Setup and run | `docker compose up` | works |
+| Prepare database | `docker compose run --rm web bin/rails db:prepare` | works |
+| Test | `docker compose run --rm web bundle exec rspec` | works |
+| Lint | `docker compose run --rm web bin/rubocop` | works |
+| Security | `docker compose run --rm web bin/brakeman` | works |
+| Dependency audit | `docker compose run --rm web bundle exec bundler-audit check --update` | works |
 
 ## 5. Architecture rules (never break)
 

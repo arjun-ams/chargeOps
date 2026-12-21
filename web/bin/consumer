@@ -1,0 +1,6 @@
+#!/usr/bin/env ruby
+# Placeholder until Phase 2: the real consumer will read ocpp:inbound from Redis.
+$stdout.sync = true
+puts "consumer: placeholder, not reading anything yet"
+trap("TERM") { exit }
+sleep
