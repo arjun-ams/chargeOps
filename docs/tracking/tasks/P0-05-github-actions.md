@@ -21,10 +21,10 @@ Source: BUILD_PLAN "Phase 0".
 ## 5. Checks
 - The workflow's commands on a clean copy with an empty Postgres 18, in the dev image: all exit 0.
   RSpec 2 examples, 0 failures. Brakeman and bundler-audit found nothing.
-- Not checked: the workflow itself on GitHub (actions, caching, service container).
+- First run on GitHub passed (push to `master`, `e80c21e`, run 50834401306, 1m17s).
 
 ## 6. Problems
 None.
 
 ## 7. Left to do
-GitHub repository and commit email from Arjun, then push, watch the first run and tick BUILD_PLAN.
+Nothing.

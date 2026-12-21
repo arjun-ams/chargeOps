@@ -72,7 +72,7 @@ The assistant works through MCP and through the Ask bar inside the app, so nobod
 - [x] Design six screens: home, charger, live session, alerts, Ask bar, and home on a phone
 - [x] Save the colours, text sizes and spacing as a Tailwind theme
 - [x] Create the repository with `web/`, `gateway/` and `simulator/`, started by one `docker compose up`
-- [ ] Set up GitHub Actions: RuboCop, RSpec, Brakeman and bundler-audit
+- [x] Set up GitHub Actions: RuboCop, RSpec, Brakeman and bundler-audit
 - [ ] Deploy the empty Rails app and a tiny test gateway with Kamal
 - [ ] Keep one WebSocket open through Kamal’s proxy for 10 minutes
 
