@@ -30,7 +30,7 @@ module Ocpp
       handler = HANDLERS[message.action]
       return [ ERROR, message.message_id, "NotImplemented", "#{message.action} is not supported yet", {} ] unless handler
 
-      [ RESULT, message.message_id, handler.call(charger, message.payload) ]
+      [ RESULT, message.message_id, handler.call(charger, message) ]
     end
     private_class_method :answer
   end

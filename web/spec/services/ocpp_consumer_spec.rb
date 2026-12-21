@@ -95,6 +95,40 @@ RSpec.describe Ocpp::Consumer do
     end
   end
 
+  describe "the charger diary" do
+    def diary = ChargerEvent.where(charger_id: charger.id).order(:occurred_at, :id).pluck(:kind)
+
+    it "adds one row for each real change, even when messages repeat" do
+      2.times { add("connected") }
+      work
+      2.times { add("disconnected") }
+      work
+
+      expect(diary).to eq(%w[ online offline ])
+    end
+
+    it "records a boot once, at the time the gateway got it" do
+      at = 1.minute.ago
+      add("connected", at: at - 1)
+      _, message_id, action, payload = JSON.parse(file_fixture("boot_notification.json").read)
+      2.times { add("call", at: at, message_id: message_id, action: action, payload: JSON.generate(payload)) }
+      work
+
+      expect(diary).to eq(%w[ online boot ])
+      expect(ChargerEvent.order(:id).last.occurred_at).to be_within(0.01.seconds).of(at)
+    end
+
+    it "says online again when a silent charger is heard from" do
+      add("connected")
+      work
+      Charger.where(id: charger.id).update_all(online: false)
+      add_recorded("heartbeat")
+      work
+
+      expect(diary).to eq(%w[ online online ])
+    end
+  end
+
   describe "when something goes wrong" do
     it "reads an unfinished message again after a crash, with one result" do
       add_recorded("boot_notification")

@@ -1,5 +1,6 @@
 class Customer < ApplicationRecord
   has_many :id_tags, -> { order(:code) }, dependent: :destroy, inverse_of: :customer
+  has_many :charging_sessions, dependent: :restrict_with_error
 
   validates :name, presence: true
   validates :email, format: { with: URI::MailTo::EMAIL_REGEXP }, allow_blank: true

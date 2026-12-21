@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_22_090000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_22_100200) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -27,6 +27,22 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_090000) do
     t.index ["subject_type", "subject_id"], name: "index_audit_logs_on_subject_type_and_subject_id"
     t.index ["user_id"], name: "index_audit_logs_on_user_id"
     t.check_constraint "source::text = ANY (ARRAY['console'::character varying, 'ai'::character varying, 'system'::character varying]::text[])", name: "audit_logs_source_check"
+  end
+
+  create_table "charger_events", force: :cascade do |t|
+    t.bigint "charger_id", null: false
+    t.bigint "connector_id"
+    t.string "kind", null: false
+    t.string "status"
+    t.string "error_code"
+    t.string "vendor_error_code"
+    t.datetime "occurred_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["charger_id", "occurred_at"], name: "index_charger_events_on_charger_id_and_occurred_at"
+    t.index ["connector_id"], name: "index_charger_events_on_connector_id"
+    t.check_constraint "kind::text = ANY (ARRAY['boot'::character varying, 'online'::character varying, 'offline'::character varying, 'status'::character varying]::text[])", name: "charger_events_kind_check"
+    t.check_constraint "status::text = ANY (ARRAY['Available'::character varying, 'Preparing'::character varying, 'Charging'::character varying, 'SuspendedEVSE'::character varying, 'SuspendedEV'::character varying, 'Finishing'::character varying, 'Reserved'::character varying, 'Unavailable'::character varying, 'Faulted'::character varying]::text[])", name: "charger_events_status_check"
   end
 
   create_table "chargers", force: :cascade do |t|
@@ -49,6 +65,30 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_090000) do
     t.index ["site_id"], name: "index_chargers_on_site_id"
     t.check_constraint "max_power_w > 0", name: "chargers_max_power_check"
     t.check_constraint "status::text = ANY (ARRAY['Available'::character varying, 'Preparing'::character varying, 'Charging'::character varying, 'SuspendedEVSE'::character varying, 'SuspendedEV'::character varying, 'Finishing'::character varying, 'Reserved'::character varying, 'Unavailable'::character varying, 'Faulted'::character varying]::text[])", name: "chargers_status_check"
+  end
+
+  create_table "charging_sessions", force: :cascade do |t|
+    t.bigint "connector_id", null: false
+    t.bigint "customer_id"
+    t.string "id_tag_code", null: false
+    t.string "status", default: "active", null: false
+    t.datetime "started_at", null: false
+    t.datetime "ended_at"
+    t.bigint "start_wh", null: false
+    t.bigint "latest_wh", null: false
+    t.bigint "end_wh"
+    t.datetime "energy_increased_at", null: false
+    t.integer "rate_paise_per_kwh", null: false
+    t.integer "session_fee_paise", null: false
+    t.string "stop_reason"
+    t.string "review_reason"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["connector_id", "id_tag_code", "started_at"], name: "index_charging_sessions_on_start", unique: true
+    t.index ["connector_id", "started_at"], name: "index_charging_sessions_on_connector_id_and_started_at"
+    t.index ["connector_id"], name: "index_charging_sessions_one_active", unique: true, where: "((status)::text = 'active'::text)"
+    t.index ["customer_id"], name: "index_charging_sessions_on_customer_id"
+    t.check_constraint "status::text = ANY (ARRAY['active'::character varying, 'completed'::character varying, 'rejected'::character varying]::text[])", name: "charging_sessions_status_check"
   end
 
   create_table "connectors", force: :cascade do |t|
@@ -94,6 +134,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_090000) do
     t.index ["customer_id"], name: "index_id_tags_on_customer_id"
     t.check_constraint "code::text = upper(code::text)", name: "id_tags_code_capitals_check"
     t.check_constraint "status::text = ANY (ARRAY['active'::character varying, 'blocked'::character varying]::text[])", name: "id_tags_status_check"
+  end
+
+  create_table "meter_values", force: :cascade do |t|
+    t.bigint "charging_session_id", null: false
+    t.datetime "measured_at", null: false
+    t.bigint "energy_wh", null: false
+    t.integer "power_w"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["charging_session_id", "measured_at"], name: "index_meter_values_on_charging_session_id_and_measured_at", unique: true
+    t.index ["measured_at"], name: "index_meter_values_on_measured_at"
   end
 
   create_table "sessions", force: :cascade do |t|
@@ -288,9 +339,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_090000) do
   end
 
   add_foreign_key "audit_logs", "users"
+  add_foreign_key "charger_events", "chargers"
+  add_foreign_key "charger_events", "connectors"
   add_foreign_key "chargers", "sites"
+  add_foreign_key "charging_sessions", "connectors"
+  add_foreign_key "charging_sessions", "customers"
   add_foreign_key "connectors", "chargers"
   add_foreign_key "id_tags", "customers"
+  add_foreign_key "meter_values", "charging_sessions"
   add_foreign_key "sessions", "users"
   add_foreign_key "solid_queue_batch_executions", "solid_queue_batches", column: "batch_id", on_delete: :cascade
   add_foreign_key "solid_queue_batch_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade

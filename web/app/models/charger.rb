@@ -3,6 +3,7 @@ class Charger < ApplicationRecord
 
   belongs_to :site
   has_many :connectors, -> { order(:number) }, dependent: :destroy, inverse_of: :charger
+  has_many :charger_events, -> { order(:occurred_at) }, dependent: :restrict_with_error, inverse_of: :charger
 
   # Stores only a hash of the login password.
   has_secure_password

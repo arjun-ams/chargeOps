@@ -5,13 +5,13 @@ Updated: 2026-12-21
 | | |
 | --- | --- |
 | Current phase | Phase 2 (Chargers come alive) |
-| Last finished task | P2-03, the consumer |
+| Last finished task | P2-04, history, session and reading tables |
 | Task in progress | None |
-| Task file | `tasks/P2-03-consumer.md` |
+| Task file | `tasks/P2-04-tables.md` |
 
 ## Next step
 
-Task 4 of `docs/plans/phase-2.md`: tables charger_events, charging_sessions, meter_values.
+Task 5 of `docs/plans/phase-2.md`: status, authorize, start, meter values and stop.
 Explain it to Arjun and wait for the OK before coding.
 
 ## Blockers

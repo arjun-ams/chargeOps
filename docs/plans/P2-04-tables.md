@@ -1,6 +1,6 @@
 # P2-04 plan: history, session and reading tables
 
-Status: **waiting for Arjun's OK. No code yet.**
+Status: **confirmed by Arjun and built.** See the task file.
 
 ## Goal
 Somewhere to keep what happens: charger history, charging sessions and meter readings. Columns are
