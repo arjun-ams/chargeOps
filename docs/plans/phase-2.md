@@ -75,7 +75,7 @@ swaps that piece of HTML; no reload and no JavaScript of our own.
 
 ## Tasks, one branch each, discussed before each
 1. Simulator script, one charger.
-2. Gateway: login, connection ID, passing messages.
+2. Gateway: login, connection ID, passing messages. Plan: [P2-02](P2-02-gateway.md).
 3. Redis streams, reply keys and the consumer.
 4. The four tables.
 5. Seven handlers, in the order of a visit.
