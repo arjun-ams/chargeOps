@@ -30,7 +30,6 @@ Hotwire, Tailwind, Solid Queue, Pundit, RSpec, Docker Compose, Kamal.
 - `gateway/`: plain Ruby (no Rails), holds the charger WebSockets
 - `simulator/`: fake chargers
 - `docs/`: design, decisions, tracking
-
 ## 4. Commands
 
 Ruby is not on the Windows host; commands run in Docker. App: http://localhost:3100, gateway: port 9000.
