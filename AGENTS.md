@@ -16,6 +16,7 @@ It is a portfolio build: all chargers are simulated and no real money moves.
 | Phase order, UI and code rules | [BUILD_PLAN](docs/BUILD_PLAN.md) |
 | Screen layouts, colours, status words | [design mockups](docs/design/index.html) |
 | Where the work stands | [STATUS](docs/tracking/STATUS.md) |
+| Told "go and test": you are QA | [QA](docs/QA.md) |
 
 If docs disagree: BUILD_PLAN > DATABASE_DESIGN > SYSTEM_DESIGN > PRD. Tell me about the conflict.
 Read the local files, not the claude.ai links inside them.
