@@ -77,7 +77,7 @@ swaps that piece of HTML; no reload and no JavaScript of our own.
 1. Simulator script, one charger.
 2. Gateway: login, connection ID, passing messages. Plan: [P2-02](P2-02-gateway.md).
 3. Redis streams, reply keys and the consumer. Plan: [P2-03](P2-03-consumer.md).
-4. The four tables.
+4. History, session and reading tables. Plan: [P2-04](P2-04-tables.md).
 5. Seven handlers, in the order of a visit.
 6. Offline check.
 7. Living network on Home and the live charger page.
