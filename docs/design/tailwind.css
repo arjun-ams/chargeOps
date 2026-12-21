@@ -1,0 +1,101 @@
+/* ChargeOps Tailwind 4 theme. P0-04 moves this into web/ (app/assets/tailwind/).
+   Values come from theme.css, the approved mockups. */
+@import "tailwindcss";
+
+/* White is the default; <html data-theme="dark"> switches. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --co-bg: #fbf0f2; --co-surface: #fffbfc; --co-raised: #f7e4e9; --co-line: #e9c9d2;
+  --co-text: #2a1017; --co-muted: #6e4a54; --co-heading: #6b0f2a;
+  --co-accent: #7a1232; --co-accent-fill: #7a1232; --co-accent-text: #ffffff; --co-accent-soft: rgb(122 18 50 / .12);
+  --co-ok: #126a40; --co-warn: #735600; --co-bad: #a93605; --co-off: #665a60;
+  --co-glass: rgb(255 255 255 / .68); --co-edge: rgb(122 18 50 / .42); --co-glow: rgb(160 22 66 / .28);
+  --co-wash: linear-gradient(160deg, #ffffff 0%, #fbeef1 45%, #f3d9e0 100%);
+  --co-nav: linear-gradient(180deg, #7a1232, #4d0a1f); --co-nav-text: #f6dbe2;
+  --co-nav-active: #fffbfc; --co-nav-active-text: #6b0f2a;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --co-bg: #140b0e; --co-surface: #1d1115; --co-raised: #27171d; --co-line: #3a252c;
+  --co-text: #f7eef0; --co-muted: #b9a3a9; --co-heading: #f7eef0;
+  --co-accent: #e5809a; --co-accent-fill: #8e1f41; --co-accent-text: #ffffff; --co-accent-soft: rgb(229 128 154 / .18);
+  --co-ok: #4cc38a; --co-warn: #e9c44a; --co-bad: #ff7d45; --co-off: #9d9297;
+  --co-glass: rgb(29 17 21 / .66); --co-edge: rgb(229 128 154 / .45); --co-glow: rgb(229 70 120 / .35);
+  --co-wash: linear-gradient(160deg, #140b0e 0%, #1b0c12 55%, #2a0e19 100%);
+  --co-nav: linear-gradient(180deg, #4a0f22, #24090f); --co-nav-text: #e9cbd3;
+  --co-nav-active: #f7eef0; --co-nav-active-text: #6b0f2a;
+}
+
+/* "inline" makes each utility follow the current theme. */
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+  --color-bg: var(--co-bg);
+  --color-surface: var(--co-surface);
+  --color-raised: var(--co-raised);
+  --color-line: var(--co-line);
+  --color-text: var(--co-text);
+  --color-muted: var(--co-muted);
+  --color-heading: var(--co-heading);
+  --color-accent: var(--co-accent);
+  --color-accent-fill: var(--co-accent-fill);
+  --color-accent-text: var(--co-accent-text);
+  --color-accent-soft: var(--co-accent-soft);
+  --color-ok: var(--co-ok);
+  --color-warn: var(--co-warn);
+  --color-bad: var(--co-bad);
+  --color-off: var(--co-off);
+  --color-glass: var(--co-glass);
+  --color-edge: var(--co-edge);
+  --color-nav-text: var(--co-nav-text);
+  --color-nav-active: var(--co-nav-active);
+  --color-nav-active-text: var(--co-nav-active-text);
+  --shadow-card: 0 6px 20px rgb(122 18 50 / .08);
+  --shadow-glow: 0 10px 30px var(--co-glow);
+}
+
+@theme {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Cascadia Code", Consolas, ui-monospace, monospace;
+
+  --text-xs: 0.75rem;     /* 12px */
+  --text-sm: 0.875rem;    /* 14px, body */
+  --text-base: 1rem;      /* 16px */
+  --text-lg: 1.25rem;     /* 20px */
+  --text-title: 1.75rem;  /* 28px */
+  --text-heading: 2.125rem; /* 34px */
+  --text-hero: 3.5rem;    /* 56px */
+
+  /* p-1 = 4px: the mockups' 4, 8, 12, 16, 24, 32, 48 are 1, 2, 3, 4, 6, 8, 12. */
+  --spacing: 0.25rem;
+
+  --radius-control: 10px;
+  --radius-card: 14px;
+  --radius-panel: 22px;
+  --default-transition-duration: 180ms;
+
+  /* Energy moves only where power is really flowing: use animate-flow only then. */
+  --animate-flow: flow 1s linear infinite;
+  --animate-alarm: alarm 1.8s ease-in-out infinite;
+  --animate-rise: rise .6s cubic-bezier(.2, .8, .2, 1) backwards;
+
+  @keyframes flow { to { background-position: 18px 0; } }
+  @keyframes alarm { 50% { box-shadow: 0 0 0 5px rgb(230 90 20 / .18); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+}
+
+@utility bg-wash { background: var(--co-wash) fixed, var(--co-bg); }
+@utility bg-nav { background: var(--co-nav); }
+
+@layer base {
+  body { @apply bg-wash text-sm text-text font-sans; }
+  h1, h2 { @apply text-heading; }
+  :focus-visible { outline: 2px solid var(--co-accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}

@@ -5,20 +5,19 @@ Updated: 2026-12-21
 | | |
 | --- | --- |
 | Current phase | Phase 0 (Design and setup): in progress |
-| Last finished task | P0-02, screen designs, approved |
+| Last finished task | P0-03, Tailwind theme |
 | Task in progress | None |
-| Task file | `tasks/P0-02-screen-designs.md` |
+| Task file | `tasks/P0-03-tailwind-theme.md` |
 
 ## Next step
 
-P0-03: "Save the colours, text sizes and spacing as a Tailwind theme", from
-`docs/design/theme.css`. There is no Rails app yet (next task creates it), so decide where the
-theme file lives. Create `tasks/P0-03-tailwind-theme.md` and write Goal and Plan first.
+P0-04: create `web/`, `gateway/` and `simulator/` so one `docker compose up` starts them. Move
+`docs/design/tailwind.css` into the app. Create `tasks/P0-04-repo-and-compose.md` first.
 
 ## Blockers
 
 - Domain name and VPS provider (needed for the deploy tasks in phase 0).
-- Branch `p0-02-screen-designs` is not merged into `master`. There is no remote.
+- Branch `p0-03-tailwind-theme` is not merged into `master`. There is no remote.
 
 ## How to run the app and tests today
 
