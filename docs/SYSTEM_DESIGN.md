@@ -367,7 +367,7 @@ A charge already in progress continues in every case below, because the charger 
 
 ## Open points
 
-- [ ] Pick a charger simulator that supports OCPP 1.6J and HTTP Basic auth. If none does, our own Ruby script covers it.
+- [x] Pick a charger simulator that supports OCPP 1.6J and HTTP Basic auth. Picked: shiv3/ocpp-cp-simulator.
 - [ ] Test a long WebSocket connection through Kamal’s proxy in phase 0. Its documentation doesn’t mention WebSockets.
 - [ ] Check whether “Request headers” appears when adding a custom connector in Claude.
 - [x] Decide whether bills need GST. Decided: no GST for now.

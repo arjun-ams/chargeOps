@@ -66,7 +66,7 @@ The assistant works through MCP and through the Ask bar inside the app, so nobod
 
 **Goal:** you know exactly what you are building, and an empty app is already online.
 
-- [ ] Run an OCPP simulator and read the raw messages
+- [x] Run an OCPP simulator and read the raw messages
 - [ ] Design six screens: home, charger, live session, alerts, Ask bar, and home on a phone
 - [ ] Save the colours, text sizes and spacing as a Tailwind theme
 - [ ] Create the repository with `web/`, `gateway/` and `simulator/`, started by one `docker compose up`
@@ -277,6 +277,6 @@ This plan assumes three answers. Change them here if you disagree:
 Still to decide:
 
 - [ ] Domain name and VPS provider (needed for phase 0)
-- [ ] Which OCPP simulator to use (needed for phase 0)
+- [x] Which OCPP simulator to use: [shiv3/ocpp-cp-simulator](https://github.com/shiv3/ocpp-cp-simulator)
 - [ ] Slack or email for alerts (needed for phase 3)
 - [ ] LLM provider and monthly spending limit (needed for phase 4)

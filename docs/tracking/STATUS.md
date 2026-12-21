@@ -4,22 +4,24 @@ Updated: 2026-12-21
 
 | | |
 | --- | --- |
-| Current phase | Phase 0 (Design and setup): not started |
-| Last finished task | None. Project docs are set up and committed |
+| Current phase | Phase 0 (Design and setup): in progress |
+| Last finished task | P0-01, run a simulator and read the raw messages |
 | Task in progress | None |
-| Task file | None yet |
+| Task file | `tasks/P0-01-ocpp-simulator.md` |
 
 ## Next step
 
-Phase 0, first task: "Run an OCPP simulator and read the raw messages".
-Create `tasks/P0-01-ocpp-simulator.md` from `TEMPLATE.md` and write Goal and Plan first.
+P0-02: "Design six screens: home, charger, live session, alerts, Ask bar, and home on a phone".
+Create `tasks/P0-02-screen-designs.md` and write Goal and Plan first.
 
 ## Blockers
 
-- Which OCPP simulator to use (needed for P0-01).
+- None for P0-02.
 - Domain name and VPS provider (needed for the deploy tasks in phase 0).
+- Branch `p0-01-ocpp-simulator` is not merged into `master`. There is no remote, so no PR.
 
 ## How to run the app and tests today
 
-There is no app and there are no tests yet. The Git repository holds only docs.
-Docker and Node.js are installed; Ruby and Rails are not installed on the host.
+There is no app and there are no tests yet.
+With Docker Desktop running, `bash simulator/capture.sh` (Git Bash) replays one charger visit.
+Ruby and Rails are not installed on the host.

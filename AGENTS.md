@@ -29,14 +29,14 @@ Hotwire, Tailwind, Solid Queue, Pundit, RSpec, Docker Compose, Kamal.
 - `simulator/`: fake chargers
 - `docs/`: design, decisions, tracking
 
-`web/`, `gateway/` and `simulator/` do not exist yet.
+`web/` and `gateway/` do not exist yet.
 ## 4. Commands
 
-All **planned**: none exists or has been run. Ruby is not installed on the Windows host,
-so they run in Docker. Remove "planned" only after running the command.
+Ruby is not installed on the Windows host, so commands run in Docker. Remove "planned" only after running the command.
 
 | Purpose | Command | State |
 | --- | --- | --- |
+| Capture OCPP samples (Git Bash) | `bash simulator/capture.sh` | works |
 | Setup | `docker compose run --rm web bin/rails db:prepare` | planned |
 | Run | `docker compose up` | planned |
 | Test | `docker compose run --rm web bundle exec rspec` | planned |
