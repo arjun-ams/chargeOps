@@ -4,7 +4,7 @@ return unless Rails.env.development?
 
 password = ENV.fetch("SEED_PASSWORD") { SecureRandom.alphanumeric(12) }
 new_accounts = User::ROLES.filter_map do |role|
-  email = "#{role}@chargeops.test"
+  email = "#{role}@gmail.com"
   if (user = User.find_by(email_address: email))
     user.update!(password:) if ENV["SEED_PASSWORD"]
     next
