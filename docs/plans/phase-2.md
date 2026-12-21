@@ -1,6 +1,6 @@
 # Phase 2 plan: chargers come alive
 
-Status: **waiting for Arjun's OK. No code yet.**
+Status: **confirmed by Arjun.** Task 1 done; each next task is discussed first.
 Source: BUILD_PLAN "Phase 2", SYSTEM_DESIGN, DATABASE_DESIGN.
 
 ## What you get
@@ -87,7 +87,7 @@ swaps that piece of HTML; no reload and no JavaScript of our own.
 Bills, remote commands, alerts and the live graph (Phase 3). A Faulted charger shows as Faulted but
 raises no alert yet, and a finished session has no bill yet.
 
-## Needs your OK
+## Agreed with Arjun
 1. Add gem `redis` to `web` and `gateway`, and `bcrypt` to `gateway`.
 2. Simulator passwords: work each one out from one local secret (`SIM_SECRET`) plus the charger
    ID. A development-only command sets them in the database. No password list is saved anywhere.

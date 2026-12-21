@@ -36,7 +36,7 @@ Ruby is not on the Windows host; commands run in Docker. App: http://localhost:3
 
 | Purpose | Command | State |
 | --- | --- | --- |
-| Capture OCPP samples (Git Bash) | `bash simulator/capture.sh` | works |
+| Simulated charger (Git Bash) | `bash simulator/run.sh`; samples: `bash simulator/capture.sh` | works |
 | Setup and run | `docker compose up` | works |
 | Prepare database | `docker compose run --rm web bin/rails db:prepare` | works |
 | Test | `docker compose run --rm web bundle exec rspec` | works |

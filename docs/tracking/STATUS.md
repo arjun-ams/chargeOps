@@ -4,15 +4,15 @@ Updated: 2026-12-21
 
 | | |
 | --- | --- |
-| Current phase | Phase 1 (Foundation): built, waiting for Arjun's OK |
-| Last finished task | P1-01, Phase 1 |
+| Current phase | Phase 2 (Chargers come alive) |
+| Last finished task | P2-01, simulator for one charger |
 | Task in progress | None |
-| Task file | `tasks/P1-01-foundation.md` |
+| Task file | `tasks/P2-01-simulator.md` |
 
 ## Next step
 
-Phase 2. Plan is in `docs/plans/phase-2.md`, waiting for Arjun's OK. Discuss each task before
-coding it.
+Task 2 of `docs/plans/phase-2.md`: the gateway (login, connection ID, passing messages).
+Explain it to Arjun and wait for the OK before coding.
 
 ## Blockers
 

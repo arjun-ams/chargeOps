@@ -12,6 +12,8 @@ x-rails: &rails
     PGHOST: postgres
     PGUSER: postgres
     REDIS_URL: redis://redis:6379/0
+    # Set by simulator/run.sh in .env; used only for simulated chargers.
+    SIM_SECRET: ${SIM_SECRET:-}
 
 services:
   postgres:
@@ -81,7 +83,11 @@ services:
     image: ghcr.io/shiv3/ocpp-cp-simulator@sha256:c389cb56a4ab570fd90c6f2ce8921f0023cace0484d514c089e977ad23e0b290
     environment:
       STATE_DB: ":memory:"
-    command: ["--cp-id", "KR-12", "--ws-url", "ws://gateway:9000/ocpp/"]
+      CHARGER_ID: ${SIM_CHARGER:-KR-12}
+      SIM_SECRET: ${SIM_SECRET:-}
+    volumes:
+      - ./simulator:/sim:ro
+    entrypoint: ["sh", "/sim/start.sh"]
     depends_on: [gateway]
 
 volumes:
