@@ -133,6 +133,10 @@ RSpec.describe "Ask Morbis", type: :request do
   end
 
   it "passes our tools to RubyLLM with their schemas" do
+    schema = Morbis::ToolAdapter.schema(ListChargersTool)
+    expect(schema.dig("properties", "site", "type")).to eq([ "string", "null" ])
+    expect(Morbis::ToolAdapter.schema(ChargerStatusTool).dig("properties", "charger", "type")).to eq("string")
+
     tools = Morbis::ToolAdapter.for(ravi, before: ->(*) { }, after: ->(*) { })
     status = tools.find { |tool| tool.name == "charger_status" }
 
