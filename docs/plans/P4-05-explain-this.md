@@ -7,7 +7,7 @@ One click on an alert, and Morbis says what happened, the likely cause and what 
 
 ## What you will see
 - An **Explain this** button on each alert, on **Home** and **Notifications**.
-- It opens the Ask chat with the question already sent, for example:
+- It opens a **new** Ask chat with the question already sent, for example:
   "Explain the alert: KR-12 has a fault (plug 1, GroundFailure), opened 22 Dec, 06:42."
 - The answer has three short parts: **What happened**, **Likely cause**, **What to try**.
 - Then you can ask a follow-up, or say "restart it" and get the approval card.

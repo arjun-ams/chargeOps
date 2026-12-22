@@ -118,6 +118,19 @@ RSpec.describe "Ask Morbis", type: :request do
     expect(Morbis::History.new(ravi.id).messages).to be_empty
   end
 
+  it "starts a new chat for a question from the Home bar" do
+    pretend
+    sign_in ravi
+    ask "Old question"
+
+    get ask_path(question: "New question")
+    expect(response.body).not_to include("Old question")
+    expect(response.body).to include('name="fresh"')
+
+    post ask_path, params: { question: "New question", fresh: 1 }, as: :turbo_stream
+    expect(Morbis::History.new(ravi.id).messages.map { |message| message["text"] }).to eq([ "New question", "" ])
+  end
+
   it "passes our tools to RubyLLM with their schemas" do
     tools = Morbis::ToolAdapter.for(ravi, before: ->(*) { }, after: ->(*) { })
     status = tools.find { |tool| tool.name == "charger_status" }

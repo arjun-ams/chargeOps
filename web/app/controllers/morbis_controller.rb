@@ -8,7 +8,8 @@ class MorbisController < ApplicationController
 
   def show
     authorize :morbis
-    @messages = history.messages
+    # A question from the Home bar starts a new chat. It is cleared when the question is sent.
+    @messages = params[:question].present? ? [] : history.messages
   end
 
   # Answers with turbo streams, so the page that is already listening is not reloaded.
@@ -16,6 +17,8 @@ class MorbisController < ApplicationController
     authorize :morbis
     question = params[:question].to_s.strip.first(MAX_LENGTH)
     return redirect_to(ask_path, alert: "Type a question first.", status: :see_other) if question.empty?
+
+    history.clear if params[:fresh]
     return redirect_to(ask_path, alert: "Wait for the answer to your last question.", status: :see_other) if history.waiting?
 
     @question = history.add(role: "user", text: question)
