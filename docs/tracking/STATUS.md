@@ -11,8 +11,9 @@ Updated: 2026-12-22
 
 ## Next step
 
-Phase 4's "Done when" test, then wait for Arjun's OK. The 20 test questions are skipped for
-now; they are still needed before a release (AGENTS.md section 8).
+Run Phase 4's "Done when" test again: on 22 Dec it was tried twice and Gemini was too busy both
+times, so it has NOT passed. True answer for KR-12 the night of 21 Dec: no faults, 2 offline drops.
+The 20 test questions are skipped for now; still needed before a release (AGENTS.md section 8).
 Arjun has still to try "Explain this", and the MCP server from Claude Code.
 
 ## Blockers
