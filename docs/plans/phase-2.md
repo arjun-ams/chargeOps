@@ -78,7 +78,7 @@ swaps that piece of HTML; no reload and no JavaScript of our own.
 2. Gateway: login, connection ID, passing messages. Plan: [P2-02](P2-02-gateway.md).
 3. Redis streams, reply keys and the consumer. Plan: [P2-03](P2-03-consumer.md).
 4. History, session and reading tables. Plan: [P2-04](P2-04-tables.md).
-5. Seven handlers, in the order of a visit.
+5. The other five handlers, in the order of a visit. Plan: [P2-05](P2-05-handlers.md).
 6. Offline check.
 7. Living network on Home and the live charger page.
 8. Recorded-message tests, each sent twice; then 20 chargers.
