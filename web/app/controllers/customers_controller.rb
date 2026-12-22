@@ -6,6 +6,8 @@ class CustomersController < ApplicationController
 
   def show
     @customer = authorize Customer.includes(:id_tags).find(params[:id])
+    @totals = Billing::CustomerTotals.call(@customer.id)
+    @page = ChargingSessions::Search.call(customer_id: @customer.id, before: params[:before])
   end
 
   def new

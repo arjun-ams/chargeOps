@@ -3,6 +3,7 @@
   <%= nav_link "Home", root_path, :home %>
   <%= nav_link "Sites", sites_path, :site %>
   <%= nav_link "Chargers", chargers_path, :charger %>
+  <%= nav_link "Sessions", charging_sessions_path, :session %>
   <%= nav_link "Customers", customers_path, :customer %>
   <% if policy(AuditLog).index? %>
     <%= nav_link "Audit log", audit_logs_path, :log %>

@@ -18,7 +18,7 @@ Rails.application.routes.draw do
   end
   resources :id_tags, only: :update
   resources :audit_logs, only: :index
-  resources :charging_sessions, only: :show
+  resources :charging_sessions, only: %i[ index show ]
   resources :alerts, only: :index do
     resource :acknowledgement, only: :create, controller: "alert_acknowledgements"
   end

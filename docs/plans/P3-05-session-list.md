@@ -1,6 +1,6 @@
 # P3-05 plan: session list and customer history
 
-Status: **waiting for Arjun's OK. No code yet.**
+Status: **confirmed by Arjun and built.**
 
 ## Goal
 Find any charge: all of them in one list, or one customer's on their own page.

@@ -5,13 +5,13 @@ Updated: 2026-12-22
 | | |
 | --- | --- |
 | Current phase | Phase 3 (Control and billing) |
-| Last finished task | P3-04, bills |
+| Last finished task | P3-05, session list and customer history |
 | Task in progress | None |
-| Task file | `tasks/P3-04-bills.md` |
+| Task file | `tasks/P3-05-session-list.md` |
 
 ## Next step
 
-Phase 3: session list and customer history. Explain it to Arjun and wait before coding.
+Phase 3: review list, then the phase's "Done when" test. Explain and wait before coding.
 
 ## Blockers
 

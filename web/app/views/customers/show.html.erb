@@ -34,3 +34,17 @@
     <%= form.submit "Add card", class: "btn btn-primary", data: { turbo_submits_with: "Adding…" } %>
   <% end %>
 <% end %>
+
+<h2 class="text-base font-bold">Charging history</h2>
+<% if @page.sessions.any? %>
+  <dl class="card grid gap-3 text-center sm:grid-cols-3">
+    <div><dt class="text-muted">Billed charges</dt><dd class="text-title font-bold tabular-nums"><%= @totals.count %></dd></div>
+    <div><dt class="text-muted">Energy billed</dt><dd class="text-title font-bold tabular-nums"><%= number_with_precision(@totals.energy_wh / 1000.0, precision: 2) %> kWh</dd></div>
+    <div><dt class="text-muted">Amount billed</dt><dd class="text-title font-bold tabular-nums"><%= rupees(@totals.total_paise) %></dd></div>
+  </dl>
+  <%= render SessionListComponent.new(sessions: @page.sessions, older: (customer_path(@customer, before: @page.older) if @page.older)) %>
+<% else %>
+  <%= render EmptyStateComponent.new(title: "No charging yet", message: "This customer's sessions appear here after their first charge.") do |empty| %>
+    <% empty.with_action do %><%= render ButtonComponent.new("View chargers", href: chargers_path) %><% end %>
+  <% end %>
+<% end %>
