@@ -28,16 +28,17 @@ RSpec.describe "Approving the AI's requests", type: :request do
     expect(response.body).to include("Soft restart of KR-12", "Stuck in Faulted", "Approve restart")
   end
 
-  it "marks an answered card, which the chat then hides" do
-    action = ask
+  it "takes the card away once it is answered or has expired" do
     sign_in ravi
+    [ ->(action) { approve(action) }, ->(action) { decline(action) }, ->(_) { travel 6.minutes } ].each do |ending|
+      action = ask
+      ending.call(action)
 
-    get root_path
-    expect(response.body).not_to include("data-answered")
-
-    decline(action)
-    get ask_path
-    expect(response.body).to include("data-answered")
+      [ root_path, alerts_path, ask_path ].each do |page|
+        get page
+        expect(response.body).not_to include("Soft restart of KR-12")
+      end
+    end
   end
 
   it "shows viewers no cards and lets them answer nothing" do

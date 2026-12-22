@@ -3,11 +3,9 @@ module Actions
   class NotPossible < StandardError; end
 
   STREAM = "approvals"
-  # An answered card stays this long, so people see what happened.
-  SHOWN_FOR = 10.minutes
-
+  # Only requests still waiting: once answered or expired, the card goes.
   def self.cards
-    PendingAction.includes(:charger, :requested_by, :command).where(created_at: SHOWN_FOR.ago..).order(id: :desc).to_a
+    PendingAction.waiting.includes(:charger, :requested_by).order(id: :desc).to_a
   end
 
   # Never allowed to fail the thing that caused it.

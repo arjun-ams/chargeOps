@@ -11,7 +11,7 @@ A person approves every AI reset. Plan: `docs/plans/P4-03-approval-cards.md`.
 ## 3. Decisions
 - `approved_by_id` is only for approvals; who declined is in the audit log.
 - If the charger is offline at approval, the request goes back to waiting.
-- Answered cards stay 10 minutes.
+- A card shows only while it waits; once answered or expired it is removed (Arjun's request).
 
 ## 4. Checks
 - RSpec 260, RuboCop, Brakeman clean.

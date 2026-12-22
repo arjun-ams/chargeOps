@@ -194,7 +194,4 @@
 @media (max-width: 400px) {
   .nav-link { font-size: 9px; letter-spacing: -0.03em; }
 }
-/* In the chat an answered request goes away; Home and Notifications still say what happened.
-   Outside the layers, so it beats the card's own "flex". */
-.ask-page [data-answered] { display: none; }
 .turbo-progress-bar { background: var(--co-accent); }
