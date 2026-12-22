@@ -1,6 +1,7 @@
 # Morbis talks to Gemini (decision 0002). The key comes from .env and is never logged or stored.
 RubyLLM.configure do |config|
-  config.gemini_api_key = ENV["GEMINI_API_KEY"].presence
+  # Tests never get the key, so none can spend the free limit.
+  config.gemini_api_key = ENV["GEMINI_API_KEY"].presence unless Rails.env.test?
   config.request_timeout = 30
   # One retry only, so a free limit is not used up on repeats.
   config.max_retries = 1

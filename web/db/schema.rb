@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_22_210000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_22_220000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -189,6 +189,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_210000) do
     t.string "phone"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "daily_summaries", force: :cascade do |t|
+    t.date "day", null: false
+    t.jsonb "stats", null: false
+    t.text "body", null: false
+    t.string "llm_model", null: false
+    t.datetime "posted_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["day"], name: "index_daily_summaries_on_day", unique: true
   end
 
   create_table "failed_messages", force: :cascade do |t|

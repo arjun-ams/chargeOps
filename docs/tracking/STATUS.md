@@ -5,13 +5,14 @@ Updated: 2026-12-22
 | | |
 | --- | --- |
 | Current phase | Phase 4 (The AI layer) |
-| Last finished task | P4-05, "Explain this" |
+| Last finished task | P4-06, morning briefing |
 | Task in progress | None |
-| Task file | `tasks/P4-05-explain-this.md` |
+| Task file | `tasks/P4-06-morning-briefing.md` |
 
 ## Next step
 
-Phase 4: the 08:00 morning briefing. Explain it to Arjun and wait before coding.
+Phase 4: a daily spending limit and the "AI unavailable" message, then the 20 test questions.
+Explain it to Arjun and wait before coding.
 Arjun has still to try "Explain this", and the MCP server from Claude Code.
 
 ## Blockers

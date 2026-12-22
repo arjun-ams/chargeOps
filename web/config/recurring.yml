@@ -3,6 +3,9 @@ default: &default
   offline_check:
     class: OfflineCheckJob
     schedule: every minute
+  morning_briefing:
+    class: MorningBriefingJob
+    schedule: 0 8 * * * Asia/Kolkata
   delete_old_readings:
     class: DeleteOldReadingsJob
     schedule: 0 3 * * * Asia/Kolkata

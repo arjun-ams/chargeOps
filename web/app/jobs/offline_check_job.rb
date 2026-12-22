@@ -5,6 +5,8 @@ class OfflineCheckJob < ApplicationJob
     Gateway::SyncChargers.call
     Commands::Expire.call
     Actions::Expire.call
+    # Catches up if the computer was off at 08:00.
+    MorningBriefingJob.perform_later if Briefings.due?
 
     if Ocpp::Backlog.behind?
       Rails.logger.warn("Consumer is behind, so no charger is marked offline")

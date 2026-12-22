@@ -146,7 +146,7 @@ This is the first version worth showing to someone.
 - [x] Approval cards with Approve, Decline and a countdown
 - [x] Ask bar with streaming answers and live cards, using the [RubyLLM](https://github.com/crmne/ruby_llm) gem
 - [x] “Explain this” on every alert
-- [ ] Morning briefing at 08:00 on the home screen and in Slack
+- [x] Morning briefing at 08:00 on the home screen (Slack later)
 - [ ] A daily spending limit, and a clear message when the AI is unavailable
 - [ ] 20 test questions with known answers, run before every release
 

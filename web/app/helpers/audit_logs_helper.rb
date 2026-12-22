@@ -12,6 +12,7 @@ module AuditLogsHelper
     "tool.used" => "AI used",
     "action.approved" => "Approved the AI's restart request", "action.declined" => "Declined the AI's restart request",
     "action.expired" => "Nobody answered the AI's restart request",
+    "briefing.written" => "Wrote the morning briefing for",
     "api_token.created" => "Made an AI access token:", "api_token.revoked" => "Revoked the AI access token:"
   }.freeze
 

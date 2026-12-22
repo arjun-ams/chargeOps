@@ -1,6 +1,6 @@
 # P4-06 plan: morning briefing
 
-Status: **waiting for Arjun's OK. No code yet.**
+Status: **confirmed by Arjun and built.**
 
 ## Goal
 At 08:00, Home opens with what happened overnight and what to do first.
