@@ -124,7 +124,7 @@ This is the hardest phase. Get one charger working from end to end before starti
 
 **Goal:** the app can run a charging business from start to bill.
 
-- [ ] Remote start, stop, reset and unlock, with live status and the 30-second expiry
+- [x] Remote start, stop, reset and unlock, with live status and the 30-second expiry
 - [ ] Live session page: graph, energy and cost counting up
 - [ ] Bills: price copied at the start, whole numbers, one per session
 - [ ] Session list, and each customer’s history

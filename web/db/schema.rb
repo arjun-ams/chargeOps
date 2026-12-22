@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_22_150000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_22_170000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -111,6 +111,31 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_150000) do
     t.index ["connector_id"], name: "index_charging_sessions_one_active", unique: true, where: "((status)::text = 'active'::text)"
     t.index ["customer_id"], name: "index_charging_sessions_on_customer_id"
     t.check_constraint "status::text = ANY (ARRAY['active'::character varying, 'completed'::character varying, 'rejected'::character varying]::text[])", name: "charging_sessions_status_check"
+  end
+
+  create_table "commands", force: :cascade do |t|
+    t.bigint "charger_id", null: false
+    t.bigint "connector_id"
+    t.bigint "charging_session_id"
+    t.bigint "requested_by_id", null: false
+    t.string "source", default: "console", null: false
+    t.string "kind", null: false
+    t.jsonb "payload", default: {}, null: false
+    t.uuid "message_id", null: false
+    t.string "status", default: "sending", null: false
+    t.string "charger_answer"
+    t.datetime "expires_at", null: false
+    t.datetime "answered_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["charger_id", "created_at"], name: "index_commands_on_charger_id_and_created_at"
+    t.index ["charging_session_id"], name: "index_commands_on_charging_session_id"
+    t.index ["connector_id"], name: "index_commands_on_connector_id"
+    t.index ["message_id"], name: "index_commands_on_message_id", unique: true
+    t.index ["requested_by_id"], name: "index_commands_on_requested_by_id"
+    t.check_constraint "kind::text = ANY (ARRAY['remote_start'::character varying, 'remote_stop'::character varying, 'reset'::character varying, 'unlock_connector'::character varying]::text[])", name: "commands_kind_check"
+    t.check_constraint "source::text = ANY (ARRAY['console'::character varying, 'ai'::character varying]::text[])", name: "commands_source_check"
+    t.check_constraint "status::text = ANY (ARRAY['sending'::character varying, 'accepted'::character varying, 'rejected'::character varying, 'timed_out'::character varying]::text[])", name: "commands_status_check"
   end
 
   create_table "connectors", force: :cascade do |t|
@@ -371,6 +396,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_150000) do
   add_foreign_key "chargers", "sites"
   add_foreign_key "charging_sessions", "connectors"
   add_foreign_key "charging_sessions", "customers"
+  add_foreign_key "commands", "chargers"
+  add_foreign_key "commands", "charging_sessions"
+  add_foreign_key "commands", "connectors"
+  add_foreign_key "commands", "users", column: "requested_by_id"
   add_foreign_key "connectors", "chargers"
   add_foreign_key "id_tags", "customers"
   add_foreign_key "meter_values", "charging_sessions"

@@ -10,4 +10,9 @@ export default class extends Controller {
   close() {
     this.boxTarget.close()
   }
+
+  // A live update must not close or reset a box someone is filling in.
+  keep(event) {
+    if (this.boxTarget.open && event.target === this.boxTarget) event.preventDefault()
+  }
 }

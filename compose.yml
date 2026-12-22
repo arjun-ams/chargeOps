@@ -108,6 +108,7 @@ services:
     environment:
       SIM_SECRET: ${SIM_SECRET:-}
       FLEET: ${FLEET:-}
+      SILENT: ${SILENT:-WF-06}
     volumes:
       - ./simulator/fleet:/fleet:ro
     depends_on: [gateway]

@@ -6,6 +6,7 @@ module Gateway
     CHARGERS = "ocpp:chargers"
     INBOUND = "ocpp:inbound"
     RESULTS = "ocpp:results"
+    COMMANDS = "ocpp:commands"
     # Old entries are trimmed, so a long consumer outage cannot fill the disk.
     STREAM_LIMIT = 100_000
 
@@ -24,6 +25,14 @@ module Gateway
     # Rails leaves the whole reply frame here. It is read once and removed.
     def take_reply(charger, connection_id, message_id)
       guard { @redis.getdel("ocpp:reply:#{charger}:#{connection_id}:#{message_id}") }
+    end
+
+    def last_command_id
+      guard { @redis.xrevrange(COMMANDS, "+", "-", count: 1).dig(0, 0) || "0-0" }
+    end
+
+    def commands_after(id)
+      guard { @redis.xrange(COMMANDS, "(#{id}", "+") }
     end
 
     private

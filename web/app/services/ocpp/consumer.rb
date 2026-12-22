@@ -2,6 +2,9 @@ module Ocpp
   # Reads charger messages one at a time, in order: save, reply, then mark as done.
   class Consumer
     STREAM = "ocpp:inbound"
+    RESULTS = "ocpp:results"
+    # Answers to our commands are looked at first, so chatter cannot hold them back.
+    STREAMS = [ RESULTS, STREAM ].freeze
     GROUP = "rails"
     TRIES = "ocpp:tries"
     MAX_TRIES = 3
@@ -43,16 +46,16 @@ module Ocpp
 
     # Handles one entry. Returns false when there was none.
     def step
-      id, fields = unfinished_entry || new_entry
+      stream, id, fields = unfinished_entry || new_entry
       return false unless id
 
-      process(id, fields)
+      process(stream, id, fields)
       true
     rescue Redis::CommandError => error
-      # Redis lost the group, for example after being emptied.
+      # Redis lost the groups, for example after being emptied.
       raise unless error.message.start_with?("NOGROUP")
 
-      create_group
+      create_groups
       false
     end
 
@@ -64,32 +67,43 @@ module Ocpp
     def new_entry = read(">", block: @block_ms)
 
     def read(from, block: nil)
-      @redis.xreadgroup(GROUP, GROUP, STREAM, from, count: 1, block: block).fetch(STREAM, []).first
+      found = @redis.xreadgroup(GROUP, GROUP, STREAMS, STREAMS.map { from }, count: 1, block: block)
+      STREAMS.each do |stream|
+        entry = found.fetch(stream, []).first
+        return [ stream, *entry ] if entry
+      end
+      nil
     end
 
-    def create_group
-      @redis.xgroup(:create, STREAM, GROUP, "0", mkstream: true)
-    rescue Redis::CommandError => error
-      raise unless error.message.start_with?("BUSYGROUP")
+    def create_groups
+      STREAMS.each do |stream|
+        @redis.xgroup(:create, stream, GROUP, "0", mkstream: true)
+      rescue Redis::CommandError => error
+        raise unless error.message.start_with?("BUSYGROUP")
+      end
     end
 
-    def process(id, fields)
+    def process(stream, id, fields)
       # Trimmed from the stream while still unfinished: nothing is left to handle.
-      return done(id) if fields.blank?
+      return done(stream, id) if fields.blank?
 
       changed = nil
       Rails.application.executor.wrap do
-        message = Message.from(fields)
-        frame = Dispatcher.call(message) { |charger| changed = charger.id }
-        reply(message, frame) if frame
+        if stream == RESULTS
+          changed = Commands::Answer.call(fields)
+        else
+          message = Message.from(fields)
+          frame = Dispatcher.call(message) { |charger| changed = charger.id }
+          reply(message, frame) if frame
+        end
       end
-      done(id)
+      done(stream, id)
       # After the reply and the mark, so a screen never delays a charger.
       Network::Broadcast.call(changed) if changed
     rescue Redis::BaseError, *OUTAGES
       raise
     rescue StandardError => error
-      failed(id, fields, error)
+      failed(stream, id, fields, error)
     end
 
     def reply(message, frame)
@@ -97,14 +111,14 @@ module Ocpp
       @redis.set(key, JSON.generate(frame), ex: REPLY_SECONDS)
     end
 
-    def failed(id, fields, error)
-      tries = @redis.hincrby(TRIES, id, 1)
+    def failed(stream, id, fields, error)
+      tries = @redis.hincrby(TRIES, tries_key(stream, id), 1)
       Rails.logger.error("OCPP #{fields['action'].presence || fields['type']} from #{fields['charger']} failed " \
                          "(try #{tries}): #{error.class}: #{error.message}")
       return sleep(@retry_delay) if tries < MAX_TRIES
 
-      set_aside(id, fields, error)
-      done(id)
+      set_aside(tries_key(stream, id), fields, error)
+      done(stream, id)
     end
 
     def set_aside(id, fields, error)
@@ -122,9 +136,12 @@ module Ocpp
       reply(message, [ Dispatcher::ERROR, message.message_id, "InternalError", "Could not be handled", {} ])
     end
 
-    def done(id)
-      @redis.xack(STREAM, GROUP, id)
-      @redis.hdel(TRIES, id)
+    # Both streams number their entries the same way, so one is marked apart.
+    def tries_key(stream, id) = stream == RESULTS ? "results:#{id}" : id
+
+    def done(stream, id)
+      @redis.xack(stream, GROUP, id)
+      @redis.hdel(TRIES, tries_key(stream, id))
     end
   end
 end

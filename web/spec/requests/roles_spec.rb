@@ -25,7 +25,7 @@ RSpec.describe "Role checks", type: :request do
   end
 
   def snapshot
-    [ Site, Tariff, Charger, Connector, Customer, IdTag, User, AuditLog, Alert ].map { |model| model.order(:id).map(&:attributes) }
+    [ Site, Tariff, Charger, Connector, Customer, IdTag, User, AuditLog, Alert, Command ].map { |model| model.order(:id).map(&:attributes) }
   end
 
   it "finds routes to check" do

@@ -12,6 +12,18 @@ class ChargerLiveComponent < ViewComponent::Base
     { "online" => "Came online", "offline" => "Went offline", "boot" => "Restarted" }.fetch(event.kind, plug)
   end
 
+  COMMAND_STATES = {
+    "sending" => [ "Sending", "text-warn", "◔" ], "accepted" => [ "Accepted", "text-ok", "✓" ],
+    "rejected" => [ "Rejected", "text-bad", "⊘" ], "timed_out" => [ "Timed out", "text-off", "○" ]
+  }.freeze
+
+  def command_state(command)
+    word, colour, icon = COMMAND_STATES.fetch(command.status)
+    # Say what the charger said when it differs, such as "NotSupported".
+    word = "#{word} (#{command.charger_answer})" if command.status == "rejected" && command.charger_answer != "Rejected"
+    tag.span(class: "font-semibold #{colour}") { tag.span(icon, "aria-hidden": true) + " " + word }
+  end
+
   def machine
     [ [ "Vendor", @charger.vendor ], [ "Model", @charger.model ], [ "Serial", @charger.serial_number ], [ "Firmware", @charger.firmware_version ] ]
       .select { |_, value| value.present? }
@@ -43,6 +55,19 @@ class ChargerLiveComponent < ViewComponent::Base
             </li>
           <% end %>
         </ul>
+      <% end %>
+
+      <% if @details.commands.any? %>
+        <%= render TableComponent.new(headers: [ "Sent", "Command", "Answer", "By" ]) do %>
+          <% @details.commands.each do |command| %>
+            <tr>
+              <td><%= l command.created_at, format: :short %></td>
+              <td><%= command.label %><%= ", plug \#{command.connector.number}" if command.connector %></td>
+              <td role="status"><%= command_state(command) %></td>
+              <td><%= command.requested_by.name %></td>
+            </tr>
+          <% end %>
+        <% end %>
       <% end %>
 
       <% if machine.any? %>

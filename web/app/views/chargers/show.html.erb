@@ -13,6 +13,10 @@
   <% end %>
 <% end %>
 <%= render "shared/live", stream: Network::Broadcast.charger_stream(@charger.id) %>
+<% if policy(Command).create? %>
+  <%= turbo_stream_from ChargerControlsComponent.stream(@charger.id) %>
+  <%= render ChargerControlsComponent.new(@details) %>
+<% end %>
 <%= render ChargerLiveComponent.new(@details) %>
 <% if policy(Connector).create? && @charger.connectors.size < Charger::MAX_CONNECTORS %>
   <%= button_to "Add a connector", charger_connectors_path(@charger), class: "btn" %>

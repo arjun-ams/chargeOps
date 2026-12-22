@@ -9,7 +9,9 @@ module Network
       Rails.application.executor.wrap do
         push(HOME, "network-live", HomeNetworkComponent.new(Snapshot.load))
         charger_ids.each do |id|
-          push(charger_stream(id), "charger-live", ChargerLiveComponent.new(ChargerDetails.load(id)))
+          details = ChargerDetails.load(id)
+          push(charger_stream(id), "charger-live", ChargerLiveComponent.new(details))
+          push(ChargerControlsComponent.stream(id), "charger-controls", ChargerControlsComponent.new(details))
         end
       end
     rescue StandardError => error

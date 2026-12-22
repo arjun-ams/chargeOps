@@ -35,6 +35,11 @@ module Gateway
       disconnected
     end
 
+    def send_command(message_id, action, payload)
+      log("command_sent", action: action, message_id: message_id)
+      write(JSON.generate([ CALL, message_id, action, payload ]))
+    end
+
     def close
       log("replaced")
       @socket.close

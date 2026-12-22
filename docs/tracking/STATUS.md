@@ -5,13 +5,13 @@ Updated: 2026-12-22
 | | |
 | --- | --- |
 | Current phase | Phase 3 (Control and billing) |
-| Last finished task | P3-01, notifications |
+| Last finished task | P3-02, remote commands |
 | Task in progress | None |
-| Task file | `tasks/P3-01-notifications.md` |
+| Task file | `tasks/P3-02-remote-commands.md` |
 
 ## Next step
 
-Phase 3: remote start, stop, reset and unlock. Explain it to Arjun and wait before coding.
+Phase 3: live session page, then bills. Explain it to Arjun and wait before coding.
 
 ## Blockers
 

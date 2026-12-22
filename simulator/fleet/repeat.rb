@@ -11,10 +11,7 @@ Sync do
     charger.boot
     start = { connectorId: 1, idTag: "RFID-123", meterStart: 1000, timestamp: Time.now.utc.iso8601(3) }
     frame = [ 2, "repeat-#{SecureRandom.hex(4)}", "StartTransaction", start ]
-    ids = 2.times.map do
-      charger.send_frame(frame)
-      charger.answer_to(frame[1]).fetch("transactionId")
-    end
+    ids = 2.times.map { charger.exchange(frame).fetch("transactionId") }
     charger.call("StopTransaction", transactionId: ids.first, meterStop: 1500, timestamp: Time.now.utc.iso8601(3))
 
     puts "#{identity}: sent the same start twice, got transaction IDs #{ids.join(' and ')}"

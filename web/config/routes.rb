@@ -10,6 +10,7 @@ Rails.application.routes.draw do
   end
   resources :chargers, only: %i[ index show edit update ] do
     resources :connectors, only: :create
+    resources :commands, only: :create
     resource :password, only: :create, controller: "charger_passwords"
   end
   resources :customers, except: :destroy do

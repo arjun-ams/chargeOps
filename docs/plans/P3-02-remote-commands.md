@@ -1,6 +1,6 @@
 # P3-02 plan: remote commands
 
-Status: **waiting for Arjun's OK. No code yet.**
+Status: **confirmed by Arjun and built.**
 
 ## Goal
 An operator can start, stop, restart and unlock a charger from its page, and watch the answer

@@ -157,6 +157,28 @@ RSpec.describe Gateway do
     end
   end
 
+  describe "commands" do
+    def command(charger: "KR-12", id: "c9", expires_at: Time.now + 30)
+      redis.xadd("ocpp:commands", { "charger" => charger, "msg_id" => id, "action" => "Reset",
+        "payload" => JSON.generate(type: "Soft"), "expires_at" => expires_at.utc.iso8601(3) })
+    end
+
+    it "sends a command to the connected charger, dropping expired ones and other chargers'" do
+      command(id: "old")
+
+      serving(app) do |port, task|
+        socket = connect(port, password: raw_key)
+        eventually(task) { app.connections["KR-12"] }
+        command(id: "late", expires_at: Time.now - 1)
+        command(id: "elsewhere", charger: "KR-13")
+        command
+
+        expect(JSON.parse(socket.read.buffer)).to eq([ 2, "c9", "Reset", { "type" => "Soft" } ])
+        socket.close
+      end
+    end
+  end
+
   describe "connections" do
     it "closes the older connection and reports each disconnect with its own ID" do
       serving(app) do |port, task|

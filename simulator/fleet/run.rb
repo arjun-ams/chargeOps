@@ -5,11 +5,13 @@ require_relative "charger"
 
 $stdout.sync = true
 secret = ENV.fetch("SIM_SECRET")
+# Chargers that never answer commands, such as "WF-06".
+silent = ENV.fetch("SILENT", "").split(",")
 
 Async do |task|
   ENV.fetch("FLEET").split(",").each do |entry|
     identity, plugs, max_power_w = entry.split(":")
-    charger = FleetCharger.new(identity, plugs: Integer(plugs), max_power_w: Integer(max_power_w), secret: secret)
+    charger = FleetCharger.new(identity, plugs: Integer(plugs), max_power_w: Integer(max_power_w), secret: secret, silent: silent.include?(identity))
 
     task.async do
       wait = 1

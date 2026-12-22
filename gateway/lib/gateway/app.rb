@@ -21,6 +21,7 @@ module Gateway
       @bus = bus
       @login = Login.new(bus)
       @connections = Connections.new
+      @commands = Commands.new(bus: bus, connections: @connections)
       @timing = { reply_timeout: reply_timeout, poll_interval: poll_interval }
     end
 
@@ -46,6 +47,7 @@ module Gateway
     end
 
     def accept(env, charger)
+      @commands.start
       Async::WebSocket::Adapters::Rack.open(env, protocols: [ PROTOCOL ], handler: Socket) do |socket|
         connection = Connection.new(socket: socket, charger: charger, bus: @bus, **@timing)
         # Registered only once Redis has the "connected" event, so Rails hears of it first.
