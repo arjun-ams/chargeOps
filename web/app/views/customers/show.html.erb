@@ -17,10 +17,10 @@
             <% if tag.status == "active" %>
               <%= render DialogComponent.new(button: "Block", title: "Block card #{tag.code}?") do %>
                 <p class="mb-3">It will not be able to start a charge.</p>
-                <%= button_to "Block card", id_tag_path(tag), method: :patch, params: { id_tag: { status: "blocked" } }, class: "btn btn-primary" %>
+                <%= button_to "Block card", id_tag_path(tag), method: :patch, params: { id_tag: { status: "blocked" } }, class: "btn btn-primary", data: { turbo_submits_with: "Blocking…" } %>
               <% end %>
             <% else %>
-              <%= button_to "Unblock", id_tag_path(tag), method: :patch, params: { id_tag: { status: "active" } }, class: "btn" %>
+              <%= button_to "Unblock", id_tag_path(tag), method: :patch, params: { id_tag: { status: "active" } }, class: "btn", data: { turbo_submits_with: "Unblocking…" } %>
             <% end %>
           <% end %>
         </td>

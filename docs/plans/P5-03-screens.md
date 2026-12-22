@@ -1,6 +1,6 @@
 # P5-03 plan: loading, empty and error screens
 
-Status: **waiting for Arjun's OK. No code yet.**
+Status: **confirmed by Arjun and built.**
 
 ## Goal
 No page leaves you wondering: it says it is working, that there is nothing yet, or what went wrong.

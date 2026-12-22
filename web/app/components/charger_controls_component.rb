@@ -36,10 +36,10 @@ class ChargerControlsComponent < ViewComponent::Base
                 <% if @details.active_session(connector) %>
                   <%= render DialogComponent.new(button: "Stop charging", title: "Stop the charge on plug \#{connector.number}?", id: "stop-\#{connector.id}") do %>
                     <p class="mb-3">The car stops getting energy.</p>
-                    <%= button_to "Stop charging", charger_commands_path(@charger), params: { kind: "remote_stop", connector_id: connector.id }, class: "btn btn-primary", form: { data: { turbo_submits_with: "Sending…" } } %>
+                    <%= button_to "Stop charging", charger_commands_path(@charger), params: { kind: "remote_stop", connector_id: connector.id }, class: "btn btn-primary", data: { turbo_submits_with: "Sending…" } %>
                   <% end %>
                 <% end %>
-                <%= button_to "Unlock plug", charger_commands_path(@charger), params: { kind: "unlock_connector", connector_id: connector.id }, class: "btn", form: { data: { turbo_submits_with: "Sending…" } } %>
+                <%= button_to "Unlock plug", charger_commands_path(@charger), params: { kind: "unlock_connector", connector_id: connector.id }, class: "btn", data: { turbo_submits_with: "Sending…" } %>
               </li>
             <% end %>
           </ul>

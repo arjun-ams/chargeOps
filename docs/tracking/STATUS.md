@@ -4,12 +4,14 @@ Updated: 2026-12-22
 
 | | |
 | --- | --- |
-| Current phase | Phase 4 (The AI layer) |
-| Last finished task | P4-09, Groq backup |
+| Current phase | Phase 5, only P5-03 (Arjun). Phase 4 not signed off |
+| Last finished task | P5-03, screens and speed |
 | Task in progress | None |
-| Task file | `tasks/P4-09-groq-backup.md` |
+| Task file | `tasks/P5-03-screens.md` |
 
 ## Next step
+
+Wait for Arjun to pick the next task.
 
 Phase 4's "Done when": the in-app half passed on Groq (22 Dec). The Claude half needs Arjun to
 connect Claude Code to the MCP server and ask the same question; then wait for Arjun's OK.

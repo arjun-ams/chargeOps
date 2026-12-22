@@ -5,7 +5,7 @@
       <div class="flex flex-wrap gap-2">
         <%= render DialogComponent.new(button: "New password", title: "Make a new password?") do %>
           <p class="mb-3">The charger cannot log in until you enter the new password on it.</p>
-          <%= button_to "Make new password", charger_password_path(@charger), class: "btn btn-primary", form: { data: { turbo: false } } %>
+          <%= button_to "Make new password", charger_password_path(@charger), class: "btn btn-primary", data: { controller: "busy", action: "click->busy#show", busy_words_value: "Making…" }, form: { data: { turbo: false } } %>
         <% end %>
         <%= render ButtonComponent.new("Edit", href: edit_charger_path(@charger), primary: true) %>
       </div>
@@ -19,5 +19,5 @@
 <% end %>
 <%= render ChargerLiveComponent.new(@details) %>
 <% if policy(Connector).create? && @charger.connectors.size < Charger::MAX_CONNECTORS %>
-  <%= button_to "Add a connector", charger_connectors_path(@charger), class: "btn" %>
+  <%= button_to "Add a connector", charger_connectors_path(@charger), class: "btn", data: { turbo_submits_with: "Adding…" } %>
 <% end %>

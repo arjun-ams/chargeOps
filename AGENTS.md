@@ -33,6 +33,8 @@ Hotwire, Tailwind, Solid Queue, Pundit, RSpec, Docker Compose, Kamal.
 ## 4. Commands
 
 Ruby is not on the Windows host; commands run in Docker. App: http://localhost:3100, gateway: port 9000.
+For speed, code is not reloaded: after a change run `docker compose restart web worker consumer`,
+or start with `RELOAD_CODE=1` (slow). Logs: `docker compose logs web`.
 
 | Purpose | Command | State |
 | --- | --- | --- |

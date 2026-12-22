@@ -11,6 +11,6 @@
   <% end %>
   <div class="contents md:mt-auto md:flex md:flex-col">
     <button type="button" class="nav-link cursor-pointer" data-controller="theme" data-action="theme#toggle"><%= icon :theme %><span>Theme</span></button>
-    <%= button_to session_path, method: :delete, class: "nav-link w-full cursor-pointer", form_class: "flex min-w-0 flex-1 md:block" do %><%= icon :logout %><span>Sign out</span><% end %>
+    <%= button_to session_path, method: :delete, class: "nav-link w-full cursor-pointer", data: { turbo_submits_with: "Signing out…" }, form_class: "flex min-w-0 flex-1 md:block" do %><%= icon :logout %><span>Sign out</span><% end %>
   </div>
 </nav>

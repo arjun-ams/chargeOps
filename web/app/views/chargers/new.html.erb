@@ -7,5 +7,5 @@
     <label for="connector_count" class="mb-1 block font-semibold">Connectors (plugs)</label>
     <%= number_field_tag :connector_count, params[:connector_count] || 1, min: 1, max: Charger::MAX_CONNECTORS, class: "input" %>
   </div>
-  <%= form.submit "Save charger", class: "btn btn-primary" %>
+  <%= form.submit "Save charger", class: "btn btn-primary", data: { turbo_submits_with: "Saving…" } %>
 <% end %>

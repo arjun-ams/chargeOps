@@ -8,6 +8,8 @@ class MorbisMessageComponent < ViewComponent::Base
 
   def mine? = @message["role"] == "user"
 
+  def give_up_at = (Time.iso8601(@message["at"]) + Morbis::History::STUCK_AFTER).iso8601
+
   erb_template <<~ERB
     <div id="message-<%= @message['id'] %>" class="<%= mine? ? 'ask-you' : 'ask-bot' %>">
       <% if mine? %>
@@ -15,10 +17,16 @@ class MorbisMessageComponent < ViewComponent::Base
       <% else %>
         <p class="text-xs font-bold text-accent">Morbis</p>
         <% if @message["state"] == "working" && @message["text"].blank? %>
-          <p class="text-muted" role="status"><%= @message["doing"] || "Thinking…" %></p>
+          <div data-controller="stale" data-stale-ends-value="<%= give_up_at %>">
+            <p class="text-muted" role="status" data-stale-target="waiting"><%= @message["doing"] || "Thinking…" %></p>
+            <div class="flex flex-col items-start gap-2" data-stale-target="lost" hidden>
+              <p class="text-bad" role="alert"><span aria-hidden="true">⊘</span> No answer arrived.</p>
+              <% if @question %><%= button_to "Try again", helpers.ask_path, params: { question: @question }, class: "btn", data: { turbo_submits_with: "Asking…" } %><% end %>
+            </div>
+          </div>
         <% elsif @message["state"] == "failed" %>
           <p class="text-bad" role="alert"><span aria-hidden="true">⊘</span> <%= @message["text"] %></p>
-          <% if @question %><%= button_to "Try again", helpers.ask_path, params: { question: @question }, class: "btn" %><% end %>
+          <% if @question %><%= button_to "Try again", helpers.ask_path, params: { question: @question }, class: "btn", data: { turbo_submits_with: "Asking…" } %><% end %>
         <% else %>
           <div class="whitespace-pre-line"><%= @message["text"] %></div>
           <% if @message["doing"] %><p class="text-muted" role="status"><%= @message["doing"] %></p><% end %>

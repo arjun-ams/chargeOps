@@ -2,7 +2,7 @@
 RubyLLM.configure do |config|
   # Tests never get the key, so none can spend the free limit.
   config.gemini_api_key = ENV["GEMINI_API_KEY"].presence unless Rails.env.test?
-  config.request_timeout = 30
+  config.request_timeout = 15
   # No repeats: each one uses up a free request, and there is a backup.
   config.max_retries = 0
 end

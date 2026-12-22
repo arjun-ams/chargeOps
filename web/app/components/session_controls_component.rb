@@ -15,7 +15,7 @@ class SessionControlsComponent < ViewComponent::Base
       <% if stoppable? %>
         <%= render DialogComponent.new(button: "Stop charging", title: "Stop this charge?", id: "session-stop") do %>
           <p class="mb-3">The car stops getting energy.</p>
-          <%= button_to "Stop charging", helpers.charger_commands_path(@charger), params: { kind: "remote_stop", connector_id: @session.connector_id }, class: "btn btn-primary", form: { data: { turbo_submits_with: "Sending…" } } %>
+          <%= button_to "Stop charging", helpers.charger_commands_path(@charger), params: { kind: "remote_stop", connector_id: @session.connector_id }, class: "btn btn-primary", data: { turbo_submits_with: "Sending…" } %>
         <% end %>
       <% end %>
     </div>

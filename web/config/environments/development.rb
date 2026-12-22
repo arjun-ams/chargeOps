@@ -6,11 +6,15 @@ Rails.application.configure do
 
   # Settings specified here will take precedence over those in config/application.rb.
 
-  # Make code changes take effect immediately without server restart.
-  config.enable_reloading = true
-
-  # Do not eager load code on boot.
-  config.eager_load = false
+  # Picking up code changes without a restart means checking every file on every request, which is
+  # very slow on a Windows folder shared into Docker. So it is off: run with RELOAD_CODE=1 to turn
+  # it on, otherwise restart web, worker and consumer after changing code.
+  reload = ENV["RELOAD_CODE"] == "1"
+  config.enable_reloading = reload
+  config.eager_load = !reload
+  config.assets.sweep_cache = reload
+  # Writing every query to the log slows each page too.
+  config.log_level = :info unless reload
 
   # Show full error reports.
   config.consider_all_requests_local = true
@@ -47,10 +51,10 @@ Rails.application.configure do
   config.active_support.deprecation = :log
 
   # Raise an error on page load if there are pending migrations.
-  config.active_record.migration_error = :page_load
+  config.active_record.migration_error = :page_load if reload
 
   # Highlight code that triggered database queries in logs.
-  config.active_record.verbose_query_logs = true
+  config.active_record.verbose_query_logs = reload
 
   # Append comments with runtime information tags to SQL queries in logs.
   config.active_record.query_log_tags_enabled = true
@@ -68,7 +72,7 @@ Rails.application.configure do
   # config.i18n.raise_on_missing_translations = true
 
   # Annotate rendered view with file names.
-  config.action_view.annotate_rendered_view_with_filenames = true
+  config.action_view.annotate_rendered_view_with_filenames = reload
 
   # Uncomment if you wish to allow Action Cable access from any origin.
   # config.action_cable.disable_request_forgery_protection = true

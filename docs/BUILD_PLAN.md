@@ -160,7 +160,7 @@ The 20 test questions matter most. An assistant that looks clever but gives wron
 
 **Goal:** a stranger can open it and be impressed without your help.
 
-- [ ] Finish every loading, empty and error screen
+- [x] Finish every loading, empty and error screen
 - [ ] Smooth the motion, and check the phone layout on a real phone
 - [ ] Check keyboard use, contrast and reduced motion
 - [ ] Run all 20 chargers together with no lost sessions

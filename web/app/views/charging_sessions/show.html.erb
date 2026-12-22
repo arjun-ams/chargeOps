@@ -13,7 +13,7 @@
   <div class="flex justify-end">
     <%= render DialogComponent.new(button: "Mark as checked", title: "Mark this session as checked?", id: "session-review") do %>
       <p class="mb-3">It leaves the review list. The bill does not change.</p>
-      <%= button_to "Mark as checked", charging_session_review_path(@details.session), class: "btn btn-primary", form: { data: { turbo_submits_with: "Saving…" } } %>
+      <%= button_to "Mark as checked", charging_session_review_path(@details.session), class: "btn btn-primary", data: { turbo_submits_with: "Saving…" } %>
     <% end %>
   </div>
 <% end %>

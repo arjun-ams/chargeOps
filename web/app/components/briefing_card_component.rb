@@ -4,6 +4,8 @@ class BriefingCardComponent < ViewComponent::Base
     @summary = summary
   end
 
+  def early? = Time.current.hour < Briefings::HOUR
+
   def figures
     stats = @summary.stats
     [ [ "Faults", stats["faults"] ], [ "Offline drops", stats["offline_drops"] ], [ "Stuck charges", stats["stuck_charges"] ],
@@ -11,7 +13,10 @@ class BriefingCardComponent < ViewComponent::Base
   end
 
   erb_template <<~ERB
-    <div id="briefing" class="<%= "hidden" unless @summary %>">
+    <div id="briefing" class="<%= "hidden" unless @summary || early? %>">
+      <% if early? && !@summary %>
+        <p class="card text-muted">Today's briefing arrives at 08:00.</p>
+      <% end %>
       <% if @summary %>
         <section class="card flex flex-col gap-3" aria-labelledby="briefing-title">
           <h2 id="briefing-title" class="text-base font-bold">Morning briefing, <%= l @summary.day, format: "%-d %B" %></h2>

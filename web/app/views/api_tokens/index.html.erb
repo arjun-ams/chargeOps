@@ -11,7 +11,7 @@
 <% end %>
 <%= form_with url: api_tokens_path, scope: :api_token, class: "card flex max-w-lg flex-col gap-3", data: { turbo: false } do |form| %>
   <%= render FieldComponent.new(form:, attribute: :name, label: "Name, such as My laptop", maxlength: 60, required: true) %>
-  <%= form.submit "New token", class: "btn btn-primary" %>
+  <%= form.submit "New token", class: "btn btn-primary", data: { controller: "busy", action: "click->busy#show", busy_words_value: "Making…" } %>
 <% end %>
 <% if @tokens.empty? %>
   <%= render EmptyStateComponent.new(title: "No tokens yet", message: "Make one above to connect an AI app.") %>
@@ -28,7 +28,7 @@
           <% if token.usable? %>
             <%= render DialogComponent.new(button: "Revoke", title: "Revoke #{token.name}?", id: "revoke-#{token.id}") do %>
               <p class="mb-3">The app using it loses access at once.</p>
-              <%= button_to "Revoke token", api_token_path(token), method: :delete, class: "btn btn-primary" %>
+              <%= button_to "Revoke token", api_token_path(token), method: :delete, class: "btn btn-primary", data: { turbo_submits_with: "Revoking…" } %>
             <% end %>
           <% end %>
         </td>

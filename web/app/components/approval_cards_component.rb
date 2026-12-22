@@ -20,8 +20,8 @@ class ApprovalCardsComponent < ViewComponent::Base
           <div class="flex flex-col gap-2" data-controller="countdown" data-countdown-ends-value="<%= action.expires_at.iso8601 %>">
             <p class="font-semibold text-warn" role="status"><span aria-hidden="true">◔</span> Waiting for your approval · <span data-countdown-target="clock" class="tabular-nums">Expires in <%= clock(action) %></span></p>
             <div class="flex flex-wrap gap-2" data-countdown-target="buttons">
-              <%= button_to "Approve restart", helpers.pending_action_approval_path(action), class: "btn btn-primary", form: { data: { turbo_submits_with: "Approving…" } } %>
-              <%= button_to "Decline", helpers.pending_action_decline_path(action), class: "btn", form: { data: { turbo_submits_with: "Declining…" } } %>
+              <%= button_to "Approve restart", helpers.pending_action_approval_path(action), class: "btn btn-primary", data: { turbo_submits_with: "Approving…" } %>
+              <%= button_to "Decline", helpers.pending_action_decline_path(action), class: "btn", data: { turbo_submits_with: "Declining…" } %>
             </div>
           </div>
         </section>

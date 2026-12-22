@@ -3,5 +3,5 @@
   "How much did Koramangala earn today?", "What is KR-13 doing?" ].to_json } do %>
   <%= text_field_tag :question, nil, id: "ask-bar", maxlength: MorbisController::MAX_LENGTH, required: true, autocomplete: "off",
     class: "input", placeholder: "Ask Morbis…", "aria-label": "Ask Morbis a question (Ctrl K opens this)", data: { typing_target: "input" } %>
-  <%= submit_tag "Ask", name: nil, class: "btn" %>
+  <%= submit_tag "Ask", name: nil, class: "btn", data: { turbo_submits_with: "Asking…" } %>
 <% end %>

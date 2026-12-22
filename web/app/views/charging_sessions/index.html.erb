@@ -11,7 +11,7 @@
   <label class="flex flex-col gap-1 text-xs text-muted">Charger
     <%= form.select :charger_id, @chargers, { include_blank: "All", selected: params[:charger_id] }, class: "input" %>
   </label>
-  <%= form.submit "Show", name: nil, class: "btn btn-primary" %>
+  <%= form.submit "Show", name: nil, class: "btn btn-primary", data: { turbo_submits_with: "Looking…" } %>
 <% end %>
 <% if @page.sessions.any? %>
   <%= render SessionListComponent.new(sessions: @page.sessions,
