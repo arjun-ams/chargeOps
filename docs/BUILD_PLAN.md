@@ -128,7 +128,7 @@ This is the hardest phase. Get one charger working from end to end before starti
 - [ ] Live session page: graph, energy and cost counting up
 - [ ] Bills: price copied at the start, whole numbers, one per session
 - [ ] Session list, and each customer’s history
-- [ ] Alerts for offline, fault and stuck, sent to Slack or email, with an acknowledge button
+- [ ] Alerts for offline, fault and stuck, shown in the app (bell and Notifications), with an acknowledge button
 - [ ] A review list for sessions that never got a stop
 
 **Done when:** a visit goes from card tap to a ₹245 bill without one page refresh, and Reset moves from Sending to Accepted on screen.
@@ -282,5 +282,5 @@ Still to decide:
 
 - [ ] Domain name and VPS provider (needed for phase 0)
 - [x] Which OCPP simulator to use: [shiv3/ocpp-cp-simulator](https://github.com/shiv3/ocpp-cp-simulator)
-- [ ] Slack or email for alerts (needed for phase 3)
+- [ ] Slack or email for alerts (later; in the app only for now)
 - [ ] LLM provider and monthly spending limit (needed for phase 4)
