@@ -5,14 +5,14 @@ Updated: 2026-12-22
 | | |
 | --- | --- |
 | Current phase | Phase 4 (The AI layer) |
-| Last finished task | P4-04, Ask Morbis |
+| Last finished task | P4-05, "Explain this" |
 | Task in progress | None |
-| Task file | `tasks/P4-04-ask-morbis.md` |
+| Task file | `tasks/P4-05-explain-this.md` |
 
 ## Next step
 
-Phase 4: "Explain this" on alerts. Explain it to Arjun and wait before coding.
-Arjun has still to try Morbis, and the MCP server from Claude Code.
+Phase 4: the 08:00 morning briefing. Explain it to Arjun and wait before coding.
+Arjun has still to try "Explain this", and the MCP server from Claude Code.
 
 ## Blockers
 

@@ -1,6 +1,6 @@
 # P4-05 plan: "Explain this" on alerts
 
-Status: **waiting for Arjun's OK. No code yet.**
+Status: **confirmed by Arjun and built.**
 
 ## Goal
 One click on an alert, and Morbis says what happened, the likely cause and what to try.

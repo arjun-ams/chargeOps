@@ -24,6 +24,8 @@ class AlertListComponent < ViewComponent::Base
     ].compact.join(" · ")
   end
 
+  def can_explain?(alert) = @actions && AlertPolicy.new(@user, alert).explain?
+
   erb_template <<~ERB
     <ul id="<%= @id %>" class="flex flex-col divide-y divide-line">
       <% if @alerts.empty? %>
@@ -41,8 +43,15 @@ class AlertListComponent < ViewComponent::Base
             <p class="text-muted"><%= alert.detail %></p>
             <p class="text-xs text-muted"><%= state(alert) %></p>
           </div>
-          <% if can_acknowledge?(alert) %>
-            <%= button_to "Acknowledge", alert_acknowledgement_path(alert), class: "btn", form: { data: { turbo_submits_with: "Saving…" } } %>
+          <% if can_acknowledge?(alert) || can_explain?(alert) %>
+            <div class="flex flex-wrap gap-2">
+              <% if can_acknowledge?(alert) %>
+                <%= button_to "Acknowledge", alert_acknowledgement_path(alert), class: "btn", form: { data: { turbo_submits_with: "Saving…" } } %>
+              <% end %>
+              <% if can_explain?(alert) %>
+                <%= button_to "Explain this", alert_explanation_path(alert), class: "btn", form: { data: { turbo_submits_with: "Asking…" } } %>
+              <% end %>
+            </div>
           <% end %>
         </li>
       <% end %>

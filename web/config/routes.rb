@@ -23,6 +23,7 @@ Rails.application.routes.draw do
   end
   resources :alerts, only: :index do
     resource :acknowledgement, only: :create, controller: "alert_acknowledgements"
+    resource :explanation, only: :create, controller: "alert_explanations"
   end
   resources :alert_reads, only: :create
   resource :ask, only: %i[ show create destroy ], controller: "morbis"

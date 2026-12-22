@@ -21,9 +21,7 @@ class MorbisController < ApplicationController
     history.clear if params[:fresh]
     return redirect_to(ask_path, alert: "Wait for the answer to your last question.", status: :see_other) if history.waiting?
 
-    @question = history.add(role: "user", text: question)
-    @answer = history.add(role: "assistant", state: "working")
-    AskJob.perform_later(Current.user.id, @answer["id"])
+    @question, @answer = Morbis::Start.call(Current.user, question)
 
     respond_to do |format|
       format.turbo_stream
