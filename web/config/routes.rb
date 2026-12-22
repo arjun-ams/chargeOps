@@ -25,6 +25,10 @@ Rails.application.routes.draw do
     resource :acknowledgement, only: :create, controller: "alert_acknowledgements"
   end
   resources :alert_reads, only: :create
+  resources :pending_actions, only: [] do
+    resource :approval, only: :create, controller: "action_approvals"
+    resource :decline, only: :create, controller: "action_declines"
+  end
   resources :api_tokens, only: %i[ index create destroy ]
   post "mcp", to: "mcp#create"
   # The server keeps no sessions, so there is no stream to open or close.

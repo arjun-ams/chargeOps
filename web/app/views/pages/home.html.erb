@@ -1,6 +1,7 @@
 <%= render PageHeaderComponent.new(title: "Home", subtitle: "Signed in as #{Current.user.name}, #{Current.user.role}") do |header| %>
   <% header.with_action do %><%= render ButtonComponent.new("AI access", href: api_tokens_path) %><% end %>
 <% end %>
+<%= render "shared/approvals" %>
 <% if @snapshot.sites.empty? %>
   <%= render EmptyStateComponent.new(title: "No sites yet", message: "Add your first site, then put chargers on it.") do |empty| %>
     <% empty.with_action do %>

@@ -10,6 +10,8 @@ module AuditLogsHelper
     "command.sent" => "Sent the command:",
     "session.reviewed" => "Checked session",
     "tool.used" => "AI used",
+    "action.approved" => "Approved the AI's restart request", "action.declined" => "Declined the AI's restart request",
+    "action.expired" => "Nobody answered the AI's restart request",
     "api_token.created" => "Made an AI access token:", "api_token.revoked" => "Revoked the AI access token:"
   }.freeze
 

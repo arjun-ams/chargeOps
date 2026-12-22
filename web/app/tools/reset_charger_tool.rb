@@ -13,12 +13,18 @@ class ResetChargerTool < BaseTool
     raise Refused, "#{charger.identity} is offline, so it cannot be restarted." unless charger.online?
 
     action = charger.with_lock do
-      PendingAction.waiting.find_by(charger_id: charger.id) ||
-        PendingAction.create!(charger: charger, requested_by: user, payload: { "type" => self[:type] },
-          reason: self[:reason].truncate(500), expires_at: PendingAction::LIFETIME.from_now)
+      PendingAction.waiting.find_by(charger_id: charger.id) || ask(charger)
     end
+    Actions.broadcast
 
     { request_id: action.id, status: action.current_status, expires_at: stamp(action.expires_at),
       note: "Nothing has been sent. A person must approve this request." }
+  end
+
+  def ask(charger)
+    action = PendingAction.create!(charger: charger, requested_by: user, payload: { "type" => self[:type] },
+      reason: self[:reason].truncate(500), expires_at: PendingAction::LIFETIME.from_now)
+    ExpireActionsJob.set(wait_until: action.expires_at).perform_later
+    action
   end
 end

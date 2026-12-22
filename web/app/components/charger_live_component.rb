@@ -52,7 +52,7 @@ class ChargerLiveComponent < ViewComponent::Base
               <td><%= l command.created_at, format: :short %></td>
               <td><%= command.label %><%= ", plug \#{command.connector.number}" if command.connector %></td>
               <td role="status"><%= render CommandStateComponent.new(command) %></td>
-              <td><%= command.requested_by.name %></td>
+              <td><%= command.requested_by.name %><%= " (AI)" if command.source == "ai" %></td>
             </tr>
           <% end %>
         <% end %>

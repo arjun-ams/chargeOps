@@ -7,7 +7,7 @@
     <% @logs.each do |log| %>
       <li class="card break-words">
         <p class="font-semibold"><%= audit_title(log) %></p>
-        <p class="text-xs text-muted"><%= l log.created_at, format: :short %> · <%= log.user&.name || "System" %> · from <%= log.source == "ai" ? "Morbis" : log.source %></p>
+        <p class="text-xs text-muted"><%= l log.created_at, format: :short %> · <%= log.user&.name || "System" %> · from <%= log.source == "ai" ? "AI" : log.source %></p>
         <% audit_changes(log).each do |line| %>
           <p><%= line %></p>
         <% end %>

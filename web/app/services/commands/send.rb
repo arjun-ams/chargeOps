@@ -4,11 +4,12 @@ module Commands
     FREE = %w[ Available Preparing ].freeze
 
     # "charger" must have its connectors loaded.
-    def self.call(charger:, user:, kind:, connector_id: nil, id_tag_id: nil, reset_type: nil)
-      new(charger, user, kind.to_s).call(connector_id, id_tag_id, reset_type)
+    def self.call(charger:, user:, kind:, connector_id: nil, id_tag_id: nil, reset_type: nil, source: "console")
+      new(charger, user, kind.to_s, source).call(connector_id, id_tag_id, reset_type)
     end
 
-    def initialize(charger, user, kind)
+    def initialize(charger, user, kind, source)
+      @source = source
       @charger = charger
       @user = user
       @kind = kind
@@ -60,8 +61,8 @@ module Commands
         raise NotPossible, "That command is already being sent." if waiting.exists?
 
         command = Command.create!(charger: @charger, connector: (connector unless @kind == "reset"), charging_session: session,
-          requested_by: @user, kind: @kind, payload: payload, message_id: SecureRandom.uuid, expires_at: Command::TIMEOUT.from_now)
-        AuditLog.record!(action: "command.sent", subject: command, actor: @user, details: payload)
+          requested_by: @user, source: @source, kind: @kind, payload: payload, message_id: SecureRandom.uuid, expires_at: Command::TIMEOUT.from_now)
+        AuditLog.record!(action: "command.sent", subject: command, actor: @user, source: @source, details: payload)
         command
       end
     end

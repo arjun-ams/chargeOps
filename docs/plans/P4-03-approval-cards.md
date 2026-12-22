@@ -1,6 +1,6 @@
 # P4-03 plan: approval cards
 
-Status: **waiting for Arjun's OK. No code yet.**
+Status: **confirmed by Arjun and built.**
 
 ## Goal
 A reset that the AI asks for reaches the charger only after a person clicks **Approve**.

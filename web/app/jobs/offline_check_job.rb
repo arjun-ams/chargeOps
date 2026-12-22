@@ -4,6 +4,7 @@ class OfflineCheckJob < ApplicationJob
     # A safety net in case an earlier copy of the logins failed.
     Gateway::SyncChargers.call
     Commands::Expire.call
+    Actions::Expire.call
 
     if Ocpp::Backlog.behind?
       Rails.logger.warn("Consumer is behind, so no charger is marked offline")

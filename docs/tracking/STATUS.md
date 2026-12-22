@@ -5,14 +5,14 @@ Updated: 2026-12-22
 | | |
 | --- | --- |
 | Current phase | Phase 4 (The AI layer) |
-| Last finished task | P4-02, MCP server |
+| Last finished task | P4-03, approval cards |
 | Task in progress | None |
-| Task file | `tasks/P4-02-mcp-server.md` |
+| Task file | `tasks/P4-03-approval-cards.md` |
 
 ## Next step
 
-Arjun tries the MCP server from Claude Code. Then approval cards: explain and wait.
-Before the Ask bar: `GEMINI_API_KEY` in `.env` (decision 0002).
+Phase 4: the Ask bar (Morbis) with Gemini. Explain it to Arjun and wait before coding.
+Arjun has still to try the MCP server from Claude Code.
 
 ## Blockers
 

@@ -1,0 +1,4 @@
+<% if policy(PendingAction).approve? %>
+  <%= turbo_stream_from Actions::STREAM %>
+  <%= render ApprovalCardsComponent.new(Actions.cards) %>
+<% end %>

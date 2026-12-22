@@ -15,5 +15,7 @@ class PendingAction < ApplicationRecord
   scope :waiting, -> { where(status: "pending").where("expires_at > ?", Time.current) }
 
   # A request nobody answered in time counts as expired, whether or not that was saved.
+  def audit_label = "##{id}"
+
   def current_status = status == "pending" && expires_at <= Time.current ? "expired" : status
 end
