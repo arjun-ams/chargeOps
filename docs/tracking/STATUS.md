@@ -11,7 +11,7 @@ Updated: 2026-12-22
 
 ## Next step
 
-Phase 3 "Done when" test, then wait for Arjun's OK before Phase 4.
+Phase 3 "Done when" test passed. Wait for Arjun's OK, then explain Phase 4 before coding.
 
 ## Blockers
 

@@ -20,4 +20,6 @@ Restarting the consumer makes the gateway drop chargers after the reply timeout;
 fleet then never sends its stop. Seen on session 557; likely the cause of many flagged ones.
 
 ## 6. Left to do
-Phase 3 "Done when" test.
+Phase 3 "Done when" test, run 22 Dec 2026, waiting for Arjun's OK:
+- KR-12 visit, page never reloaded: 4, 8, 12.50 kWh, then bill ₹245.00.
+- Restart showed Sending (simulator paused 3 s to see it), then Accepted.
