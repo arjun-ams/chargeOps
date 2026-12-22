@@ -26,11 +26,20 @@ module Morbis
           result[:sessions].map { |s| [ s[:session_id], s[:charger], s[:kwh], s[:cost] ] },
           PATHS.charging_session_path(first[:session_id]), "Session #{first[:session_id]}")
       when "site_summary"
+        return all_sites(result) if result[:sites]
+
         build("#{result[:site]} on #{result[:date]}", [ "Measure", "Value" ], [
           [ "Charges finished", result[:charges_finished] ], [ "Energy billed (kWh)", result[:kwh_billed] ],
           [ "Revenue", result[:revenue] ], [ "Uptime (%)", result[:uptime_percent] || "—" ], [ "Faults", result[:faults] ]
         ], PATHS.sites_path, "Sites")
       end
+    end
+
+    # The total comes first, so a long list of sites can never cut it off.
+    def self.all_sites(result)
+      rows = [ result.merge(site: "All sites") ] + result[:sites]
+      build("All sites on #{result[:date]}", [ "Site", "Charges", "Energy (kWh)", "Revenue" ],
+        rows.map { |row| row.values_at(:site, :charges_finished, :kwh_billed, :revenue) }, PATHS.sites_path, "Sites")
     end
 
     def self.build(title, headers, rows, path, label)
@@ -47,6 +56,6 @@ module Morbis
 
     def self.clock(time) = I18n.l(Time.zone.iso8601(time), format: :short)
 
-    private_class_method :build, :charger_source, :clock
+    private_class_method :all_sites, :build, :charger_source, :clock
   end
 end

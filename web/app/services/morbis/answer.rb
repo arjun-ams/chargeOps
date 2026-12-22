@@ -93,7 +93,7 @@ module Morbis
     end
 
     def doing(tool, inputs)
-      words = format(DOING.fetch(tool), charger: inputs["charger"].to_s.upcase, site: inputs["site"].to_s)
+      words = format(DOING.fetch(tool), charger: inputs["charger"].to_s.upcase, site: inputs["site"].presence || "all sites")
       show(doing: "#{words}…")
     end
 

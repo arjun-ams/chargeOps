@@ -83,6 +83,17 @@ RSpec.describe "AI tools" do
       charges_finished: 1, kwh_billed: 12.5, revenue: "₹245.00", uptime_percent: 90.0, faults: 0)
   end
 
+  it "totals every site in one call when no site is named" do
+    finished
+    other = create(:site, name: "Indiranagar")
+
+    result = use(SiteSummaryTool, date: "2026-12-22")
+
+    expect(result).to include(site: "All sites", charges_finished: 1, kwh_billed: 12.5, revenue: "₹245.00")
+    expect(result[:sites].pluck(:site, :revenue)).to eq([ [ other.name, "₹0.00" ], [ "Koramangala", "₹245.00" ] ])
+    expect(Morbis::Card.from("site_summary", result)["rows"].first).to eq([ "All sites", "1", "12.5", "₹245.00" ])
+  end
+
   it "says what is wrong with bad input instead of failing" do
     expect(use(ChargerStatusTool, charger: "NOPE")).to eq(error: "Charger NOPE was not found.")
     expect(use(ChargerStatusTool)).to eq(error: "charger is needed.")

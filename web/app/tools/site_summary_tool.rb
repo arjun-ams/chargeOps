@@ -1,21 +1,33 @@
 class SiteSummaryTool < BaseTool
-  self.description = "Sums up one site for one day: charges, energy, revenue, uptime and faults."
-  input :site, "Site name", required: true
+  self.description = "Sums up one day: charges, energy, revenue, uptime and faults. For one site, or for all sites " \
+    "with a line for each, so never call it once per site."
+  input :site, "Site name. Leave it out for all sites together."
   input :date, "Day such as 2026-12-22", required: true
 
   private
 
   def perform
-    site = find_site
     day = date(:date).in_time_zone.all_day
     raise Refused, "That day has not started yet." if day.begin > Time.current
 
-    chargers = Charger.where(site_id: site.id).ids
+    return summary(find_site, day) if self[:site]
+
+    sites = Site.order(:name).to_a
+    total = figures(Charger.ids, day)
+    { site: "All sites", date: self[:date], **total,
+      sites: sites.map { |site| summary(site, day).except(:date, :chargers) } }
+  end
+
+  def summary(site, day)
+    { site: site.name, date: self[:date], **figures(Charger.where(site_id: site.id).ids, day) }
+  end
+
+  def figures(chargers, day)
     plugs = Connector.where(charger_id: chargers).select(:id)
     ended = ChargingSession.where(connector_id: plugs, status: "completed", ended_at: day)
     bills = Bill.where(charging_session_id: ended.select(:id))
 
-    { site: site.name, date: self[:date], chargers: chargers.size, charges_finished: ended.count,
+    { chargers: chargers.size, charges_finished: ended.count,
       kwh_billed: kwh(bills.sum(:energy_wh)), revenue: rupees(bills.sum(:total_paise)),
       uptime_percent: uptime(chargers, day),
       faults: ChargerEvent.where(charger_id: chargers, status: "Faulted", occurred_at: day).count }
