@@ -11,7 +11,7 @@ Updated: 2026-12-22
 
 ## Next step
 
-Phase 3 "Done when" test passed. Wait for Arjun's OK, then explain Phase 4 before coding.
+Phase 3 accepted by Arjun. Phase 4: the plan `plans/P4-01-ai-tools.md` is waiting for Arjun's OK.
 
 ## Blockers
 
