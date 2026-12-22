@@ -5,14 +5,14 @@ Updated: 2026-12-22
 | | |
 | --- | --- |
 | Current phase | Phase 4 (The AI layer) |
-| Last finished task | P4-01, the seven AI tools |
+| Last finished task | P4-02, MCP server |
 | Task in progress | None |
-| Task file | `tasks/P4-01-ai-tools.md` |
+| Task file | `tasks/P4-02-mcp-server.md` |
 
 ## Next step
 
-Phase 4: MCP server with personal tokens. Explain it to Arjun and wait before coding.
-Before the Ask bar: `GEMINI_API_KEY` must be in `.env` (decision 0002).
+Arjun tries the MCP server from Claude Code. Then approval cards: explain and wait.
+Before the Ask bar: `GEMINI_API_KEY` in `.env` (decision 0002).
 
 ## Blockers
 

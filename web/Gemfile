@@ -59,3 +59,6 @@ gem "factory_bot_rails", "~> 6.5", groups: [ :development, :test ]
 gem "pundit", "~> 2.5"
 gem "view_component", "~> 4.25"
 gem "strong_migrations", "~> 3.0"
+
+# MCP server, so outside AI apps can use the tools
+gem "mcp"

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_22_200000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_22_210000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -34,6 +34,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_200000) do
     t.index ["connector_id"], name: "index_alerts_on_connector_id"
     t.index ["opened_at"], name: "index_alerts_on_opened_at"
     t.check_constraint "kind::text = ANY (ARRAY['offline'::character varying, 'fault'::character varying, 'stuck_session'::character varying, 'consumer_behind'::character varying]::text[])", name: "alerts_kind_check"
+  end
+
+  create_table "api_tokens", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "name", null: false
+    t.string "token_digest", null: false
+    t.datetime "last_used_at"
+    t.datetime "expires_at"
+    t.datetime "revoked_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["token_digest"], name: "index_api_tokens_on_token_digest", unique: true
+    t.index ["user_id"], name: "index_api_tokens_on_user_id"
   end
 
   create_table "audit_logs", force: :cascade do |t|
@@ -430,6 +443,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_200000) do
   add_foreign_key "alerts", "charging_sessions"
   add_foreign_key "alerts", "connectors"
   add_foreign_key "alerts", "users", column: "acknowledged_by_id"
+  add_foreign_key "api_tokens", "users"
   add_foreign_key "audit_logs", "users"
   add_foreign_key "bills", "charging_sessions"
   add_foreign_key "bills", "customers"

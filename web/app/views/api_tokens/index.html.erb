@@ -1,0 +1,38 @@
+<% content_for :title, "AI access" %>
+<%= render PageHeaderComponent.new(title: "AI access", subtitle: "Let an AI app use ChargeOps as you, with your role") %>
+<% if @issued&.token %>
+  <section class="card flex flex-col gap-2" role="status">
+    <h2 class="text-base font-bold">Copy this now. It is shown only once.</h2>
+    <p>Token</p>
+    <code class="block break-all rounded-control border border-line bg-surface p-3"><%= @issued.token %></code>
+    <p>To connect Claude Code, run:</p>
+    <code class="block break-all rounded-control border border-line bg-surface p-3">claude mcp add --transport http chargeops <%= mcp_url %> --header "Authorization: Bearer <%= @issued.token %>"</code>
+  </section>
+<% end %>
+<%= form_with url: api_tokens_path, scope: :api_token, class: "card flex max-w-lg flex-col gap-3", data: { turbo: false } do |form| %>
+  <%= render FieldComponent.new(form:, attribute: :name, label: "Name, such as My laptop", maxlength: 60, required: true) %>
+  <%= form.submit "New token", class: "btn btn-primary" %>
+<% end %>
+<% if @tokens.empty? %>
+  <%= render EmptyStateComponent.new(title: "No tokens yet", message: "Make one above to connect an AI app.") %>
+<% else %>
+  <%= render TableComponent.new(headers: [ "Name", "Made", "Last used", "Expires", "State", "" ]) do %>
+    <% @tokens.each do |token| %>
+      <tr>
+        <td><%= token.name %></td>
+        <td><%= l token.created_at, format: :short %></td>
+        <td><%= token.last_used_at ? l(token.last_used_at, format: :short) : "Never" %></td>
+        <td><%= l token.expires_at, format: :short if token.expires_at %></td>
+        <td><%= token.state %></td>
+        <td class="text-right">
+          <% if token.usable? %>
+            <%= render DialogComponent.new(button: "Revoke", title: "Revoke #{token.name}?", id: "revoke-#{token.id}") do %>
+              <p class="mb-3">The app using it loses access at once.</p>
+              <%= button_to "Revoke token", api_token_path(token), method: :delete, class: "btn btn-primary" %>
+            <% end %>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  <% end %>
+<% end %>

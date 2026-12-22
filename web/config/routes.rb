@@ -25,6 +25,10 @@ Rails.application.routes.draw do
     resource :acknowledgement, only: :create, controller: "alert_acknowledgements"
   end
   resources :alert_reads, only: :create
+  resources :api_tokens, only: %i[ index create destroy ]
+  post "mcp", to: "mcp#create"
+  # The server keeps no sessions, so there is no stream to open or close.
+  match "mcp", to: ->(_) { [ 405, { "allow" => "POST" }, [] ] }, via: %i[ get delete ]
 
   get "up" => "rails/health#show", as: :rails_health_check
 

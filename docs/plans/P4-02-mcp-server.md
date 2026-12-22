@@ -1,6 +1,6 @@
 # P4-02 plan: MCP server and personal tokens
 
-Status: **waiting for Arjun's OK. No code yet.**
+Status: **confirmed by Arjun and built.** Trying it with Claude Code is still to do.
 
 ## Goal
 An outside AI app, such as Claude Code, can use the seven tools as you, with your role.

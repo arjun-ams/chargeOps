@@ -28,6 +28,9 @@ module Web
     # Stored in UTC, shown in India time.
     config.time_zone = "Asia/Kolkata"
 
+    # Host names /mcp answers to, besides localhost. Set this to the real domain on a server.
+    config.x.mcp_hosts = ENV.fetch("MCP_HOSTS", "").split(",")
+
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
     # Common ones are `templates`, `generators`, or `middleware`, for example.

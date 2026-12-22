@@ -9,7 +9,8 @@ module AuditLogsHelper
     "alert.acknowledged" => "Acknowledged the alert:",
     "command.sent" => "Sent the command:",
     "session.reviewed" => "Checked session",
-    "tool.used" => "AI used"
+    "tool.used" => "AI used",
+    "api_token.created" => "Made an AI access token:", "api_token.revoked" => "Revoked the AI access token:"
   }.freeze
 
   FIELDS = {

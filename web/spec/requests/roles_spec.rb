@@ -2,7 +2,8 @@ require "rails_helper"
 
 # Walks every route in the app, so a new page or action cannot skip its role check.
 RSpec.describe "Role checks", type: :request do
-  public_controllers = %w[ sessions rails/health ]
+  # mcp has no cookie login: a token on every request, tested in mcp_spec.
+  public_controllers = %w[ sessions rails/health mcp ]
   routes = Rails.application.routes.routes.filter_map do |route|
     controller, action = route.defaults.values_at(:controller, :action)
     next if controller.nil? || public_controllers.include?(controller)
@@ -12,12 +13,13 @@ RSpec.describe "Role checks", type: :request do
   end
 
   let!(:charger) { create(:charger) }
+  let!(:api_token) { ApiTokens::Issue.call(create(:user), name: "Someone else's").record }
   let!(:id_tag) { create(:id_tag) }
   let!(:charging_session) { create(:charging_session) }
   let!(:alert) { Alerts::Open.call(kind: "offline", charger: charger) }
 
   def url_for_route(path, name)
-    ids = { "sites" => charger.site_id, "chargers" => charger.id, "customers" => id_tag.customer_id, "id_tags" => id_tag.id, "alerts" => alert.id, "charging_sessions" => charging_session.id }
+    ids = { "sites" => charger.site_id, "chargers" => charger.id, "customers" => id_tag.customer_id, "id_tags" => id_tag.id, "alerts" => alert.id, "charging_sessions" => charging_session.id, "api_tokens" => api_token.id }
     path.sub(":alert_id", alert.id.to_s)
       .sub(":charging_session_id", charging_session.id.to_s)
       .sub(":site_id", charger.site_id.to_s)
@@ -27,7 +29,7 @@ RSpec.describe "Role checks", type: :request do
   end
 
   def snapshot
-    [ Site, Tariff, Charger, Connector, Customer, IdTag, User, AuditLog, Alert, Command, ChargingSession ].map { |model| model.order(:id).map(&:attributes) }
+    [ Site, Tariff, Charger, Connector, Customer, IdTag, User, AuditLog, Alert, Command, ChargingSession, ApiToken ].map { |model| model.order(:id).map(&:attributes) }
   end
 
   it "finds routes to check" do
@@ -40,7 +42,7 @@ RSpec.describe "Role checks", type: :request do
 
       # A missing authorize call raises Pundit::AuthorizationNotPerformedError here.
       public_send(verb.downcase, url_for_route(path, name), params: {
-        site: { name: "" }, charger: { identity: "" }, customer: { name: "" }, id_tag: { code: "", status: "active" }
+        site: { name: "" }, charger: { identity: "" }, customer: { name: "" }, id_tag: { code: "", status: "active" }, api_token: { name: "" }
       })
 
       expect(response.status).to be < 500
@@ -53,7 +55,8 @@ RSpec.describe "Role checks", type: :request do
     end
 
     # Marking your own notifications as read is open to everyone; alerts_spec covers it.
-    next if verb == "GET" || name == "alert_reads#create"
+    # So is making a token for yourself; mcp_spec shows it acts with your own role.
+    next if verb == "GET" || name == "alert_reads#create" || name == "api_tokens#create"
 
     it "#{name}: a viewer cannot change anything" do
       sign_in create(:user)

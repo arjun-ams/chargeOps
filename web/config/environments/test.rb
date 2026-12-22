@@ -9,6 +9,7 @@ Rails.application.configure do
 
   # A page that loads records one by one fails here instead of being slow later.
   config.active_record.strict_loading_by_default = true
+  config.x.mcp_hosts = [ "www.example.com" ]
 
   config.active_job.queue_adapter = :test
 
