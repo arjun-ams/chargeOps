@@ -1,6 +1,6 @@
 # Phase 5 plan: polish and launch
 
-Status: **waiting for Arjun's OK. No code yet.** Each task also gets its own plan first.
+Status: **only P5-03 is to be done for now (Arjun, 22 Dec 2026).** Each task gets its own plan first.
 
 **Done when** (BUILD_PLAN): someone who has never seen it understands Home in 30 seconds, and
 every test scenario in the PRD passes.
