@@ -13,10 +13,11 @@ RSpec.describe "Role checks", type: :request do
 
   let!(:charger) { create(:charger) }
   let!(:id_tag) { create(:id_tag) }
+  let!(:charging_session) { create(:charging_session) }
   let!(:alert) { Alerts::Open.call(kind: "offline", charger: charger) }
 
   def url_for_route(path, name)
-    ids = { "sites" => charger.site_id, "chargers" => charger.id, "customers" => id_tag.customer_id, "id_tags" => id_tag.id, "alerts" => alert.id }
+    ids = { "sites" => charger.site_id, "chargers" => charger.id, "customers" => id_tag.customer_id, "id_tags" => id_tag.id, "alerts" => alert.id, "charging_sessions" => charging_session.id }
     path.sub(":alert_id", alert.id.to_s)
       .sub(":site_id", charger.site_id.to_s)
       .sub(":charger_id", charger.id.to_s)

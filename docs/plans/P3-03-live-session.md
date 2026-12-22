@@ -1,6 +1,6 @@
 # P3-03 plan: live session page
 
-Status: **waiting for Arjun's OK. No code yet.**
+Status: **confirmed by Arjun and built.**
 
 ## Goal
 Watch one car's charge as it happens: energy, cost and power counting up, with a graph.
@@ -37,7 +37,7 @@ days are deleted, so an old session shows its totals without a graph.
 | Part | Job |
 | --- | --- |
 | Route `/charging_sessions/:id` and a policy | Any signed-in person can view |
-| `Sessions::Details` | Loads the session and its readings |
+| `ChargingSessions::Details` | Loads the session and its readings |
 | `Billing::Amount` | The cost sum |
 | Components for the figures and the graph | No queries inside them |
 

@@ -1,0 +1,12 @@
+<% session = @details.session %>
+<% content_for :title, "Session #{session.id}" %>
+<%= render PageHeaderComponent.new(
+  title: @details.active? ? "Live session" : "Session #{session.id}",
+  subtitle: "#{session.customer&.name || 'Unknown card'}, card #{session.id_tag_code} · #{@details.charger.identity}, plug #{session.connector.number} · started #{l session.started_at, format: :short}") %>
+<%= link_to "Back to #{@details.charger.identity}", @details.charger, class: "link" %>
+<%= render "shared/live", stream: Network::Broadcast.session_stream(session.id) %>
+<% if policy(Command).create? %>
+  <%= turbo_stream_from SessionControlsComponent.stream(session.id) %>
+  <%= render SessionControlsComponent.new(@details) %>
+<% end %>
+<%= render SessionLiveComponent.new(@details) %>
