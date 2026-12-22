@@ -13,7 +13,7 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="min-h-screen">
+  <body class="min-h-screen" <% if Current.user %>data-controller="shortcut" data-action="keydown@window->shortcut#open" data-shortcut-url-value="<%= ask_path %>"<% end %>>
     <%= render FlashComponent.new(flash) %>
     <% if Current.user %>
       <div class="md:grid md:min-h-screen md:grid-cols-[208px_minmax(0,1fr)]">

@@ -1,0 +1,5 @@
+<%= form_with url: ask_path, id: "composer", class: "ask-composer" do %>
+  <%= text_field_tag :question, question, id: "question", maxlength: MorbisController::MAX_LENGTH, required: true, autofocus: true, autocomplete: "off",
+    class: "input", placeholder: "Ask Morbis about your network…", "aria-label": "Ask Morbis a question" %>
+  <%= submit_tag "Send", name: nil, class: "btn btn-primary" %>
+<% end %>

@@ -31,6 +31,6 @@ module Mcp
 
       { type: "object", properties: properties, required: (required if required.any?) }.compact
     end
-    private_class_method :adapt, :schema
+    private_class_method :adapt
   end
 end

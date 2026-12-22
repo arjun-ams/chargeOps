@@ -1,0 +1,49 @@
+module Morbis
+  # The small table under an answer, made from what a tool returned, with a link to its source.
+  class Card
+    ROWS = 8
+    PATHS = Rails.application.routes.url_helpers
+
+    def self.from(tool, result)
+      return if result[:error]
+
+      case tool
+      when "list_chargers"
+        build("Chargers", [ "Charger", "Site", "Status" ], result[:chargers].map { |c| [ c[:charger], c[:site], c[:status] ] },
+          PATHS.chargers_path, "Chargers")
+      when "charger_status"
+        build("#{result[:charger]} now", [ "Plug", "Status" ], result[:plugs].map { |p| [ p[:number], p[:status] ] },
+          *charger_source(result[:charger]))
+      when "fault_history"
+        build("Faults on #{result[:charger]}", [ "Time", "Plug", "Code" ],
+          result[:faults].map { |f| [ clock(f[:at]), f[:plug] || "—", f[:error_code] || "Unknown" ] }, *charger_source(result[:charger]))
+      when "session_details"
+        first = result[:sessions].first
+        first && build("Sessions", [ "Session", "Charger", "kWh", "Cost" ],
+          result[:sessions].map { |s| [ s[:session_id], s[:charger], s[:kwh], s[:cost] ] },
+          PATHS.charging_session_path(first[:session_id]), "Session #{first[:session_id]}")
+      when "site_summary"
+        build("#{result[:site]} on #{result[:date]}", [ "Measure", "Value" ], [
+          [ "Charges finished", result[:charges_finished] ], [ "Energy billed (kWh)", result[:kwh_billed] ],
+          [ "Revenue", result[:revenue] ], [ "Uptime (%)", result[:uptime_percent] || "—" ], [ "Faults", result[:faults] ]
+        ], PATHS.sites_path, "Sites")
+      end
+    end
+
+    def self.build(title, headers, rows, path, label)
+      return if rows.empty?
+
+      { "title" => title, "headers" => headers, "rows" => rows.first(ROWS).map { |row| row.map(&:to_s) },
+        "more" => [ rows.size - ROWS, 0 ].max, "path" => path, "source" => label }
+    end
+
+    def self.charger_source(identity)
+      id = Charger.where(identity: identity).pick(:id)
+      [ id ? PATHS.charger_path(id) : PATHS.chargers_path, identity ]
+    end
+
+    def self.clock(time) = I18n.l(Time.zone.iso8601(time), format: :short)
+
+    private_class_method :build, :charger_source, :clock
+  end
+end

@@ -62,3 +62,6 @@ gem "strong_migrations", "~> 3.0"
 
 # MCP server, so outside AI apps can use the tools
 gem "mcp"
+
+# Talks to Gemini for Morbis
+gem "ruby_llm"

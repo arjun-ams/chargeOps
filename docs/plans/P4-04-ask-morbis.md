@@ -1,6 +1,6 @@
 # P4-04 plan: the Ask bar (Morbis)
 
-Status: **waiting for Arjun's OK. No code yet.**
+Status: **confirmed by Arjun and built.** Model changed to `gemini-4-hydrogen` at Arjun's request.
 
 ## Goal
 Type a question inside ChargeOps and Morbis answers from your live data, using the seven tools.

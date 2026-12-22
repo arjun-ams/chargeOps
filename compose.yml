@@ -14,6 +14,8 @@ x-rails: &rails
     REDIS_URL: redis://redis:6379/0
     # Set by simulator/run.sh in .env; used only for simulated chargers.
     SIM_SECRET: ${SIM_SECRET:-}
+    # For Morbis, the Ask bar. Kept in .env only.
+    GEMINI_API_KEY: ${GEMINI_API_KEY:-}
 
 services:
   postgres:

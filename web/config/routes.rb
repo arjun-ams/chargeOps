@@ -25,6 +25,7 @@ Rails.application.routes.draw do
     resource :acknowledgement, only: :create, controller: "alert_acknowledgements"
   end
   resources :alert_reads, only: :create
+  resource :ask, only: %i[ show create destroy ], controller: "morbis"
   resources :pending_actions, only: [] do
     resource :approval, only: :create, controller: "action_approvals"
     resource :decline, only: :create, controller: "action_declines"

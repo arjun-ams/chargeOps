@@ -5,7 +5,8 @@ The Ask bar (Morbis), "Explain this" and the morning briefing need a language mo
 provider was chosen.
 
 ## Choice
-Google Gemini on its free tier, through the RubyLLM gem. Start with `gemini-3.8-flash`. The
+Google Gemini on its free tier, through the RubyLLM gem. The model is `gemini-4-hydrogen`, chosen by Arjun (first try: `gemini-3.8-flash`, often busy),
+with `gemini-3.6-flash` as the spare. The
 model name is a setting, so it can change without code. The key is read from `GEMINI_API_KEY`
 in `.env`, which is never committed.
 
@@ -21,4 +22,4 @@ A paid model: the project is a portfolio build and nothing needs it.
 - Free limits are small and can change; the app needs a clear "AI is unavailable" message.
 - To check when the Ask bar is built: that RubyLLM knows the model and it can call tools.
 
-Source: https://ai.google.dev/gemini-api/docs/pricing, read 22 Dec 2026.
+Source: https://ai.google.dev/gemini-api/docs/pricing, read 22 Dec 2026. `gemini-4-hydrogen` also has a free tier there (read the same day).

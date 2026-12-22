@@ -112,6 +112,16 @@
   .btn svg { width: 18px; height: 18px; flex: none; }
   .input { @apply w-full rounded-control border border-line bg-surface px-3 py-2 text-base text-text; }
   .input:focus { outline: 2px solid var(--co-accent); }
+  .ask-you { @apply ml-auto max-w-[85%] rounded-card bg-accent-fill px-4 py-2 text-accent-text; }
+  .ask-bot { @apply flex flex-col gap-2; }
+  .ask-composer { @apply flex items-center gap-2; }
+  .ask-composer .input { @apply flex-1; }
+  /* A chat page fills the screen: the messages scroll, the box stays at the bottom. */
+  main:has(.ask-page) { height: 100dvh; }
+  .ask-page { @apply flex min-h-0 flex-1 flex-col gap-2; }
+  .ask-log { @apply flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto; }
+  .ask-log > * { flex-shrink: 0; }
+  #composer { @apply rounded-card border border-line bg-surface p-2 shadow-card; }
   .table { @apply w-full border-collapse text-left; }
   .table th { @apply border-b border-line px-3 py-2 text-xs font-semibold uppercase tracking-wider text-muted; }
   .table td { @apply border-b border-line px-3 py-3; }

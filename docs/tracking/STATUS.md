@@ -5,14 +5,14 @@ Updated: 2026-12-22
 | | |
 | --- | --- |
 | Current phase | Phase 4 (The AI layer) |
-| Last finished task | P4-03, approval cards |
+| Last finished task | P4-04, Ask Morbis |
 | Task in progress | None |
-| Task file | `tasks/P4-03-approval-cards.md` |
+| Task file | `tasks/P4-04-ask-morbis.md` |
 
 ## Next step
 
-Phase 4: the Ask bar (Morbis) with Gemini. Explain it to Arjun and wait before coding.
-Arjun has still to try the MCP server from Claude Code.
+Phase 4: "Explain this" on alerts. Explain it to Arjun and wait before coding.
+Arjun has still to try Morbis, and the MCP server from Claude Code.
 
 ## Blockers
 

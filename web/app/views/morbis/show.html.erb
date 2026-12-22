@@ -1,0 +1,22 @@
+<% content_for :title, "Ask Morbis" %>
+<%# A chat page: the messages scroll, and the box stays at the bottom. %>
+<div class="ask-page" data-controller="ask" data-ask-send-value="<%= params[:question].present? %>">
+  <%= turbo_stream_from Morbis::Answer.stream(Current.user.id) %>
+  <div class="ask-log" data-ask-target="log" data-action="scroll->ask#scrolled">
+    <%= render PageHeaderComponent.new(title: "Ask Morbis", subtitle: "Answers come from your live data. A restart always waits for approval.") do |header| %>
+      <% header.with_action do %>
+        <% if @messages.any? %><%= button_to "New chat", ask_path, method: :delete, class: "btn" %><% end %>
+      <% end %>
+    <% end %>
+    <% if @messages.empty? %>
+      <p class="card text-muted" id="ask-empty">Try: “Which chargers are offline?” or “How did Koramangala do today?”</p>
+    <% end %>
+    <div id="messages" class="flex flex-col gap-4" aria-live="polite" data-ask-target="messages">
+      <% @messages.each_with_index do |message, index| %>
+        <%= render MorbisMessageComponent.new(message, question: (@messages[index - 1]["text"] if index.positive?)) %>
+      <% end %>
+    </div>
+    <%= render "shared/approvals" %>
+  </div>
+  <%= render "composer", question: params[:question] %>
+</div>
