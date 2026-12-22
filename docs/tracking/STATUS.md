@@ -5,13 +5,13 @@ Updated: 2026-12-21
 | | |
 | --- | --- |
 | Current phase | Phase 2 (Chargers come alive) |
-| Last finished task | P2-04, history, session and reading tables |
+| Last finished task | P2-05, the other five handlers |
 | Task in progress | None |
-| Task file | `tasks/P2-04-tables.md` |
+| Task file | `tasks/P2-05-handlers.md` |
 
 ## Next step
 
-Task 5 of `docs/plans/phase-2.md`: status, authorize, start, meter values and stop.
+Task 6 of `docs/plans/phase-2.md`: offline check, and deleting readings older than 90 days.
 Explain it to Arjun and wait for the OK before coding.
 
 ## Blockers

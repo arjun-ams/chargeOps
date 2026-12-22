@@ -4,6 +4,11 @@ module Ocpp
     HANDLERS = {
       "BootNotification" => Handlers::BootNotification,
       "Heartbeat" => Handlers::Heartbeat,
+      "StatusNotification" => Handlers::StatusNotification,
+      "Authorize" => Handlers::Authorize,
+      "StartTransaction" => Handlers::StartTransaction,
+      "MeterValues" => Handlers::MeterValues,
+      "StopTransaction" => Handlers::StopTransaction,
       "SecurityEventNotification" => Handlers::SecurityEventNotification
     }.freeze
 

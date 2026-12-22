@@ -64,7 +64,7 @@ RSpec.describe Ocpp::Consumer do
   end
 
   it "says NotImplemented for a message it does not handle yet" do
-    add("call", message_id: "m1", action: "StartTransaction", payload: "{}")
+    add("call", message_id: "m1", action: "DataTransfer", payload: "{}")
     work
 
     expect(reply_to("m1").first(3)).to eq([ 4, "m1", "NotImplemented" ])

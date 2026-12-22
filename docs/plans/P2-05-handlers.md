@@ -1,6 +1,6 @@
 # P2-05 plan: the other five messages
 
-Status: **waiting for Arjun's OK. No code yet.**
+Status: **confirmed by Arjun and built.** See the task file.
 
 ## Goal
 A full charge is recorded: plugged in, card tapped, started, measured, stopped. Sending any message
@@ -38,7 +38,7 @@ twice gives the same result.
 - A rejected session stays rejected.
 - Unknown transaction ID: logged, empty reply, so the charger does not keep resending.
 - **Late stop** for a session closed in step 2 of Start: the real end reading and time replace
-  the estimate, and the review mark stays. *(my suggestion, needs your OK)*
+  the estimate, and the review mark stays. (agreed)
 
 **Unknown plug number:** a status is logged and ignored; a start is answered `Invalid` with
 transaction ID 0 and no session.
