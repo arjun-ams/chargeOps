@@ -180,6 +180,16 @@ RSpec.describe "OCPP charge handlers" do
       expect(Bill.where(charging_session_id: old.id).sole.energy_wh).to eq(14_000 - old.start_wh)
     end
 
+    it "puts a checked session back on the list when a late stop changes its figures" do
+      old = session
+      start(timestamp: "2026-12-21T12:00:00Z")
+      ChargingSessions::MarkReviewed.call(old.reload, by: create(:user, :operator))
+
+      stop(14_000, transaction: old.id)
+
+      expect(old.reload).to have_attributes(reviewed_at: nil, reviewed_by_id: nil)
+    end
+
     it "bills the ₹245 example once, at the price copied at the start" do
       Tariff.find_by!(site_id: site.id).update!(rate_paise_per_kwh: 9999)
 

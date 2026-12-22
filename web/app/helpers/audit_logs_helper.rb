@@ -7,7 +7,8 @@ module AuditLogsHelper
     "customer.created" => "Added customer", "customer.updated" => "Changed customer",
     "id_tag.created" => "Added card", "id_tag.blocked" => "Blocked card", "id_tag.unblocked" => "Unblocked card",
     "alert.acknowledged" => "Acknowledged the alert:",
-    "command.sent" => "Sent the command:"
+    "command.sent" => "Sent the command:",
+    "session.reviewed" => "Checked session"
   }.freeze
 
   FIELDS = {

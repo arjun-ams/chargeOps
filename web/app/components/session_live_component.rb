@@ -18,10 +18,24 @@ class SessionLiveComponent < ViewComponent::Base
   end
 
   def note
-    return "This charge needs a check: it ended without a normal stop or reading." if @session.review_reason
+    return "Needs a check: #{review_explained}" if @session.awaiting_review?
     return unless @details.active? && !flowing? && @details.last_reading_at
 
     "Last reading at #{l @details.last_reading_at, format: :short}."
+  end
+
+  def review_explained
+    case @session.review_reason
+    when "missing_stop" then "the charger never said this charge ended, so it was closed at the last reading."
+    when "meter_went_backwards" then "the last meter reading was lower than the first."
+    else @session.review_label
+    end
+  end
+
+  def checked
+    return unless @session.reviewed_at
+
+    "Checked by #{@session.reviewed_by.name} on #{l @session.reviewed_at, format: :short}. Was: #{@session.review_label.downcase}."
   end
 
   def price = "#{helpers.rupees(@session.rate_paise_per_kwh)}/kWh + #{helpers.rupees(@session.session_fee_paise)} fee"
@@ -62,6 +76,7 @@ class SessionLiveComponent < ViewComponent::Base
         </div>
         <% if flowing? %><span class="flow w-full" aria-hidden="true"></span><% end %>
         <% if note %><p class="text-warn"><%= note %></p><% end %>
+        <% if checked %><p class="text-ok"><span aria-hidden="true">✓</span> <%= checked %></p><% end %>
         <% if @details.stop_command %><p>Stop charging: <%= render CommandStateComponent.new(@details.stop_command) %></p><% end %>
       </section>
 

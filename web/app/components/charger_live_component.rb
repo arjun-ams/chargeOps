@@ -90,7 +90,7 @@ class ChargerLiveComponent < ViewComponent::Base
               <td><%= session.connector.number %></td>
               <td><%= kwh(session) %></td>
               <td><%= session.bill ? helpers.rupees(session.bill.total_paise) : "—" %></td>
-              <td><%= { "active" => "Charging", "completed" => "Finished", "rejected" => "Refused" }.fetch(session.status) %><%= ", needs a check" if session.review_reason %></td>
+              <td><%= { "active" => "Charging", "completed" => "Finished", "rejected" => "Refused" }.fetch(session.status) %><%= ", needs a check" if session.awaiting_review? %></td>
             </tr>
           <% end %>
         <% end %>

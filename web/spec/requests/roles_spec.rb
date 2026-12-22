@@ -19,6 +19,7 @@ RSpec.describe "Role checks", type: :request do
   def url_for_route(path, name)
     ids = { "sites" => charger.site_id, "chargers" => charger.id, "customers" => id_tag.customer_id, "id_tags" => id_tag.id, "alerts" => alert.id, "charging_sessions" => charging_session.id }
     path.sub(":alert_id", alert.id.to_s)
+      .sub(":charging_session_id", charging_session.id.to_s)
       .sub(":site_id", charger.site_id.to_s)
       .sub(":charger_id", charger.id.to_s)
       .sub(":customer_id", id_tag.customer_id.to_s)
@@ -26,7 +27,7 @@ RSpec.describe "Role checks", type: :request do
   end
 
   def snapshot
-    [ Site, Tariff, Charger, Connector, Customer, IdTag, User, AuditLog, Alert, Command ].map { |model| model.order(:id).map(&:attributes) }
+    [ Site, Tariff, Charger, Connector, Customer, IdTag, User, AuditLog, Alert, Command, ChargingSession ].map { |model| model.order(:id).map(&:attributes) }
   end
 
   it "finds routes to check" do

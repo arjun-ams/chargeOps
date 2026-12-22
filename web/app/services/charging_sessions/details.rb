@@ -11,7 +11,7 @@ module ChargingSessions
     def self.load(id) = new(id)
 
     def initialize(id)
-      @session = ChargingSession.includes(:customer, connector: { charger: :site }).find(id)
+      @session = ChargingSession.includes(:customer, :reviewed_by, connector: { charger: :site }).find(id)
       @charger = session.connector.charger
       @amount = Billing::Amount.for(session)
       @bill = Bill.find_by(charging_session_id: session.id)

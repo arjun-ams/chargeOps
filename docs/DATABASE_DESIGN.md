@@ -164,6 +164,8 @@ One car, one charge. Its `id` is the transaction ID given to the charger.
 | rate\_paise\_per\_kwh, session\_fee\_paise | integer | Copied from the tariff at the start |
 | stop\_reason | string, optional | From the charger, such as EVDisconnected |
 | review\_reason | string, optional | Filled in when a person should check this session |
+| reviewed\_at | datetime, optional | When a person checked it; empty while it waits |
+| reviewed\_by\_id | reference to users, optional | Who checked it |
 
 Three values are copied on purpose: the customer, the rate and the fee. If a card is given to someone else or a price changes later, old sessions stay correct.
 

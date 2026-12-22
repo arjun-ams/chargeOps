@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_22_180000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_22_190000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -122,10 +122,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_180000) do
     t.string "review_reason"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "reviewed_at"
+    t.bigint "reviewed_by_id"
     t.index ["connector_id", "id_tag_code", "started_at"], name: "index_charging_sessions_on_start", unique: true
     t.index ["connector_id", "started_at"], name: "index_charging_sessions_on_connector_id_and_started_at"
     t.index ["connector_id"], name: "index_charging_sessions_one_active", unique: true, where: "((status)::text = 'active'::text)"
     t.index ["customer_id"], name: "index_charging_sessions_on_customer_id"
+    t.index ["reviewed_by_id"], name: "index_charging_sessions_on_reviewed_by_id"
     t.check_constraint "status::text = ANY (ARRAY['active'::character varying, 'completed'::character varying, 'rejected'::character varying]::text[])", name: "charging_sessions_status_check"
   end
 
@@ -414,6 +417,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_180000) do
   add_foreign_key "chargers", "sites"
   add_foreign_key "charging_sessions", "connectors"
   add_foreign_key "charging_sessions", "customers"
+  add_foreign_key "charging_sessions", "users", column: "reviewed_by_id"
   add_foreign_key "commands", "chargers"
   add_foreign_key "commands", "charging_sessions"
   add_foreign_key "commands", "connectors"

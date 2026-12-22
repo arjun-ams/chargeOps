@@ -5,13 +5,13 @@ Updated: 2026-12-22
 | | |
 | --- | --- |
 | Current phase | Phase 3 (Control and billing) |
-| Last finished task | P3-05, session list and customer history |
+| Last finished task | P3-06, review list |
 | Task in progress | None |
-| Task file | `tasks/P3-05-session-list.md` |
+| Task file | `tasks/P3-06-review-list.md` |
 
 ## Next step
 
-Phase 3: review list, then the phase's "Done when" test. Explain and wait before coding.
+Phase 3 "Done when" test, then wait for Arjun's OK before Phase 4.
 
 ## Blockers
 

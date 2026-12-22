@@ -1,6 +1,6 @@
 # P3-06 plan: review list
 
-Status: **waiting for Arjun's OK. No code yet.**
+Status: **confirmed by Arjun and built.**
 
 ## Goal
 A to-do list of charges a person should check, which gets shorter as they are checked.

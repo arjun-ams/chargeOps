@@ -34,7 +34,7 @@ class SessionListComponent < ViewComponent::Base
               <td data-label="State">
                 <div>
                   <span class="font-semibold <%= colour %>"><span aria-hidden="true"><%= icon %></span> <%= word %></span>
-                  <% if session.review_reason %><span class="block text-xs text-warn">Needs a check</span><% end %>
+                  <% if session.awaiting_review? %><span class="block text-xs text-warn">Check: <%= session.review_label.downcase %></span><% end %>
                 </div>
               </td>
             </tr>

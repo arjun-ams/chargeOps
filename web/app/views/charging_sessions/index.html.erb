@@ -1,5 +1,9 @@
 <% content_for :title, "Sessions" %>
-<%= render PageHeaderComponent.new(title: "Sessions", subtitle: "Every charge, newest first") %>
+<%= render PageHeaderComponent.new(title: "Sessions", subtitle: "Every charge, newest first") do |header| %>
+  <% header.with_action do %>
+    <% if @waiting.positive? %><%= render ButtonComponent.new("Review (#{@waiting})", href: charging_sessions_path(state: "review")) %><% end %>
+  <% end %>
+<% end %>
 <%= form_with url: charging_sessions_path, method: :get, class: "card flex flex-wrap items-end gap-3" do |form| %>
   <label class="flex flex-col gap-1 text-xs text-muted">State
     <%= form.select :state, ChargingSessions::Search::STATES.invert.to_a, { include_blank: "All", selected: params[:state] }, class: "input" %>
@@ -12,6 +16,10 @@
 <% if @page.sessions.any? %>
   <%= render SessionListComponent.new(sessions: @page.sessions,
     older: (charging_sessions_path(state: params[:state].presence, charger_id: params[:charger_id].presence, before: @page.older) if @page.older)) %>
+<% elsif params[:state] == "review" && params[:charger_id].blank? %>
+  <%= render EmptyStateComponent.new(title: "All checked", message: "No session is waiting for a check.") do |empty| %>
+    <% empty.with_action do %><%= render ButtonComponent.new("Show all sessions", href: charging_sessions_path) %><% end %>
+  <% end %>
 <% elsif params[:state].present? || params[:charger_id].present? %>
   <%= render EmptyStateComponent.new(title: "Nothing matches", message: "No session fits these filters.") do |empty| %>
     <% empty.with_action do %><%= render ButtonComponent.new("Show all sessions", href: charging_sessions_path) %><% end %>

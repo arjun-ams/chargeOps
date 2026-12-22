@@ -23,7 +23,7 @@ module ChargingSessions
       when "charging" then scope.where(status: "active")
       when "finished" then scope.where(status: "completed")
       when "refused" then scope.where(status: "rejected")
-      when "review" then scope.where.not(review_reason: nil)
+      when "review" then scope.merge(ChargingSession.awaiting_review)
       else scope
       end
     end

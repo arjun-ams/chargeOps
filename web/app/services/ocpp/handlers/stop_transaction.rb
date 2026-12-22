@@ -19,6 +19,8 @@ module Ocpp
         return unless session.status == "active" || late || (session.status == "rejected" && session.end_wh.nil?)
 
         end_wh = Integer(payload.fetch("meterStop"))
+        # Figures that change after a person checked them need checking again.
+        session.assign_attributes(reviewed_at: nil, reviewed_by_id: nil) if late && end_wh != session.end_wh
         session.end_wh = end_wh
         session.ended_at = Time.iso8601(payload.fetch("timestamp"))
         session.stop_reason = payload["reason"].presence || "Local"
