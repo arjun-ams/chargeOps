@@ -22,7 +22,5 @@ module Network
     def power_w(charger) = charger.connectors.sum { |connector| @power.fetch(connector.id, 0) }
     def total_power_w = @power.values.sum
     def online_count = chargers.count(&:online?)
-    def faulted = chargers.select { |charger| charger.display_status == "Faulted" }
-    def offline = chargers.reject(&:online?)
   end
 end

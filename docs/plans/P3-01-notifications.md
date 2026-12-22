@@ -1,6 +1,6 @@
 # P3-01 plan: notifications and the bell
 
-Status: **waiting for Arjun's OK. No code yet.**
+Status: **confirmed by Arjun and built.**
 
 ## Goal
 When something goes wrong, the app says so: a bell at the top right with the number of unread

@@ -13,10 +13,10 @@ class HomeNetworkComponent < ViewComponent::Base
   end
 
   erb_template <<~ERB
-    <div id="network-live" class="flex flex-col gap-4">
-      <%= render NetworkMapComponent.new(@snapshot) %>
-      <%= render NeedsYouComponent.new(faulted: @snapshot.faulted, offline: @snapshot.offline) %>
-      <div class="grid grid-cols-3 gap-2 sm:gap-4">
+    <%# "contents" lets Home place its notifications between the map and the figures. %>
+    <div id="network-live" class="contents">
+      <div class="order-1"><%= render NetworkMapComponent.new(@snapshot) %></div>
+      <div class="order-3 grid grid-cols-3 gap-2 sm:gap-4">
         <% stats.each do |label, value, note| %>
           <section class="card !p-3 sm:!p-4">
             <p class="text-muted"><%= label %></p>
@@ -27,7 +27,7 @@ class HomeNetworkComponent < ViewComponent::Base
       </div>
       <% @snapshot.sites.each do |site| %>
         <% next if site.chargers.empty? %>
-        <section class="flex flex-col gap-2">
+        <section class="order-4 flex flex-col gap-2">
           <h2 class="text-base font-bold"><%= link_to site.name, site %></h2>
           <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <% @snapshot.chargers_of(site).each do |charger| %>

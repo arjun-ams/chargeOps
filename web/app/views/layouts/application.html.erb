@@ -19,6 +19,10 @@
       <div class="md:grid md:min-h-screen md:grid-cols-[208px_minmax(0,1fr)]">
         <%= render "shared/nav" %>
         <main class="mx-auto flex w-full max-w-5xl flex-col gap-4 p-4 pb-24 md:p-8">
+          <div class="-mb-2 flex justify-end">
+            <%= turbo_stream_from "notifications_#{Current.user.id}" %>
+            <%= render BellComponent.new(count: notifications.unread_count, alerts: notifications.latest(8), user: Current.user) %>
+          </div>
           <%= yield %>
         </main>
       </div>

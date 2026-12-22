@@ -5,7 +5,8 @@ module AuditLogsHelper
     "charger.created" => "Added charger", "charger.updated" => "Changed charger",
     "charger.password_reset" => "Made a new password for charger", "connector.created" => "Added connector",
     "customer.created" => "Added customer", "customer.updated" => "Changed customer",
-    "id_tag.created" => "Added card", "id_tag.blocked" => "Blocked card", "id_tag.unblocked" => "Unblocked card"
+    "id_tag.created" => "Added card", "id_tag.blocked" => "Blocked card", "id_tag.unblocked" => "Unblocked card",
+    "alert.acknowledged" => "Acknowledged the alert:"
   }.freeze
 
   FIELDS = {

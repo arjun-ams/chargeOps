@@ -5,6 +5,7 @@ module ApplicationHelper
     charger: "M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3",
     customer: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",
     log: "M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01",
+    bell: "M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4",
     theme: "M12 3a9 9 0 1 0 0 18zM12 3a9 9 0 0 1 0 18",
     logout: "M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"
   }.freeze

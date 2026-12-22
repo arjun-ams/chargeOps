@@ -11,5 +11,14 @@
   <% end %>
 <% else %>
   <%= render "shared/live", stream: Network::Broadcast::HOME %>
-  <%= render HomeNetworkComponent.new(@snapshot) %>
+  <div class="flex flex-col gap-4">
+    <%= render HomeNetworkComponent.new(@snapshot) %>
+    <section class="card order-2 flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base font-bold">Notifications</h2>
+        <%= link_to "See all", alerts_path, class: "link" %>
+      </div>
+      <%= render AlertListComponent.new(id: "home-notifications", alerts: notifications.latest(5), user: Current.user, actions: true) %>
+    </section>
+  </div>
 <% end %>

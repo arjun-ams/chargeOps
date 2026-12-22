@@ -12,6 +12,8 @@ module Network
           next if silent.where(id: charger.id).update_all(online: false).zero?
 
           ChargerEvent.create!(charger: charger, kind: "offline", occurred_at: Time.current)
+          # It has already been quiet long enough, so no further wait.
+          Alerts::Open.call(kind: "offline", charger: charger)
           Rails.logger.warn("#{charger.identity} marked offline after #{SILENCE.to_i} seconds of silence")
         end
       end

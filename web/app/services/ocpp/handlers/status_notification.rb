@@ -28,9 +28,17 @@ module Ocpp
           ChargerEvent.create!(charger: charger, connector: connector, kind: "status", status: status,
             error_code: error_code, vendor_error_code: message.payload["vendorErrorCode"].presence,
             occurred_at: message.received_at)
+          alert(charger, connector, status, error_code)
         end
       end
-      private_class_method :save
+      def self.alert(charger, connector, status, error_code)
+        if status == "Faulted"
+          Alerts::Open.call(kind: "fault", charger: charger, connector: connector, error_code: error_code)
+        else
+          Alerts::Resolve.call(Alert.where(kind: "fault", charger_id: charger.id, connector_id: connector&.id))
+        end
+      end
+      private_class_method :save, :alert
     end
   end
 end

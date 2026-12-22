@@ -10,9 +10,31 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_22_100200) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_22_150000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "alerts", force: :cascade do |t|
+    t.bigint "charger_id"
+    t.bigint "connector_id"
+    t.bigint "charging_session_id"
+    t.string "kind", null: false
+    t.string "error_code"
+    t.datetime "opened_at", null: false
+    t.datetime "notified_at"
+    t.datetime "acknowledged_at"
+    t.bigint "acknowledged_by_id"
+    t.datetime "resolved_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["acknowledged_by_id"], name: "index_alerts_on_acknowledged_by_id"
+    t.index ["charger_id", "connector_id", "kind"], name: "index_alerts_one_open", unique: true, where: "(resolved_at IS NULL)", nulls_not_distinct: true
+    t.index ["charger_id"], name: "index_alerts_on_charger_id"
+    t.index ["charging_session_id"], name: "index_alerts_on_charging_session_id"
+    t.index ["connector_id"], name: "index_alerts_on_connector_id"
+    t.index ["opened_at"], name: "index_alerts_on_opened_at"
+    t.check_constraint "kind::text = ANY (ARRAY['offline'::character varying, 'fault'::character varying, 'stuck_session'::character varying, 'consumer_behind'::character varying]::text[])", name: "alerts_kind_check"
+  end
 
   create_table "audit_logs", force: :cascade do |t|
     t.bigint "user_id"
@@ -334,10 +356,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100200) do
     t.string "role", default: "viewer", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "alerts_seen_at"
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
     t.check_constraint "role::text = ANY (ARRAY['admin'::character varying, 'operator'::character varying, 'viewer'::character varying]::text[])", name: "users_role_check"
   end
 
+  add_foreign_key "alerts", "chargers"
+  add_foreign_key "alerts", "charging_sessions"
+  add_foreign_key "alerts", "connectors"
+  add_foreign_key "alerts", "users", column: "acknowledged_by_id"
   add_foreign_key "audit_logs", "users"
   add_foreign_key "charger_events", "chargers"
   add_foreign_key "charger_events", "connectors"

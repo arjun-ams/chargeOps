@@ -29,7 +29,10 @@ module Ocpp
 
     def self.go_online(scope, charger, message, **changes)
       changed = scope.where(online: false).update_all(online: true, **changes)
-      record(charger, "online", message.received_at) if changed.positive?
+      return if changed.zero?
+
+      record(charger, "online", message.received_at)
+      Alerts::Resolve.call(Alert.where(kind: "offline", charger_id: charger.id))
     end
 
     def self.record(charger, kind, time)

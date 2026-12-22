@@ -1,0 +1,4 @@
+<%= render PageHeaderComponent.new(title: "Notifications", subtitle: "Newest first. Acknowledge one to tell the team you are dealing with it.") %>
+<%= render CardComponent.new do %>
+  <%= render AlertListComponent.new(id: "alerts-list", alerts: @alerts, user: Current.user, actions: true) %>
+<% end %>

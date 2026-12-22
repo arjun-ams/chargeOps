@@ -17,6 +17,10 @@ Rails.application.routes.draw do
   end
   resources :id_tags, only: :update
   resources :audit_logs, only: :index
+  resources :alerts, only: :index do
+    resource :acknowledgement, only: :create, controller: "alert_acknowledgements"
+  end
+  resources :alert_reads, only: :create
 
   get "up" => "rails/health#show", as: :rails_health_check
 

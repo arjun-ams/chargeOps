@@ -248,6 +248,9 @@ A problem that needs attention.
 | acknowledged\_at, acknowledged\_by\_id | optional | Who said “I’ve seen it”, and when |
 | resolved\_at | datetime, optional | Filled in when the problem goes away |
 
+Unread is per person: an alert is unread for a user when it opened after `users.alerts_seen_at`, the
+last time they opened the bell.
+
 Acknowledged and resolved are different. An operator can acknowledge an offline alert while the charger is still offline.
 
 ## Users and records

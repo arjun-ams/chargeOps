@@ -13,17 +13,19 @@ RSpec.describe "Role checks", type: :request do
 
   let!(:charger) { create(:charger) }
   let!(:id_tag) { create(:id_tag) }
+  let!(:alert) { Alerts::Open.call(kind: "offline", charger: charger) }
 
   def url_for_route(path, name)
-    ids = { "sites" => charger.site_id, "chargers" => charger.id, "customers" => id_tag.customer_id, "id_tags" => id_tag.id }
-    path.sub(":site_id", charger.site_id.to_s)
+    ids = { "sites" => charger.site_id, "chargers" => charger.id, "customers" => id_tag.customer_id, "id_tags" => id_tag.id, "alerts" => alert.id }
+    path.sub(":alert_id", alert.id.to_s)
+      .sub(":site_id", charger.site_id.to_s)
       .sub(":charger_id", charger.id.to_s)
       .sub(":customer_id", id_tag.customer_id.to_s)
       .sub(":id") { ids.fetch(name.split("#").first).to_s }
   end
 
   def snapshot
-    [ Site, Tariff, Charger, Connector, Customer, IdTag, User, AuditLog ].map { |model| model.order(:id).map(&:attributes) }
+    [ Site, Tariff, Charger, Connector, Customer, IdTag, User, AuditLog, Alert ].map { |model| model.order(:id).map(&:attributes) }
   end
 
   it "finds routes to check" do
@@ -48,7 +50,8 @@ RSpec.describe "Role checks", type: :request do
       expect(response).to redirect_to(new_session_path)
     end
 
-    next if verb == "GET"
+    # Marking your own notifications as read is open to everyone; alerts_spec covers it.
+    next if verb == "GET" || name == "alert_reads#create"
 
     it "#{name}: a viewer cannot change anything" do
       sign_in create(:user)

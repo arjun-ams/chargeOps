@@ -16,7 +16,13 @@ class ApplicationController < ActionController::Base
 
   rescue_from Pundit::NotAuthorizedError, with: :deny
 
+  helper_method :notifications
+
   private
+
+  def notifications
+    @notifications ||= Alerts::Inbox.new(Current.user)
+  end
 
   def pundit_user
     Current.user

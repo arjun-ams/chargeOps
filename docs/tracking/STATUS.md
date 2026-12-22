@@ -4,15 +4,14 @@ Updated: 2026-12-22
 
 | | |
 | --- | --- |
-| Current phase | Phase 2 (Chargers come alive) |
-| Last finished task | P2-08, 20 chargers (end of Phase 2) |
+| Current phase | Phase 3 (Control and billing) |
+| Last finished task | P3-01, notifications |
 | Task in progress | None |
-| Task file | `tasks/P2-08-fleet.md` |
+| Task file | `tasks/P3-01-notifications.md` |
 
 ## Next step
 
-Phase 2 is built. Wait for Arjun's OK on its "Done when" check, then explain the first Phase 3
-task before coding.
+Phase 3: remote start, stop, reset and unlock. Explain it to Arjun and wait before coding.
 
 ## Blockers
 

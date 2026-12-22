@@ -128,7 +128,7 @@ This is the hardest phase. Get one charger working from end to end before starti
 - [ ] Live session page: graph, energy and cost counting up
 - [ ] Bills: price copied at the start, whole numbers, one per session
 - [ ] Session list, and each customer’s history
-- [ ] Alerts for offline, fault and stuck, shown in the app (bell and Notifications), with an acknowledge button
+- [x] Alerts for offline, fault and stuck, shown in the app (bell and Notifications), with an acknowledge button
 - [ ] A review list for sessions that never got a stop
 
 **Done when:** a visit goes from card tap to a ₹245 bill without one page refresh, and Reset moves from Sending to Accepted on screen.
