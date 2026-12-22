@@ -3,6 +3,9 @@
   <%= render MorbisMessageComponent.new(@question) %>
   <%= render MorbisMessageComponent.new(@answer, question: @question["text"]) %>
 <% end %>
+<%= turbo_stream.replace "ask-left" do %>
+  <%= render "left" %>
+<% end %>
 <%= turbo_stream.replace "composer" do %>
   <%= render "composer", question: nil %>
 <% end %>

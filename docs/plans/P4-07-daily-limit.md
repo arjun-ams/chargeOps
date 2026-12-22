@@ -1,6 +1,6 @@
 # P4-07 plan: daily AI limit
 
-Status: **waiting for Arjun's OK. No code yet.**
+Status: **confirmed by Arjun and built.**
 
 ## Goal
 Morbis cannot be used without end: a daily cap, and a clear message when it is reached or the AI

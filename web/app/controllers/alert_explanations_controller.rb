@@ -8,9 +8,10 @@ class AlertExplanationsController < ApplicationController
     history = Morbis::History.new(Current.user.id)
     return redirect_to(ask_path, alert: "Wait for the answer to your last question.", status: :see_other) if history.waiting?
 
-    history.clear
-    Morbis::Start.call(Current.user, Alerts::Question.for(alert))
+    Morbis::Start.call(Current.user, Alerts::Question.for(alert), fresh: true)
 
     redirect_to ask_path, status: :see_other
+  rescue Morbis::Allowance::Spent => error
+    redirect_to ask_path, alert: error.message, status: :see_other
   end
 end

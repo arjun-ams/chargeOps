@@ -5,13 +5,13 @@ Updated: 2026-12-22
 | | |
 | --- | --- |
 | Current phase | Phase 4 (The AI layer) |
-| Last finished task | P4-06, morning briefing |
+| Last finished task | P4-07, daily AI limit |
 | Task in progress | None |
-| Task file | `tasks/P4-06-morning-briefing.md` |
+| Task file | `tasks/P4-07-daily-limit.md` |
 
 ## Next step
 
-Phase 4: a daily spending limit and the "AI unavailable" message, then the 20 test questions.
+Phase 4: the 20 test questions, then the phase's "Done when" test.
 Explain it to Arjun and wait before coding.
 Arjun has still to try "Explain this", and the MCP server from Claude Code.
 

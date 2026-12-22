@@ -16,6 +16,8 @@ x-rails: &rails
     SIM_SECRET: ${SIM_SECRET:-}
     # For Morbis, the Ask bar. Kept in .env only.
     GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    MORBIS_USER_LIMIT: ${MORBIS_USER_LIMIT:-}
+    MORBIS_DAILY_LIMIT: ${MORBIS_DAILY_LIMIT:-}
 
 services:
   postgres:

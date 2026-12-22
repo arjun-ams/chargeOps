@@ -18,15 +18,17 @@ class MorbisController < ApplicationController
     question = params[:question].to_s.strip.first(MAX_LENGTH)
     return redirect_to(ask_path, alert: "Type a question first.", status: :see_other) if question.empty?
 
-    history.clear if params[:fresh]
-    return redirect_to(ask_path, alert: "Wait for the answer to your last question.", status: :see_other) if history.waiting?
+    fresh = params[:fresh].present?
+    return redirect_to(ask_path, alert: "Wait for the answer to your last question.", status: :see_other) if !fresh && history.waiting?
 
-    @question, @answer = Morbis::Start.call(Current.user, question)
+    @question, @answer = Morbis::Start.call(Current.user, question, fresh: fresh)
 
     respond_to do |format|
       format.turbo_stream
       format.html { redirect_to ask_path, status: :see_other }
     end
+  rescue Morbis::Allowance::Spent => error
+    redirect_to ask_path, alert: error.message, status: :see_other
   end
 
   def destroy

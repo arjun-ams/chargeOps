@@ -147,7 +147,7 @@ This is the first version worth showing to someone.
 - [x] Ask bar with streaming answers and live cards, using the [RubyLLM](https://github.com/crmne/ruby_llm) gem
 - [x] “Explain this” on every alert
 - [x] Morning briefing at 08:00 on the home screen (Slack later)
-- [ ] A daily spending limit, and a clear message when the AI is unavailable
+- [x] A daily spending limit, and a clear message when the AI is unavailable
 - [ ] 20 test questions with known answers, run before every release
 
 **Done when:** “Why did KR-12 fail last night?” gets the right answer with links, both in the app and in Claude. A Viewer who asks for a reset is politely refused.
