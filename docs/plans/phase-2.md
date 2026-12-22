@@ -81,7 +81,7 @@ swaps that piece of HTML; no reload and no JavaScript of our own.
 5. The other five handlers, in the order of a visit. Plan: [P2-05](P2-05-handlers.md).
 6. Offline check. Plan: [P2-06](P2-06-offline-check.md).
 7. Living network on Home and the live charger page. Plan: [P2-07](P2-07-live-screens.md).
-8. Recorded-message tests, each sent twice; then 20 chargers.
+8. 20 chargers, browser tests and the phase check. Plan: [P2-08](P2-08-fleet-and-tests.md).
 
 ## Not in this phase
 Bills, remote commands, alerts and the live graph (Phase 3). A Faulted charger shows as Faulted but
