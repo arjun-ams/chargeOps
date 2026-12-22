@@ -1,4 +1,4 @@
-# ChargeOps demo script (about 12 minutes)
+# ChargeOps demo script (about 15 minutes)
 
 **Do** = what you click. **Say** = your words. **If asked** = a technical point for the product manager.
 
@@ -14,6 +14,53 @@
 **Say:** "A company runs EV chargers across a city. When one fails at night, someone has to notice,
 find out why, fix it, and still bill every car correctly. ChargeOps does all of that in one place.
 The chargers are simulated and no real money moves."
+
+## Technology: how it is built (3 min)
+
+**Say:** "Before the screens, here is what is underneath."
+
+| Part | Technology | Job |
+| --- | --- | --- |
+| Chargers | OCPP 1.6J over WebSocket (simulated here) | Report status, energy and charges; obey commands |
+| Gateway | Plain Ruby, no Rails | Holds one open connection to each charger |
+| Redis | Redis Streams | Passes messages between the gateway and Rails |
+| Consumer | Rails | Handles each charger message, in order |
+| Web | Rails 8.1, Ruby 4.0, Hotwire, Tailwind | The screens, roles and commands |
+| Worker | Rails with Solid Queue | Timed checks, alerts, briefing, AI answers |
+| Database | Postgres | Everything permanent |
+| AI | Gemini, with Groq as backup; seven tools, also offered over MCP | Morbis |
+| Running it | Docker Compose | Each part in its own container |
+
+```
+Charger  <--OCPP/WebSocket-->  Gateway  <-->  Redis  <-->  Rails  <-->  Postgres
+                                                             |
+Browser  <--------- pages and live updates (WebSocket) ------+
+```
+
+**Say, a message from a charger:** "A car starts charging. The charger sends a message to the gateway.
+The gateway drops it into a queue in Redis. The consumer reads it, saves it in Postgres, writes a reply
+into Redis, and the gateway sends that back to the charger. Your screen updates by itself."
+
+**Say, a command from us:** "When I press Stop, the web app checks my role and puts the command in Redis.
+The gateway passes it to the charger. The charger's answer comes back the same way. A command nobody
+picks up within 30 seconds is thrown away, so an old Stop can never fire later."
+
+### Why don't chargers connect straight to Rails?
+**Say:** "Two reasons."
+1. "**Different language.** Rails' built-in WebSocket feature wraps messages in its own format. A charger
+   speaks plain OCPP, and we can't change the charger."
+2. "**We update Rails often.** If chargers were connected to it, every update would disconnect all of
+   them. The gateway is small and rarely changes, so they stay connected while Rails restarts."
+
+"So the gateway only carries messages. It makes no decisions and never touches the database."
+
+### If asked
+| Question | Answer |
+| --- | --- |
+| Why Redis in the middle? | Messages wait there while Rails restarts, instead of being lost |
+| What if Redis stops? | The gateway tells the charger it could not take the message, and chargers are built to send charge records again |
+| What if the consumer crashes halfway? | It reads the same message again; handling it twice gives the same result |
+| Why only one consumer? | Messages from a charger must be handled in order; our volume is small |
 
 ## 2. Home: the 30 second view (1 min)
 **Do:** Point at the morning briefing, then the energy network, then the alerts.
