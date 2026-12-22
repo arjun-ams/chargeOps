@@ -1,6 +1,6 @@
 # P2-07 plan: living network and live charger page
 
-Status: **waiting for Arjun's OK. No code yet.**
+Status: **confirmed by Arjun and built.** See the task file.
 
 ## Goal
 Home and the charger page change by themselves when a charger does. This meets the phase's "Done
@@ -23,7 +23,7 @@ power above zero.
 
 ## How it updates
 1. The consumer saves a message and sends the reply.
-2. If something visible changed, Rails renders the changed pieces of HTML.
+2. If something visible changed, Rails renders the live part of the screen.
 3. They go through Redis to Action Cable, and on to open browsers.
 4. Turbo swaps them in, changing only what differs, so animations do not restart.
 
