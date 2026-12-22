@@ -9,6 +9,8 @@ class OfflineCheckJob < ApplicationJob
     else
       Network::MarkSilentOffline.call
       ChargingSessions::CloseAbandoned.call
+      # Redrawn each minute, so power that stopped flowing and "last seen" do not go stale.
+      Network::Broadcast.call(*Charger.ids)
     end
   end
 end

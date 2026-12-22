@@ -1,0 +1,4 @@
+<div data-controller="live">
+  <%= turbo_stream_from stream, data: { live_target: "source" } %>
+  <p class="card !p-3 text-warn" role="status" data-live-target="note" hidden>⚠ Live updates paused. Trying to reconnect…</p>
+</div>

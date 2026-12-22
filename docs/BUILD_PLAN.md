@@ -111,7 +111,7 @@ Going online before building anything feels early, but it finds server problems 
 - [x] Seven event handlers, built in the order of a real visit: boot, heartbeat, status, authorize, start, meter values, stop
 - [x] Tables for charger\_events, charging\_sessions, meter\_values and failed\_messages
 - [x] Offline check, with its guard for when Rails itself is behind
-- [ ] Living network on the home screen, and a live charger page
+- [x] Living network on the home screen, and a live charger page
 - [ ] Tests from recorded messages, each sent twice
 
 **Done when:** stopping one simulator turns its tile offline without a refresh, and a repeated StartTransaction still gives one session.

@@ -1,5 +1,8 @@
 development:
-  adapter: async
+  # Redis, because the consumer and worker are separate processes from the web app.
+  adapter: redis
+  url: <%= ENV.fetch("REDIS_URL") { "redis://localhost:6379/0" } %>
+  channel_prefix: chargeops_development
 
 test:
   adapter: test

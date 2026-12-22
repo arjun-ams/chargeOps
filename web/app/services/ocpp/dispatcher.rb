@@ -12,9 +12,13 @@ module Ocpp
       "SecurityEventNotification" => Handlers::SecurityEventNotification
     }.freeze
 
+    # Messages that can change what a screen shows.
+    VISIBLE = %w[ BootNotification StatusNotification StartTransaction MeterValues StopTransaction ].freeze
+
     RESULT = 3
     ERROR = 4
 
+    # Yields the charger when the screens need redrawing.
     def self.call(message)
       charger = Charger.find_by(identity: message.charger)
       unless charger
@@ -22,12 +26,17 @@ module Ocpp
         return
       end
 
-      case message.type
+      # Any message from an offline charger brings it back online.
+      visible = !message.call? || VISIBLE.include?(message.action) || !charger.online
+
+      frame = case message.type
       when "connected" then Presence.connected(charger, message)
       when "disconnected" then Presence.disconnected(charger, message)
       when "call" then answer(charger, message)
       else Rails.logger.warn("Unknown OCPP entry type #{message.type} from #{charger.identity}")
       end
+      yield charger if visible && block_given?
+      frame
     end
 
     def self.answer(charger, message)

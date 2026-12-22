@@ -12,20 +12,8 @@
     <% end %>
   <% end %>
 <% end %>
-<%= render CardComponent.new(title: "Now") do %>
-  <%= render StatusBadgeComponent.new(@charger.display_status) %>
-  <p class="mt-1 text-muted">
-    <%= @charger.last_seen_at ? "Last seen #{l @charger.last_seen_at, format: :short}" : "Has never connected." %>
-  </p>
-<% end %>
-<%= render TableComponent.new(headers: [ "Connector", "Status" ]) do %>
-  <% @charger.connectors.each do |connector| %>
-    <tr>
-      <td><%= connector.number %></td>
-      <td><%= render StatusBadgeComponent.new(@charger.online? ? connector.status : "Offline") %></td>
-    </tr>
-  <% end %>
-<% end %>
+<%= render "shared/live", stream: Network::Broadcast.charger_stream(@charger.id) %>
+<%= render ChargerLiveComponent.new(@details) %>
 <% if policy(Connector).create? && @charger.connectors.size < Charger::MAX_CONNECTORS %>
   <%= button_to "Add a connector", charger_connectors_path(@charger), class: "btn" %>
 <% end %>

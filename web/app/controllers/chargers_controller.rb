@@ -6,6 +6,7 @@ class ChargersController < ApplicationController
 
   def show
     @charger = authorize Charger.includes(:site, :connectors).find(params[:id])
+    @details = Network::ChargerDetails.load(@charger.id)
   end
 
   def new

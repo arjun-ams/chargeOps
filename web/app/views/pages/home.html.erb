@@ -1,17 +1,15 @@
 <%= render PageHeaderComponent.new(title: "Home", subtitle: "Signed in as #{Current.user.name}, #{Current.user.role}") %>
-<% if @counts["Sites"].zero? %>
+<% if @snapshot.sites.empty? %>
   <%= render EmptyStateComponent.new(title: "No sites yet", message: "Add your first site, then put chargers on it.") do |empty| %>
     <% empty.with_action do %>
       <% if policy(Site).create? %><%= render ButtonComponent.new("Add a site", href: new_site_path, primary: true) %><% end %>
     <% end %>
   <% end %>
+<% elsif @snapshot.chargers.empty? %>
+  <%= render EmptyStateComponent.new(title: "No chargers yet", message: "Open a site and add its first charger.") do |empty| %>
+    <% empty.with_action do %><%= render ButtonComponent.new("Open sites", href: sites_path, primary: true) %><% end %>
+  <% end %>
 <% else %>
-  <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-    <% @counts.each do |label, count| %>
-      <%= render CardComponent.new do %>
-        <p class="text-muted"><%= label %></p>
-        <p class="text-hero font-bold tabular-nums"><%= count %></p>
-      <% end %>
-    <% end %>
-  </div>
+  <%= render "shared/live", stream: Network::Broadcast::HOME %>
+  <%= render HomeNetworkComponent.new(@snapshot) %>
 <% end %>

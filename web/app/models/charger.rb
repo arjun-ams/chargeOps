@@ -31,9 +31,16 @@ class Charger < ApplicationRecord
     self.max_power_w = nil
   end
 
+  # What matters most first: one faulted or busy plug decides what the charger shows.
+  SHOWN_FIRST = %w[ Faulted Charging SuspendedEV SuspendedEVSE Finishing Preparing Reserved Available Unavailable ].freeze
+
   # A charger that is not connected shows as offline, whatever it last reported.
+  # Load connectors first.
   def display_status
-    online? ? status : "Offline"
+    return "Offline" unless online?
+    return "Faulted" if status == "Faulted"
+
+    connectors.map(&:status).min_by { |plug| SHOWN_FIRST.index(plug) } || status
   end
 
   def audit_label = identity

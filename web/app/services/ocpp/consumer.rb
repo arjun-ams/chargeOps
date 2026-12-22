@@ -77,12 +77,15 @@ module Ocpp
       # Trimmed from the stream while still unfinished: nothing is left to handle.
       return done(id) if fields.blank?
 
+      changed = nil
       Rails.application.executor.wrap do
         message = Message.from(fields)
-        frame = Dispatcher.call(message)
+        frame = Dispatcher.call(message) { |charger| changed = charger.id }
         reply(message, frame) if frame
       end
       done(id)
+      # After the reply and the mark, so a screen never delays a charger.
+      Network::Broadcast.call(changed) if changed
     rescue Redis::BaseError, *OUTAGES
       raise
     rescue StandardError => error
