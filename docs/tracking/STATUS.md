@@ -4,14 +4,15 @@ Updated: 2026-12-22
 
 | | |
 | --- | --- |
-| Current phase | Phase 3 (Control and billing) |
-| Last finished task | P3-06, review list |
+| Current phase | Phase 4 (The AI layer) |
+| Last finished task | P4-01, the seven AI tools |
 | Task in progress | None |
-| Task file | `tasks/P3-06-review-list.md` |
+| Task file | `tasks/P4-01-ai-tools.md` |
 
 ## Next step
 
-Phase 3 accepted by Arjun. Phase 4: the plan `plans/P4-01-ai-tools.md` is waiting for Arjun's OK.
+Phase 4: MCP server with personal tokens. Explain it to Arjun and wait before coding.
+Before the Ask bar: `GEMINI_API_KEY` must be in `.env` (decision 0002).
 
 ## Blockers
 

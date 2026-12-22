@@ -1,6 +1,6 @@
 # P4-01 plan: the seven AI tools
 
-Status: **waiting for Arjun's OK. No code yet.**
+Status: **confirmed by Arjun and built.**
 
 ## Goal
 Write the seven actions an AI may use, as plain Ruby classes with role checks. The MCP server

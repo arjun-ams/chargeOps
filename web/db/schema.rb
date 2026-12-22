@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_22_190000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_22_200000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -211,6 +211,27 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_190000) do
     t.datetime "updated_at", null: false
     t.index ["charging_session_id", "measured_at"], name: "index_meter_values_on_charging_session_id_and_measured_at", unique: true
     t.index ["measured_at"], name: "index_meter_values_on_measured_at"
+  end
+
+  create_table "pending_actions", force: :cascade do |t|
+    t.bigint "charger_id", null: false
+    t.bigint "requested_by_id", null: false
+    t.string "kind", default: "reset", null: false
+    t.jsonb "payload", default: {}, null: false
+    t.text "reason", null: false
+    t.string "status", default: "pending", null: false
+    t.datetime "expires_at", null: false
+    t.bigint "approved_by_id"
+    t.datetime "approved_at"
+    t.bigint "command_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["approved_by_id"], name: "index_pending_actions_on_approved_by_id"
+    t.index ["charger_id"], name: "index_pending_actions_on_charger_id"
+    t.index ["command_id"], name: "index_pending_actions_on_command_id", unique: true
+    t.index ["requested_by_id"], name: "index_pending_actions_on_requested_by_id"
+    t.check_constraint "kind::text = 'reset'::text", name: "pending_actions_kind_check"
+    t.check_constraint "status::text = ANY (ARRAY['pending'::character varying, 'approved'::character varying, 'declined'::character varying, 'expired'::character varying]::text[])", name: "pending_actions_status_check"
   end
 
   create_table "sessions", force: :cascade do |t|
@@ -425,6 +446,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_190000) do
   add_foreign_key "connectors", "chargers"
   add_foreign_key "id_tags", "customers"
   add_foreign_key "meter_values", "charging_sessions"
+  add_foreign_key "pending_actions", "chargers"
+  add_foreign_key "pending_actions", "commands"
+  add_foreign_key "pending_actions", "users", column: "approved_by_id"
+  add_foreign_key "pending_actions", "users", column: "requested_by_id"
   add_foreign_key "sessions", "users"
   add_foreign_key "solid_queue_batch_executions", "solid_queue_batches", column: "batch_id", on_delete: :cascade
   add_foreign_key "solid_queue_batch_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade

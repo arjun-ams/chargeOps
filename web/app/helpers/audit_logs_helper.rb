@@ -8,7 +8,8 @@ module AuditLogsHelper
     "id_tag.created" => "Added card", "id_tag.blocked" => "Blocked card", "id_tag.unblocked" => "Unblocked card",
     "alert.acknowledged" => "Acknowledged the alert:",
     "command.sent" => "Sent the command:",
-    "session.reviewed" => "Checked session"
+    "session.reviewed" => "Checked session",
+    "tool.used" => "AI used"
   }.freeze
 
   FIELDS = {
@@ -23,6 +24,8 @@ module AuditLogsHelper
   end
 
   def audit_changes(log)
+    return [ log.details["inputs"].presence, "Answer: #{log.details["result"].to_s.truncate(200)}" ].compact if log.action == "tool.used"
+
     log.details.values.grep(Hash).flat_map do |changes|
       changes.except(*INTERNAL).map do |field, (before, after)|
         values = [ before, after ].map { |value| audit_value(field, value) }

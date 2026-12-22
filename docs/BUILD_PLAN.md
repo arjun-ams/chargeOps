@@ -141,7 +141,7 @@ This is the first version worth showing to someone.
 
 **Goal:** you can talk to the network, and it tells you what matters.
 
-- [ ] Seven tools as plain Ruby classes, each checking the user’s role
+- [x] Seven tools as plain Ruby classes, each checking the user’s role
 - [ ] MCP server with personal tokens, tested with MCP Inspector and then Claude Code
 - [ ] Approval cards with Approve, Decline and a countdown
 - [ ] Ask bar with streaming answers and live cards, using the [RubyLLM](https://github.com/crmne/ruby_llm) gem
