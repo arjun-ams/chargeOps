@@ -38,7 +38,7 @@ module Morbis
         show(text: "", doing: "Trying the backup AI…") if (tries += 1) > 1
         converse(prepare(chat, earlier), question["text"])
       end
-      show(state: "done", text: @text.presence || "I have no answer for that.", cards: @cards)
+      show(state: "done", text: Plain.call(@text).presence || "I have no answer for that.", cards: @cards)
     rescue RubyLLM::RateLimitError => error
       fail_with(error, "The free AI limit is used up for now. Try again in a little while.")
     rescue RubyLLM::ServiceUnavailableError, RubyLLM::OverloadedError, RubyLLM::ConnectionError => error
@@ -110,7 +110,7 @@ module Morbis
       return if now - @shown_at < EVERY
 
       @shown_at = now
-      show(text: @text, doing: nil)
+      show(text: Plain.call(@text), doing: nil)
     end
 
     def fail_with(error, words)

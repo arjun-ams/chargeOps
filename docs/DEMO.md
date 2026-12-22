@@ -1,10 +1,13 @@
 # ChargeOps demo script (for a product manager, about 12 minutes)
 
 **Do** is what you click. **Say** is in your own voice. **Tech** is one point to add if it lands well.
-Rehearse once after the demo data is ready (`docs/plans/P5-demo.md`).
+Run these in Git Bash, in the ChargeOps folder.
 
 ## Before they arrive
-- Demo app running at http://localhost:3100, signed in as **operator**.
+- **On the day:** `bash simulator/demo.sh fresh`, so that the history and briefing end today.
+  It takes a few minutes. Afterwards: `bash simulator/demo.sh stop` returns your everyday app.
+- Sign in as `operator@gmail.com`; the password is the `DEMO_PASSWORD` line in `.env`.
+- Ask one AI question to be sure it answers.
 - A second browser (or private window) signed in as **viewer**.
 - Git Bash open in the ChargeOps folder. Zoom 100%, Do Not Disturb on, other tabs closed.
 - Do not spend AI questions while rehearsing on the same day: free plans are limited.
@@ -20,18 +23,19 @@ find out why, fix it, and still bill every car correctly. ChargeOps does that in
 **Tech:** "Screens update by themselves over a WebSocket. Nobody refreshes."
 
 ## 3. A live charge (2 min)
-**Do:** Sites → a site → a charger that is charging → open its session. Show the graph, then Stop charging.
+**Do:** Sessions → a row marked **Charging**. Show the live figures and graph, then **Stop charging**
+and scroll to the bill. No charge running? Open an Available charger and press **Start charging**.
 **Say:** "Energy and cost as they happen. An operator can stop it from here, and it asks first."
 **Tech:** "Chargers speak OCPP 1.6J, the industry standard. The price is copied when the charge starts,
 so a price change never alters a running bill. Money is stored as whole paise, so no rounding drift."
 
 ## 4. Money (1 min)
-**Do:** Sessions → a finished one → its bill. Then the list of sessions waiting for a check.
+**Do:** Sessions → **Review (3)**: three charges from earlier where no stop arrived.
 **Say:** "If a charger never reports the end, we bill the last reading and flag it for a person."
 
 ## 5. Something breaks (2 min)
-**Do:** In Git Bash run `bash simulator/fault.sh`. Show KR-12, the bell and the alert. Press
-**Explain this**. Then `bash simulator/fault.sh clear`.
+**Do:** Run `bash simulator/demo.sh fault`. Show KR-12, the bell and the alert. Press
+**Explain this**. Then `bash simulator/demo.sh clear`. WF-05 is already offline, if they want another.
 **Say:** "The fault arrives within seconds, and the assistant says what happened, the likely cause
 and what to try."
 **Tech:** "A charger can send the same message twice after a bad connection. Every handler gives the

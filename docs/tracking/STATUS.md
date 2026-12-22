@@ -5,9 +5,9 @@ Updated: 2026-12-22
 | | |
 | --- | --- |
 | Current phase | Phase 5, only P5-03 (Arjun). Phase 4 not signed off |
-| Last finished task | P5-03, screens and speed |
+| Last finished task | Demo script and demo data (AI not rehearsed: Groq key refused) |
 | Task in progress | None |
-| Task file | `tasks/P5-03-screens.md` |
+| Task file | `tasks/P5-demo.md` |
 
 ## Next step
 

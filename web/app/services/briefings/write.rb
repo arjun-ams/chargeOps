@@ -27,7 +27,7 @@ module Briefings
         chat.with_instructions(INSTRUCTIONS)
         chat.ask(JSON.generate(stats))
       end
-      text = answer.content.to_s.strip.truncate(1200)
+      text = Morbis::Plain.call(answer.content).truncate(1200)
 
       text.empty? ? [ UNWORDED, DailySummary::NO_MODEL ] : [ text, answer.model_id.presence || Rails.configuration.x.morbis_model ]
     rescue StandardError => error
