@@ -1,6 +1,6 @@
 # P4-09 plan: Groq as the backup AI (free plan)
 
-Status: **waiting for Arjun's OK. No code yet.**
+Status: **confirmed by Arjun and built.**
 
 ## Goal
 When Gemini is busy or out of free requests, Morbis still answers. Free plans only, no billing.

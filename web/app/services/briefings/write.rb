@@ -21,12 +21,12 @@ module Briefings
       end
     end
 
-    # RubyLLM tries twice and then the spare model before it gives up.
+    # Gemini, its spare model, then Groq, before it gives up.
     def self.word(stats)
-      chat = RubyLLM.chat(model: Rails.configuration.x.morbis_model, provider: :gemini)
-      chat.with_fallbacks(Rails.configuration.x.morbis_spare_model)
-      chat.with_instructions(INSTRUCTIONS)
-      answer = chat.ask(JSON.generate(stats))
+      answer = Morbis::Brain.ask do |chat|
+        chat.with_instructions(INSTRUCTIONS)
+        chat.ask(JSON.generate(stats))
+      end
       text = answer.content.to_s.strip.truncate(1200)
 
       text.empty? ? [ UNWORDED, DailySummary::NO_MODEL ] : [ text, answer.model_id.presence || Rails.configuration.x.morbis_model ]

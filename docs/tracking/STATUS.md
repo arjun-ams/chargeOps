@@ -5,16 +5,15 @@ Updated: 2026-12-22
 | | |
 | --- | --- |
 | Current phase | Phase 4 (The AI layer) |
-| Last finished task | P4-07, daily AI limit |
+| Last finished task | P4-09, Groq backup |
 | Task in progress | None |
-| Task file | `tasks/P4-07-daily-limit.md` |
+| Task file | `tasks/P4-09-groq-backup.md` |
 
 ## Next step
 
-Run Phase 4's "Done when" test again: on 22 Dec it was tried twice and Gemini was too busy both
-times, so it has NOT passed. True answer for KR-12 the night of 21 Dec: no faults, 2 offline drops.
+Phase 4's "Done when": the in-app half passed on Groq (22 Dec). The Claude half needs Arjun to
+connect Claude Code to the MCP server and ask the same question; then wait for Arjun's OK.
 The 20 test questions are skipped for now; still needed before a release (AGENTS.md section 8).
-Arjun has still to try "Explain this", and the MCP server from Claude Code.
 
 ## Blockers
 

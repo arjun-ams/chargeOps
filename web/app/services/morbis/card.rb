@@ -15,8 +15,11 @@ module Morbis
         build("#{result[:charger]} now", [ "Plug", "Status" ], result[:plugs].map { |p| [ p[:number], p[:status] ] },
           *charger_source(result[:charger]))
       when "fault_history"
-        build("Faults on #{result[:charger]}", [ "Time", "Plug", "Code" ],
-          result[:faults].map { |f| [ clock(f[:at]), f[:plug] || "—", f[:error_code] || "Unknown" ] }, *charger_source(result[:charger]))
+        # A quiet night still gets a row, so the answer always links to its source.
+        rows = result[:faults].map { |f| [ clock(f[:at]), f[:plug] || "—", f[:error_code] || "Unknown" ] } +
+          result[:went_offline].map { |at| [ clock(at), "—", "Went offline" ] }
+        build("Faults and drops on #{result[:charger]}", [ "Time", "Plug", "What" ],
+          rows.presence || [ [ "—", "—", "None in this time" ] ], *charger_source(result[:charger]))
       when "session_details"
         first = result[:sessions].first
         first && build("Sessions", [ "Session", "Charger", "kWh", "Cost" ],

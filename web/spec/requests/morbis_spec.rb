@@ -67,6 +67,7 @@ RSpec.describe "Ask Morbis", type: :request do
     ask "What is KR-12 doing?"
     expect(chat.tools.map(&:name)).not_to include("reset_charger")
     expect(chat.tools.size).to eq(6)
+    expect(chat.instructions).to include("may not restart chargers")
 
     chat = pretend
     ask "Restart it."
