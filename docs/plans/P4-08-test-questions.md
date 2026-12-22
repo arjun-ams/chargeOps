@@ -1,6 +1,6 @@
 # P4-08 plan: 20 test questions
 
-Status: **waiting for Arjun's OK. No code yet.**
+Status: **skipped for now (Arjun, 22 Dec 2026). No code.** Still needed before a release.
 
 ## Goal
 Check that Morbis gives the **right facts**, before every release.

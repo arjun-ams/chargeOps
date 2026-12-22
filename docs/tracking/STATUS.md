@@ -11,8 +11,8 @@ Updated: 2026-12-22
 
 ## Next step
 
-Phase 4: the 20 test questions, then the phase's "Done when" test.
-Explain it to Arjun and wait before coding.
+Phase 4's "Done when" test, then wait for Arjun's OK. The 20 test questions are skipped for
+now; they are still needed before a release (AGENTS.md section 8).
 Arjun has still to try "Explain this", and the MCP server from Claude Code.
 
 ## Blockers
