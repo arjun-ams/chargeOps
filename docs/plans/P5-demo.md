@@ -1,6 +1,6 @@
 # Plan: get the app ready for a demo
 
-Status: **confirmed by Arjun and built.** The AI parts are not yet rehearsed. The script is `docs/DEMO.md`.
+Status: **confirmed by Arjun and built.** The script is `docs/DEMO.md`.
 
 ## Problem with today's data
 Test leftovers (3 QA sites, TEST-01, a QA charger and customer), hundreds of old alerts, over 100

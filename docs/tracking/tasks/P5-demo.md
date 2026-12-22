@@ -19,8 +19,9 @@ Seen in the browser: Home, Chargers, Sessions, review list, live session, stop c
 audit log, and the fault on Home.
 
 ## 6. Problems
-The Groq key in `.env` is refused (401) and Gemini's daily limit is used up, so the AI did not answer.
+The Groq key in `.env` was refused (401) at first; Arjun fixed it. Containers must be recreated to see
+a new `.env` value.
 
 ## 7. Left to do
-Arjun to fix the key. Then rehearse Morbis, Explain this, the approval card, the viewer refusal
-and the briefing wording.
+Nothing. Then rehearsed: briefing, offline and revenue questions, Explain this, restart approval
+(accepted by the charger) and the viewer refusal.
