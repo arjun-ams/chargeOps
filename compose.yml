@@ -76,6 +76,7 @@ services:
       web: { condition: service_healthy }
 
   gateway:
+    image: chargeops-gateway-dev
     build: ./gateway
     environment:
       REDIS_URL: redis://redis:6379/0
@@ -96,6 +97,19 @@ services:
     volumes:
       - ./simulator:/sim:ro
     entrypoint: ["sh", "/sim/start.sh"]
+    depends_on: [gateway]
+
+  # Many pretend chargers in one process. Off unless simulator/fleet.sh starts it.
+  fleet:
+    image: chargeops-gateway-dev
+    pull_policy: never
+    profiles: ["fleet"]
+    command: bundle exec ruby /fleet/run.rb
+    environment:
+      SIM_SECRET: ${SIM_SECRET:-}
+      FLEET: ${FLEET:-}
+    volumes:
+      - ./simulator/fleet:/fleet:ro
     depends_on: [gateway]
 
 volumes:

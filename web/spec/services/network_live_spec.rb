@@ -42,7 +42,7 @@ RSpec.describe "Live network screens" do
     charging_session(power_w: 50_000)
     Charger.where(id: charger.id).update_all(online: false)
 
-    expect(home).to include("1 charger offline", "0 of 1")
+    expect(home).to include("1 charger offline", "0 of 1", "0 cars")
     expect(home).not_to include('class="flow"')
   end
 

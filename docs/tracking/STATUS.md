@@ -1,23 +1,23 @@
 # Status
 
-Updated: 2026-12-21
+Updated: 2026-12-22
 
 | | |
 | --- | --- |
 | Current phase | Phase 2 (Chargers come alive) |
-| Last finished task | P2-07, live screens |
+| Last finished task | P2-08, 20 chargers (end of Phase 2) |
 | Task in progress | None |
-| Task file | `tasks/P2-07-live-screens.md` |
+| Task file | `tasks/P2-08-fleet.md` |
 
 ## Next step
 
-Task 8 of `docs/plans/phase-2.md`: 20 chargers, remaining tests, browser tests (need OK for a
-gem), then the phase's "Done when" check. Explain it to Arjun and wait before coding.
+Phase 2 is built. Wait for Arjun's OK on its "Done when" check, then explain the first Phase 3
+task before coding.
 
 ## Blockers
 
 - Domain name and VPS provider, for the deploy tasks only.
-- Ask about the `capybara` gem (browser tests).
+- No browser tests: Arjun declined the testing gems (2026-12-22).
 
 Phase 1 commits are local; `origin` (public GitHub) has not been updated.
 

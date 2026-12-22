@@ -105,14 +105,14 @@ Going online before building anything feels early, but it finds server problems 
 
 **Goal:** simulated chargers connect, and the screen reacts the moment they do.
 
-- [ ] Simulator script: one charger first, then 20
+- [x] Simulator script: one charger first, then 20
 - [x] Gateway: connection, password login, connection ID, passing messages
 - [x] Redis streams, reply keys and the consumer
 - [x] Seven event handlers, built in the order of a real visit: boot, heartbeat, status, authorize, start, meter values, stop
 - [x] Tables for charger\_events, charging\_sessions, meter\_values and failed\_messages
 - [x] Offline check, with its guard for when Rails itself is behind
 - [x] Living network on the home screen, and a live charger page
-- [ ] Tests from recorded messages, each sent twice
+- [x] Tests from recorded messages, each sent twice
 
 **Done when:** stopping one simulator turns its tile offline without a refresh, and a repeated StartTransaction still gives one session.
 

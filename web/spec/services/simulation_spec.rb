@@ -23,4 +23,14 @@ RSpec.describe "Simulator passwords" do
   it "refuses to work without a secret" do
     expect { Simulation::ChargerKey.call("KR-12", secret: "") }.to raise_error(ArgumentError)
   end
+
+  it "prepares the sample chargers for the fleet and leaves others alone" do
+    create(:connector, charger: create(:charger, identity: "KR-13", max_power_w: 30_000), number: 1)
+    create(:charger, identity: "QA-2303")
+
+    list = Simulation::PrepareFleet.call(single: "KR-12", secret:)
+
+    expect(list).to eq([ "KR-13:1:30000" ])
+    expect(Charger.find_by!(identity: "QA-2303").authenticate(Simulation::ChargerKey.call("QA-2303", secret:))).to be_falsey
+  end
 end

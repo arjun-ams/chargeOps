@@ -12,7 +12,8 @@ module Network
       today = ChargingSession.where.not(status: "rejected").where(started_at: Time.zone.now.all_day)
       @sessions_today = today.count
       @energy_today_wh = today.sum("latest_wh - start_wh")
-      @cars = ChargingSession.where(status: "active").count
+      # Only plugs that are charging now: an unfinished session on a silent charger is not a car.
+      @cars = chargers.select(&:online?).flat_map(&:connectors).count { |plug| plug.status == "Charging" }
     end
 
     def chargers = @chargers ||= sites.flat_map { |site| chargers_of(site) }

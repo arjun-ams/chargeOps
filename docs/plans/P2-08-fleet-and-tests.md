@@ -1,6 +1,6 @@
 # P2-08 plan: 20 chargers, browser tests, end of Phase 2
 
-Status: **waiting for Arjun's OK. No code yet.**
+Status: **built, without Part 2.** Arjun declined the testing gems, so there are no browser tests.
 
 ## Goal
 The whole network runs, the main journeys are tested in a real browser, and Phase 2's "Done when"
@@ -31,18 +31,8 @@ each).
 
 It uses `async` and `async-websocket`, which the gateway already uses.
 
-## Part 2: browser tests
-A **system test** drives a real browser, like Playwright in Node.
-
-| Journey | Checks |
-| --- | --- |
-| Sign in | Home shows the network; a wrong password is refused |
-| Set up | An admin adds a site and a charger, and sees the password once |
-| Live | A charger's status changes on an open page without a reload |
-
-**Needs two new gems (test only):** `capybara` (drives the page) and `cuprite` (controls headless
-Chrome). Chromium is added to the development image; GitHub Actions already has Chrome. For these
-tests Action Cable runs inside the test process so updates reach the browser.
+## Part 2: browser tests (not done)
+Declined. Journeys are checked by hand in a browser instead.
 
 ## Part 3: close Phase 2
 - A test that sends the same StartTransaction twice through gateway, consumer and database.
