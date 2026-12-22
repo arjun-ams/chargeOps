@@ -28,6 +28,18 @@ RSpec.describe "Approving the AI's requests", type: :request do
     expect(response.body).to include("Soft restart of KR-12", "Stuck in Faulted", "Approve restart")
   end
 
+  it "marks an answered card, which the chat then hides" do
+    action = ask
+    sign_in ravi
+
+    get root_path
+    expect(response.body).not_to include("data-answered")
+
+    decline(action)
+    get ask_path
+    expect(response.body).to include("data-answered")
+  end
+
   it "shows viewers no cards and lets them answer nothing" do
     action = ask
     sign_in viewer

@@ -22,7 +22,7 @@ class ApprovalCardsComponent < ViewComponent::Base
   erb_template <<~ERB
     <div id="approval-cards" class="flex flex-col gap-3 <%= "hidden" if @actions.empty? %>">
       <% @actions.each do |action| %>
-        <section class="card flex flex-col gap-2" aria-label="<%= title(action) %>">
+        <section class="card flex flex-col gap-2" aria-label="<%= title(action) %>" <%= "data-answered" unless action.current_status == "pending" %>>
           <h2 class="text-base font-bold"><%= title(action) %></h2>
           <p class="text-muted">Asked by <%= action.requested_by.name %>'s AI · Reason: <%= action.reason %></p>
           <% if action.current_status == "pending" %>
