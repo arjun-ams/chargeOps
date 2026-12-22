@@ -79,7 +79,7 @@ swaps that piece of HTML; no reload and no JavaScript of our own.
 3. Redis streams, reply keys and the consumer. Plan: [P2-03](P2-03-consumer.md).
 4. History, session and reading tables. Plan: [P2-04](P2-04-tables.md).
 5. The other five handlers, in the order of a visit. Plan: [P2-05](P2-05-handlers.md).
-6. Offline check.
+6. Offline check. Plan: [P2-06](P2-06-offline-check.md).
 7. Living network on Home and the live charger page.
 8. Recorded-message tests, each sent twice; then 20 chargers.
 
