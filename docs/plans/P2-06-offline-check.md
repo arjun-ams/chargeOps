@@ -1,6 +1,6 @@
 # P2-06 plan: offline check and timed jobs
 
-Status: **waiting for Arjun's OK. No code yet.**
+Status: **confirmed by Arjun and built.** See the task file.
 
 ## Goal
 A charger that goes silent without disconnecting is shown offline. A closed connection already does
@@ -21,7 +21,7 @@ Worst case, a silent charger shows offline after about 100 seconds.
 Delete meter readings older than **90 days**, 5,000 at a time. Sessions keep their totals, and
 nothing else is deleted.
 
-## The session that never ends *(extra, needs your OK)*
+## The session that never ends *(extra, agreed)*
 If a "stop" is lost and nobody else uses that plug, the session stays open for ever. Suggestion,
 in the same minute job: close it when the plug has reported **Available for 10 minutes** and the
 energy has not risen since. Same result as the existing rule: last reading, `missing_stop`. If the

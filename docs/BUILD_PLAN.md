@@ -110,7 +110,7 @@ Going online before building anything feels early, but it finds server problems 
 - [x] Redis streams, reply keys and the consumer
 - [x] Seven event handlers, built in the order of a real visit: boot, heartbeat, status, authorize, start, meter values, stop
 - [x] Tables for charger\_events, charging\_sessions, meter\_values and failed\_messages
-- [ ] Offline check, with its guard for when Rails itself is behind
+- [x] Offline check, with its guard for when Rails itself is behind
 - [ ] Living network on the home screen, and a live charger page
 - [ ] Tests from recorded messages, each sent twice
 

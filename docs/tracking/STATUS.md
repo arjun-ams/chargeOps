@@ -5,13 +5,13 @@ Updated: 2026-12-21
 | | |
 | --- | --- |
 | Current phase | Phase 2 (Chargers come alive) |
-| Last finished task | P2-05, the other five handlers |
+| Last finished task | P2-06, offline check and timed jobs |
 | Task in progress | None |
-| Task file | `tasks/P2-05-handlers.md` |
+| Task file | `tasks/P2-06-offline-check.md` |
 
 ## Next step
 
-Task 6 of `docs/plans/phase-2.md`: offline check, and deleting readings older than 90 days.
+Task 7 of `docs/plans/phase-2.md`: the living network on Home and the live charger page.
 Explain it to Arjun and wait for the OK before coding.
 
 ## Blockers
