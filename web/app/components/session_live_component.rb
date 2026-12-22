@@ -26,6 +26,14 @@ class SessionLiveComponent < ViewComponent::Base
 
   def price = "#{helpers.rupees(@session.rate_paise_per_kwh)}/kWh + #{helpers.rupees(@session.session_fee_paise)} fee"
 
+  def kwh(wh) = number_with_precision(wh / 1000.0, precision: 2)
+
+  def no_bill
+    return if @details.active? || @details.bill
+
+    @session.status == "rejected" ? "The card was refused, so there is nothing to pay." : "No bill yet: this charge needs a check."
+  end
+
   erb_template <<~ERB
     <div id="session-live" class="flex flex-col gap-4">
       <section class="card flex flex-col items-center gap-4 text-center">
@@ -56,6 +64,18 @@ class SessionLiveComponent < ViewComponent::Base
         <% if note %><p class="text-warn"><%= note %></p><% end %>
         <% if @details.stop_command %><p>Stop charging: <%= render CommandStateComponent.new(@details.stop_command) %></p><% end %>
       </section>
+
+      <% if (bill = @details.bill) %>
+        <%= render CardComponent.new(title: "Bill") do %>
+          <dl class="grid grid-cols-[1fr_auto] gap-y-2 tabular-nums">
+            <dt>Energy: <%= kwh(bill.energy_wh) %> kWh at <%= helpers.rupees(bill.rate_paise_per_kwh) %></dt><dd class="text-right"><%= helpers.rupees(bill.energy_paise) %></dd>
+            <dt>Session fee</dt><dd class="text-right"><%= helpers.rupees(bill.fee_paise) %></dd>
+            <dt class="border-t border-line pt-2 font-semibold">Total</dt><dd class="border-t border-line pt-2 text-right font-semibold"><%= helpers.rupees(bill.total_paise) %></dd>
+          </dl>
+        <% end %>
+      <% elsif no_bill %>
+        <p class="card text-muted"><%= no_bill %></p>
+      <% end %>
 
       <%= render CardComponent.new(title: "Energy delivered (kWh)") do %>
         <%= render EnergyGraphComponent.new(points: @details.points) %>

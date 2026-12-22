@@ -65,6 +65,15 @@ RSpec.describe "Live session page", type: :request do
     expect(response.body).not_to include("Stop charging")
   end
 
+  it "shows the bill when the charge is over" do
+    session.update!(status: "completed", end_wh: 13_500, start_wh: 1000, ended_at: Time.current)
+    Billing::CreateBill.call(session)
+
+    open_page
+
+    expect(response.body).to include("Bill", "Session fee", "₹225", "₹245")
+  end
+
   it "is linked from the charger page" do
     sign_in create(:user)
 

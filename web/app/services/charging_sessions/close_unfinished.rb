@@ -15,6 +15,7 @@ module ChargingSessions
 
         session.update!(status: "completed", end_wh: session.latest_wh, ended_at: session.energy_increased_at,
           review_reason: "missing_stop")
+        Billing::CreateBill.call(session)
         Rails.logger.warn("Session #{session.id} closed without a stop, plug ID #{session.connector_id}")
       end
     end

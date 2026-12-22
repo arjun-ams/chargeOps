@@ -4,7 +4,8 @@ module Ocpp
       def self.call(charger, message)
         session = SessionLookup.call(charger, message.payload["transactionId"])
         if session
-          close(session, message.payload)
+          # The session and its bill are saved together, or neither is.
+          session.with_lock { close(session, message.payload) }
         else
           # Still accepted, or the charger would keep sending it.
           Rails.logger.warn("#{charger.identity} stopped an unknown charge: #{message.payload['transactionId'].inspect}")
@@ -31,6 +32,7 @@ module Ocpp
           end
         end
         session.save!
+        Billing::CreateBill.call(session)
       end
       private_class_method :close
     end

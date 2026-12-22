@@ -82,13 +82,14 @@ class ChargerLiveComponent < ViewComponent::Base
       <% end %>
 
       <% if @details.sessions.any? %>
-        <%= render TableComponent.new(headers: [ "Started", "Customer", "Plug", "Energy", "State" ]) do %>
+        <%= render TableComponent.new(headers: [ "Started", "Customer", "Plug", "Energy", "Bill", "State" ]) do %>
           <% @details.sessions.each do |session| %>
             <tr>
               <td><%= link_to l(session.started_at, format: :short), helpers.charging_session_path(session), class: "link" %></td>
               <td><%= session.customer&.name || "Unknown card" %></td>
               <td><%= session.connector.number %></td>
               <td><%= kwh(session) %></td>
+              <td><%= session.bill ? helpers.rupees(session.bill.total_paise) : "—" %></td>
               <td><%= { "active" => "Charging", "completed" => "Finished", "rejected" => "Refused" }.fetch(session.status) %><%= ", needs a check" if session.review_reason %></td>
             </tr>
           <% end %>

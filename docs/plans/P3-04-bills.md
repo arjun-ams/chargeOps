@@ -1,6 +1,6 @@
 # P3-04 plan: bills
 
-Status: **waiting for Arjun's OK. No code yet.**
+Status: **confirmed by Arjun and built.**
 
 ## Goal
 Every finished charge gets exactly one bill, automatically.

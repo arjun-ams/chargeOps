@@ -6,7 +6,7 @@ module ChargingSessions
 
     Point = Data.define(:time, :energy_wh)
 
-    attr_reader :session, :charger, :amount, :points, :power_w, :last_reading_at, :stop_command
+    attr_reader :session, :charger, :amount, :points, :bill, :power_w, :last_reading_at, :stop_command
 
     def self.load(id) = new(id)
 
@@ -14,6 +14,7 @@ module ChargingSessions
       @session = ChargingSession.includes(:customer, connector: { charger: :site }).find(id)
       @charger = session.connector.charger
       @amount = Billing::Amount.for(session)
+      @bill = Bill.find_by(charging_session_id: session.id)
 
       readings = MeterValue.where(charging_session_id: session.id).order(:measured_at).pluck(:measured_at, :energy_wh, :power_w, :created_at)
       @last_reading_at = readings.last&.first

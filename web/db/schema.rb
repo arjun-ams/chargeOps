@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_22_170000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_22_180000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -49,6 +49,22 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_170000) do
     t.index ["subject_type", "subject_id"], name: "index_audit_logs_on_subject_type_and_subject_id"
     t.index ["user_id"], name: "index_audit_logs_on_user_id"
     t.check_constraint "source::text = ANY (ARRAY['console'::character varying, 'ai'::character varying, 'system'::character varying]::text[])", name: "audit_logs_source_check"
+  end
+
+  create_table "bills", force: :cascade do |t|
+    t.bigint "charging_session_id", null: false
+    t.bigint "customer_id", null: false
+    t.bigint "energy_wh", null: false
+    t.integer "rate_paise_per_kwh", null: false
+    t.integer "energy_paise", null: false
+    t.integer "fee_paise", null: false
+    t.integer "total_paise", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["charging_session_id"], name: "index_bills_on_charging_session_id", unique: true
+    t.index ["customer_id"], name: "index_bills_on_customer_id"
+    t.check_constraint "energy_wh >= 0 AND energy_paise >= 0 AND fee_paise >= 0", name: "bills_not_negative_check"
+    t.check_constraint "total_paise = (energy_paise + fee_paise)", name: "bills_total_check"
   end
 
   create_table "charger_events", force: :cascade do |t|
@@ -391,6 +407,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_170000) do
   add_foreign_key "alerts", "connectors"
   add_foreign_key "alerts", "users", column: "acknowledged_by_id"
   add_foreign_key "audit_logs", "users"
+  add_foreign_key "bills", "charging_sessions"
+  add_foreign_key "bills", "customers"
   add_foreign_key "charger_events", "chargers"
   add_foreign_key "charger_events", "connectors"
   add_foreign_key "chargers", "sites"

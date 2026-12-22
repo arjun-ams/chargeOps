@@ -5,13 +5,13 @@ Updated: 2026-12-22
 | | |
 | --- | --- |
 | Current phase | Phase 3 (Control and billing) |
-| Last finished task | P3-03, live session page |
+| Last finished task | P3-04, bills |
 | Task in progress | None |
-| Task file | `tasks/P3-03-live-session.md` |
+| Task file | `tasks/P3-04-bills.md` |
 
 ## Next step
 
-Phase 3: bills. Explain it to Arjun and wait before coding.
+Phase 3: session list and customer history. Explain it to Arjun and wait before coding.
 
 ## Blockers
 

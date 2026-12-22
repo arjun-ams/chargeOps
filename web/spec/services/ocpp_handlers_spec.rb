@@ -177,6 +177,22 @@ RSpec.describe "OCPP charge handlers" do
       stop(14_000, transaction: old.id)
 
       expect(old.reload).to have_attributes(status: "completed", end_wh: 14_000, stop_reason: "Local", review_reason: "missing_stop")
+      expect(Bill.where(charging_session_id: old.id).sole.energy_wh).to eq(14_000 - old.start_wh)
+    end
+
+    it "bills the ₹245 example once, at the price copied at the start" do
+      Tariff.find_by!(site_id: site.id).update!(rate_paise_per_kwh: 9999)
+
+      stop(22_500)
+
+      expect(Bill.where(charging_session_id: session.id).sole).to have_attributes(
+        energy_wh: 12_500, rate_paise_per_kwh: 1800, energy_paise: 22_500, fee_paise: 2000, total_paise: 24_500)
+    end
+
+    it "makes no bill when the meter went backwards" do
+      stop(9_000)
+
+      expect(Bill.count).to eq(0)
     end
 
     it "accepts a stop for an unknown session" do

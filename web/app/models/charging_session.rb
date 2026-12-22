@@ -5,6 +5,7 @@ class ChargingSession < ApplicationRecord
 
   belongs_to :connector
   belongs_to :customer, optional: true
+  has_one :bill, dependent: :restrict_with_error, inverse_of: :charging_session
   has_many :meter_values, -> { order(:measured_at) }, dependent: :restrict_with_error, inverse_of: :charging_session
 
   validates :status, inclusion: { in: STATUSES }
