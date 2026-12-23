@@ -166,7 +166,7 @@ The 20 test questions matter most. An assistant that looks clever but gives wron
 - [ ] Run all 20 chargers together with no lost sessions
 - [ ] Chaos script that causes faults, disconnects and stuck sessions for demos
 - [ ] Read-only demo login, with a limit on how many AI questions a visitor can ask
-- [ ] README with diagrams, decisions and setup steps
+- [x] README with diagrams, decisions and setup steps
 - [ ] Demo video of 2 to 3 minutes
 
 **Done when:** someone who has never seen it understands the home screen in 30 seconds, and every test scenario in the PRD passes.
