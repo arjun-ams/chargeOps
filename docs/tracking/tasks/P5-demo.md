@@ -1,4 +1,4 @@
-# P5-demo: demo script and demo data
+# P5-demo: demo data
 
 ## 1. Goal
 Arjun shows the app to a product manager.
@@ -7,7 +7,7 @@ Arjun shows the app to a product manager.
 `docs/plans/P5-demo.md`.
 
 ## 3. Done
-`docs/DEMO.md`, `simulator/demo.sh` (start, fresh, fault, clear, stop), `web/db/demo.rb`
+`simulator/demo.sh` (start, fresh, fault, clear, stop), `web/db/demo.rb`
 (two weeks of history), `Morbis::Plain` (strips AI formatting marks).
 
 ## 4. Decisions

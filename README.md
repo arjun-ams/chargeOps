@@ -118,7 +118,6 @@ GROQ_API_KEY=your-backup-key
 ```
 
 **Demo mode** gives a separate database with two weeks of history: `bash simulator/demo.sh`.
-The talk that goes with it is in [docs/DEMO.md](docs/DEMO.md).
 
 ## Checks
 ```bash
