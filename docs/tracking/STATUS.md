@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-12-22
+Updated: 2026-12-23
 
 | | |
 | --- | --- |
@@ -22,7 +22,7 @@ The 20 test questions are skipped for now; still needed before a release (AGENTS
 - Domain name and VPS provider, for the deploy tasks only.
 - No browser tests: Arjun declined the testing gems (2026-12-22).
 
-Phase 1 commits are local; `origin` (public GitHub) has not been updated.
+`master` was pushed to `origin` (public GitHub) on 2026-12-23; CI passed.
 
 ## How to run the app and tests today
 
